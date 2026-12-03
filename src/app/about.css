@@ -187,7 +187,7 @@
 .about-logo-ticker li:hover img { transform: scale(1.06); }
 .about-stories { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; padding-block: 24px 72px; }
 .about-stories.no-photo { grid-template-columns: minmax(0, 1fr); }
-.about-stories > img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; box-shadow: 0 24px 48px -36px rgb(32 30 87 / .6); }
+.about-stories-photo > img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; box-shadow: 0 24px 48px -36px rgb(32 30 87 / .6); }
 .about-stories figure { position: relative; margin: 28px 0 0; padding: 26px 0 0 56px; border-top: 1px solid var(--line); }
 .about-stories figure::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--brand-red); transition: width .45s ease; }
 .about-stories figure:hover::before { width: 100%; }
@@ -237,7 +237,7 @@
   .about-values ol, .about-points { grid-template-columns: 1fr; }
   .about-logo-ticker li { width: 140px; height: 80px; padding: 14px 18px; }
   .about-logo-ticker img { max-height: 54px; }
-  .about-stories > img { aspect-ratio: 4 / 3; }
+  .about-stories-photo > img { aspect-ratio: 4 / 3; }
   .about-stories figure { padding-left: 40px; }
   .about-stories figure > span { font-size: 56px; }
   .about-stories blockquote { font-size: 16px; }
@@ -285,7 +285,8 @@
 .application-cta:hover .card-arrow { background: #fff; color: var(--brand-red); transform: rotate(45deg); }
 .application-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; padding-block: 56px; border-top: 1px solid var(--line); }
 .application-story.no-photo { grid-template-columns: minmax(0, 860px); }
-.application-story > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; box-shadow: 0 30px 60px -40px rgb(32 30 87 / .6); }
+.application-story > figure { margin: 0; }
+.application-story > img, .application-story > figure > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; box-shadow: 0 30px 60px -40px rgb(32 30 87 / .6); }
 .site-shell .application-page .application-story h2 { margin: 0 0 16px; font-family: var(--font-heading); font-size: clamp(32px, 3.4vw, 44px); font-weight: 400; line-height: 1; text-transform: uppercase; color: var(--brand-navy); }
 .site-shell .application-page .application-story p { margin: 0 0 14px; font-size: 16px; line-height: 1.8; color: #3f3e50; }
 .application-page .application-brands { padding-block: 48px 40px; }

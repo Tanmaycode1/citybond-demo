@@ -398,6 +398,160 @@ export function validateContent(input: unknown) {
   const site = raw.site && typeof raw.site === "object" ? raw.site as Record<string, unknown> : undefined;
   if (site && (!site.footerLogo || site.footerLogo === "/citybond/brand-lockup.svg"))
     raw = { ...raw, site: { ...site, footerLogo: "/citybond/brand-lockup-white.svg" } };
+  // Stock photos replace placeholder images outside products and projects (city pages, contact, dealer, samples,
+  // applications, clientele, two article covers and the homepage About image). Each swaps only while the stored
+  // image is still the old placeholder, so an owner's own choice is never overwritten.
+  {
+    const pageStock: Record<string, [string, string, string]> = {
+        "brand-identity": [
+              "/assets/images/brand/igl.jpg",
+              "/stock/brand-identity-storefront.webp",
+              "Glass storefront with large Design Your Life signage"
+        ],
+        "about/clientele": [
+              "/assets/images/coorporate/samsung.jpg",
+              "/stock/clientele-facade.webp",
+              "Angular grey building facade seen from below"
+        ],
+        "contact": [
+              "/citybond/projects/residential-greater-noida-raj-9407-hdr-1.webp",
+              "/stock/contact-lobby.webp",
+              "Modern lobby with a reception desk and seating"
+        ],
+        "become-a-dealer": [
+              "/citybond/projects/brand-projects-bike-expert-3.webp",
+              "/stock/dealer-warehouse.webp",
+              "Large warehouse with tall stocked shelves"
+        ],
+        "samples": [
+              "/stock/folded-facade.webp",
+              "/stock/samples-materials.webp",
+              "Metal and composite material samples arranged on a surface"
+        ],
+        "bengaluru": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-bengaluru.webp",
+              "Modern apartment block with layered white balconies"
+        ],
+        "chennai": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-chennai.webp",
+              "Modern glass office building under a blue sky"
+        ],
+        "cuttack": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-cuttack.webp",
+              "White and brick-clad apartment building against a pale sky"
+        ],
+        "delhi": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-delhi.webp",
+              "India Gate in New Delhi under a pink evening sky"
+        ],
+        "exterior-facade": [
+              "/assets/images/exterior/exterior-b.jpg",
+              "/stock/exterior-panels.webp",
+              "Facade of white and orange panels in a rhythmic grid"
+        ],
+        "gwalior": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-gwalior.webp",
+              "Gwalior Fort's carved sandstone towers"
+        ],
+        "hisar": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-hisar.webp",
+              "White building with vertical window bands against a blue sky"
+        ],
+        "hyderabad": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-hyderabad.webp",
+              "Charminar in Hyderabad above a busy street"
+        ],
+        "indore": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-indore.webp",
+              "Red-brick heritage building with domes in Indore"
+        ],
+        "interior-design": [
+              "/assets/images/interior/interior.jpg",
+              "/stock/interior-lounge.webp",
+              "Modern lounge with a textured feature wall and curved sofa"
+        ],
+        "jaipur": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-jaipur.webp",
+              "Hawa Mahal in Jaipur with decorated horses passing"
+        ],
+        "jammu": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-jammu.webp",
+              "Apartment building with glass balconies reflecting a pink sky"
+        ],
+        "kolkata": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-kolkata.webp",
+              "Howrah Bridge in Kolkata at dusk"
+        ],
+        "lucknow": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-lucknow.webp",
+              "Modern building with curved balconies among trees"
+        ],
+        "ludhiana": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-ludhiana.webp",
+              "White office building with dark glazing"
+        ],
+        "mohali": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-mohali.webp",
+              "Curved blue glass office facade"
+        ],
+        "nagpur": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-nagpur.webp",
+              "Apartment facade with balconies in blue and brick tones"
+        ],
+        "raipur": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-raipur.webp",
+              "Black and white modern building seen from below"
+        ],
+        "ranchi": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-ranchi.webp",
+              "Modern apartment building with balconies and large windows"
+        ],
+        "vijyawada": [
+              "/assets/images/homepage/about-citybond_old.jpg",
+              "/stock/city-vijayawada.webp",
+              "Grey and blue curtain-wall building under a clear sky"
+        ]
+  };
+    const resourceStock: Record<string, [string, string, string]> = {
+        "growth-magazine": [
+              "/assets/images/magazine/magazine-jan-march.jpg",
+              "/stock/magazine-hero.webp",
+              "Open architecture magazine beside succulents on a marble table"
+        ],
+        "how-to-choose-the-best-acp-sheet-for-building-facades-a-complete-guide": [
+              "/citybond/projects/commercial-prayagraj-resort-prayagraj.webp",
+              "/stock/folded-facade.webp",
+              "Warm perforated vertical facade panels and a curved roofline"
+        ],
+        "top-acp-sheets-for-petrol-pump-canopies": [
+              "/citybond/projects/brand-projects-corporate-indian-oil.webp",
+              "/stock/fuel-canopy.webp",
+              "Brightly lit fuel station canopy at night"
+        ]
+  };
+    const swap = <T extends { slug?: string; image?: string; imageAlt?: string }>(list: unknown, table: Record<string, [string, string, string]>) =>
+      Array.isArray(list) ? (list as T[]).map(item => { const entry = item.slug ? table[item.slug] : undefined; return entry && item.image === entry[0] ? { ...item, image: entry[1], imageAlt: entry[2] } : item; }) : list;
+    raw = { ...raw, pages: swap(raw.pages, pageStock), resources: swap(raw.resources, resourceStock) };
+    const home = raw.home && typeof raw.home === "object" ? raw.home as { aboutImage?: string } : undefined;
+    if (home?.aboutImage === "/assets/images/homepage/home-citybond.jpg") raw = { ...raw, home: { ...home, aboutImage: "/stock/hillside-residence.webp", aboutImageAlt: "Modern white residence on a rocky hillside" } };
+  }
   // Job openings arrived with the Careers tab; stored content without them starts from the current openings.
   if (!Array.isArray(raw.jobs)) raw = { ...raw, jobs: seed.jobs };
   const c = contentSchema.parse({

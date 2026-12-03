@@ -27642,6 +27642,8 @@
     "awardsIntro": "Recognised for quality, design and brand leadership, from national expos to the Make in India Icons Award.",
     "awardsDescription": "Since 2018, CityBond has been honoured at national expos and industry awards, from the ADF Aluminium Expo and Archex to India's Brand and Leading Awards. Each one reflects the work of our team and the trust of the architects, builders and dealers who choose our panels.",
     "clienteleBrandsNote": "From banks and oil companies to retail chains and global brands, leading names trust CityBond panels for their signage and storefronts.",
+    "clienteleStoriesImage": "/stock/clientele-success-stories.webp",
+    "clienteleStoriesImageAlt": "Angular glass facade of a modern office building",
     "contactIntro": "Questions about panels, samples or a project? Call, write or send us the form below.",
     "contactCallLabel": "Call us",
     "contactEmailLabel": "Email us",
@@ -27653,6 +27655,8 @@
     "applicationHeading_exterior-facade": "Why CityBond facades",
     "applicationHeading_interior-design": "Why CityBond interiors",
     "applicationHeading_brand-identity": "Why brands choose CityBond",
+    "applicationPhoto_brand-identity": "/stock/brand-identity-night-signage.webp",
+    "applicationPhotoAlt_brand-identity": "Modern storefronts with illuminated signage and glass entrances at night",
     "applicationPhoto_interior-design": "/stock/wood-panel-lobby.webp",
     "applicationPhotoAlt_interior-design": "Modern lobby with wooden wall panels, a marble reception desk and plants",
     "quizStepType": "Project",
@@ -27779,7 +27783,9 @@
     "careerNoOpenings": "No openings right now. Send us your CV and we'll get in touch when a role fits.",
     "careerMessage": "Tell us about yourself",
     "careerSubmit": "Send application",
-    "careerEmailLabel": "Or email your CV to"
+    "careerEmailLabel": "Or email your CV to",
+    "applicationPhoto_exterior-facade": "/stock/exterior-beige.webp",
+    "applicationPhotoAlt_exterior-facade": "Beige modern building with long horizontal bands"
   },
   "blog": {
     "title": "Blogs & Updates",
@@ -33976,8 +33982,8 @@
     "projectsDescription": "Discover the stories behind CityBond projects. A world of ideas for what comes next.",
     "aboutTitle": "Thoughtfully made.\nBeautifully imagined.",
     "aboutDescription": "From our manufacturing facility in Raipur to a network across India, we connect material expertise with architectural ambition.",
-    "aboutImage": "/assets/images/homepage/home-citybond.jpg",
-    "aboutImageAlt": "About City Bond",
+    "aboutImage": "/stock/hillside-residence.webp",
+    "aboutImageAlt": "Modern white residence on a rocky hillside",
     "contactTitle": "What are you\nimagining?",
     "contactDescription": "A new facade. A sharper brand presence. A material worth exploring. Let’s start with your idea."
   },
@@ -36641,8 +36647,8 @@
       "title": "Corporate",
       "accent": "",
       "description": "Elevate your brand identity with CityBond's premium ACP and innovative signage solutions, backed by decades of expertise, quality, and trust.",
-      "image": "/assets/images/coorporate/samsung.jpg",
-      "imageAlt": "architech",
+      "image": "/stock/clientele-facade.webp",
+      "imageAlt": "Angular grey building facade seen from below",
       "body": [],
       "blocks": [],
       "cta": {
@@ -36721,8 +36727,8 @@
       "title": "Contact Us",
       "accent": "",
       "description": "",
-      "image": "/citybond/projects/residential-greater-noida-raj-9407-hdr-1.webp",
-      "imageAlt": "Greater Noida villa with warm stone-look cladding, balconies and a landscaped entrance",
+      "image": "/stock/contact-lobby.webp",
+      "imageAlt": "Modern lobby with a reception desk and seating",
       "body": [],
       "blocks": [],
       "cta": {
@@ -36737,8 +36743,8 @@
       "title": "Dealership Enquiry",
       "accent": "",
       "description": "Transform dealership spaces with high-performance ACP solutions backed by 24+ years of craftsmanship, reliability, and excellence.",
-      "image": "/citybond/projects/brand-projects-bike-expert-3.webp",
-      "imageAlt": "Two-storey Bike Xpert storefront with red branded panels",
+      "image": "/stock/dealer-warehouse.webp",
+      "imageAlt": "Large warehouse with tall stocked shelves",
       "body": [],
       "blocks": [],
       "cta": {
@@ -36753,8 +36759,8 @@
       "title": "Feel the finish.",
       "accent": "Find your favourite.",
       "description": "Request a sample and tell us about your project. Our team will confirm availability and delivery details.",
-      "image": "/stock/folded-facade.webp",
-      "imageAlt": "Stock architectural inspiration: Warm perforated vertical facade panels and a curved roofline in Milan.",
+      "image": "/stock/samples-materials.webp",
+      "imageAlt": "Metal and composite material samples arranged on a surface",
       "body": [],
       "blocks": [],
       "cta": {
@@ -36942,8 +36948,8 @@
       "title": "Unmatched ACP Solutions in Bangalore",
       "accent": "",
       "description": "Get the ultimate experience of ACP excellence with CityBond Aluminium Composite Panels in Bangalore. Having been started in 2014, we are providing advanced solutions and unmatched quality in this part that is known as Silicon Valley of India. The variety of ACP products we offer are made specifically to match Bangalore's special architecture needs. They blend in smoothly with the city's tech-focused and creative character, adding value to all kinds of projects like modern residential areas or smart IT campuses.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-bengaluru.webp",
+      "imageAlt": "Modern apartment block with layered white balconies",
       "body": [],
       "blocks": [
         {
@@ -36977,8 +36983,8 @@
       "title": "Brand Identity ACP",
       "accent": "",
       "description": "Built on innovation and trust, CityBond delivers premium architectural solutions with unmatched quality, nationwide reach, and a commitment to excellence.",
-      "image": "/assets/images/brand/igl.jpg",
-      "imageAlt": "Brand Identity ACP in Indraprastha CNG Plants",
+      "image": "/stock/brand-identity-storefront.webp",
+      "imageAlt": "Glass storefront with large Design Your Life signage",
       "body": [],
       "blocks": [
         {
@@ -37006,8 +37012,8 @@
       "title": "Experience the Best ACP Solutions in Chennai with CityBond",
       "accent": "",
       "description": "CityBond Aluminium Composite Panels (ACP) in Chennai, the Gateway to South India. A city with a long history from the 8th century and diverse culture mix where traditional meets modern, Chennai is lively and full of life. CityBond, which began in 2014, is now an important element of Chennai's architectural growth. It offers creative ACP responses that fit perfectly with the special character of this city.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-chennai.webp",
+      "imageAlt": "Modern glass office building under a blue sky",
       "body": [],
       "blocks": [
         {
@@ -37041,8 +37047,8 @@
       "title": "Transforming Cuttack's Essence with CityBond ACP Solutions",
       "accent": "",
       "description": "Get ready to be engrossed in the unmatched ACP knowledge that CityBond is about to deliver to Cuttack, India's Millennium City. Starting from 2014 when we first appeared, our top-quality Aluminium Composite Panels have been altering the architectural scenery of this city. CityBond's ACP solutions, created with great care and attention to detail, completely capture the concept of Cuttack's architecture. They blend naturally with its historic temples, impressive forts and lively streetscapes.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-cuttack.webp",
+      "imageAlt": "White and brick-clad apartment building against a pale sky",
       "body": [],
       "blocks": [
         {
@@ -37076,8 +37082,8 @@
       "title": "BEST ACP Manufacturer in Delhi",
       "accent": "",
       "description": "Discover the pinnacle of ACP services in Delhi with CityBond Aluminium Composite Panels! Founded in 2014 by visionary entrepreneurs, we epitomise innovation and excellence. Our comprehensive range of services caters to every need, ensuring top-notch quality and reliability. From conception to execution, we're your trusted partner in transforming visions into reality. Experience the difference with CityBond ACP – where quality meets ingenuity.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-delhi.webp",
+      "imageAlt": "India Gate in New Delhi under a pink evening sky",
       "body": [],
       "blocks": [
         {
@@ -37111,8 +37117,8 @@
       "title": "Exterior ACP Facade",
       "accent": "",
       "description": "Transform your building exteriors with CityBond Facade Solutions. Combining modern aesthetics, lasting durability, and advanced ACP & HPL protection.",
-      "image": "/assets/images/exterior/exterior-b.jpg",
-      "imageAlt": "Exterior ACP Facade",
+      "image": "/stock/exterior-panels.webp",
+      "imageAlt": "Facade of white and orange panels in a rhythmic grid",
       "body": [],
       "blocks": [
         {
@@ -37169,8 +37175,8 @@
       "title": "Unrivalled ACP Excellence in Gwalior",
       "accent": "",
       "description": "Get the best of ACP solutions with CityBond Aluminium Composite Panels in Gwalior. We were created in 2014 by entrepreneurs who are always thinking ahead and represent innovation plus quality. The services we provide are complete and cover all needs. We promise that our services will be of the best quality and reliable. From the time you think of something to when it becomes real, we stand with you as a trustworthy partner in making dreams come true.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-gwalior.webp",
+      "imageAlt": "Gwalior Fort's carved sandstone towers",
       "body": [],
       "blocks": [
         {
@@ -37204,8 +37210,8 @@
       "title": "Top-Notch ACP Solutions in Hisar",
       "accent": "",
       "description": "Experience the benchmark of ACP brilliance in Hisar with CityBond Aluminium Composite Panels! We were started back in 2014 by entrepreneurs with a vision for innovation and superiority. We have a wide range of services that cover all needs, ensuring the best quality and reliability. We are here with you from thinking about an idea to making it real - we are your trusted partner in making dreams come true.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-hisar.webp",
+      "imageAlt": "White building with vertical window bands against a blue sky",
       "body": [],
       "blocks": [
         {
@@ -37239,8 +37245,8 @@
       "title": "BEST ACP Manufacturer in Hyderabad",
       "accent": "",
       "description": "Experience the best in ACPs with CityBond Aluminium Composite Panels, the top choice in Hyderabad. We came into existence in 2014 due to visionary business people who are all about innovation and quality. Our many services cover all needs, assuring high quality and trustworthiness. From planning to making it happen, we are your dependable partner in turning dreams into reality. Feel the CityBond ACP distinction - a place where skill meets vision.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-hyderabad.webp",
+      "imageAlt": "Charminar in Hyderabad above a busy street",
       "body": [],
       "blocks": [
         {
@@ -37274,8 +37280,8 @@
       "title": "Unmatched ACP Solutions in Indore",
       "accent": "",
       "description": "Find the best ACP in Indore with CityBond Aluminium Composite Panels! We started in 2014 and were created by entrepreneurs who had a clear vision of innovation, craftsmanship, and dedication to high standards. Our services cover all architectural requirements, providing unmatched beauty, strength and usefulness. From idea to end result, we are the reliable companion in converting visions into stunning actualities.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-indore.webp",
+      "imageAlt": "Red-brick heritage building with domes in Indore",
       "body": [],
       "blocks": [
         {
@@ -37309,8 +37315,8 @@
       "title": "Interior ACP Design",
       "accent": "",
       "description": "Transform interiors with CityBond. Blending innovative ACP solutions, elegant designs, and functional spaces crafted for comfort, style, and durability.",
-      "image": "/assets/images/interior/interior.jpg",
-      "imageAlt": "Interior ACP Design",
+      "image": "/stock/interior-lounge.webp",
+      "imageAlt": "Modern lounge with a textured feature wall and curved sofa",
       "body": [],
       "blocks": [
         {
@@ -37338,8 +37344,8 @@
       "title": "Supreme ACP Solutions in Jaipur",
       "accent": "",
       "description": "CityBond Aluminium Composite Panels, the best ACP provider in Jaipur, can help you enhance your architectural vision! We have a strong foundation since we started our journey in 2014 with commitment towards delivering innovation and excellence. It is our honor to serve the lively city of Jaipur by providing high-quality products and unparalleled service. We make ACP solutions that meet the specific needs of Jaipur's architecture. CityBond offers many types of ACP panels suitable for different uses, from modern buildings to old-style ones in a wide range. The combination of beauty and usefulness in our ACP panels changes simple structures into special works.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-jaipur.webp",
+      "imageAlt": "Hawa Mahal in Jaipur with decorated horses passing",
       "body": [],
       "blocks": [
         {
@@ -37373,8 +37379,8 @@
       "title": "Top-Notch ACP Solutions in Jammu",
       "accent": "",
       "description": "Start your architectural adventure with CityBond Aluminium Composite Panels, who is known as the top supplier of ACP in Jammu! We have been established since 2014 and committed ourselves to bring innovation and greatness. It's a joy for us to serve the lively city of Jammu by providing the best products and unmatched service. We have created our ACP solutions to meet the special needs of Jammu's architecture. CityBond offers a wide selection of ACP panels that can be used in many different ways, from modern business places to beautiful homes. The balance between how they look and what they do on our ACPs turns regular buildings into significant landmarks.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-jammu.webp",
+      "imageAlt": "Apartment building with glass balconies reflecting a pink sky",
       "body": [],
       "blocks": [
         {
@@ -37408,8 +37414,8 @@
       "title": "BEST ACP Manufacturer in Kolkata",
       "accent": "",
       "description": "Discover the pinnacle of ACP excellence in Kolkata with CityBond Aluminium Composite Panels! Established in 2014 by a team of dedicated professionals, we embody craftsmanship and innovation. Our extensive portfolio of services encompasses every aspect, guaranteeing unrivalled quality and dependability. From ideation to implementation, we're your steadfast ally in bringing dreams to life. Unlock the potential with CityBond ACP – where artistry meets functionality.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-kolkata.webp",
+      "imageAlt": "Howrah Bridge in Kolkata at dusk",
       "body": [],
       "blocks": [
         {
@@ -37497,8 +37503,8 @@
       "title": "Unrivalled ACP Solutions in Lucknow",
       "accent": "",
       "description": "CityBond Aluminium Composite Panels available in Lucknow represents the pinnacle of ACP excellence. We have been a reliable and renowned name in this industry from 2015, delivering innovation and top-quality ACP products to Uttar Pradesh's core area. Our complete range of ACP solutions is designed to meet the specific architectural needs in Lucknow. The panels blend with the city's cultural and modern ambitions, enhancing both appearance and strength for every project from old monuments to new commercial buildings.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-lucknow.webp",
+      "imageAlt": "Modern building with curved balconies among trees",
       "body": [],
       "blocks": [
         {
@@ -37532,8 +37538,8 @@
       "title": "Topmost ACP Solutions in Ludhiana",
       "accent": "",
       "description": "CityBond Aluminium Composite Panels, the best ACP supplier in Ludhiana, is dedicated to helping your architectural dream become reality. From 2014 onward, we have consistently provided innovation and superiority. We are proud of our service to the lively city of Ludhiana because it demonstrates our promise for excellent products and unmatched customer care. Our ACP solutions are crafted with great care to meet the special needs of Ludhiana's architecture. CityBond gives you a wide variety of ACP panels that can be used for many different purposes, from smooth industrial exteriors to fancy residential buildings. The perfect combination of appearance and usefulness in our ACP panels changes regular constructions into outstanding works of art.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-ludhiana.webp",
+      "imageAlt": "White office building with dark glazing",
       "body": [],
       "blocks": [
         {
@@ -37567,8 +37573,8 @@
       "title": "Premier ACP Solutions in Mohali",
       "accent": "",
       "description": "Get the best ACP in Mohali with CityBond Aluminium Composite Panels. We started our journey in 2014, focusing on bringing innovation and high quality to the Punjab region. Our ACP solutions, with their wide variety of options, are designed to match the special architectural requirements of Mohali. They can blend into the city's modern and forward-looking atmosphere smoothly. No matter if it is an IT park at the forefront or a living area, CityBond's panels enhance aesthetics and longevity in all types of projects.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-mohali.webp",
+      "imageAlt": "Curved blue glass office facade",
       "body": [],
       "blocks": [
         {
@@ -37627,8 +37633,8 @@
       "title": "Top Quality ACP Solutions in Nagpur",
       "accent": "",
       "description": "Experience the best ACP services in Nagpur at CityBond Aluminium Composite Panels! We are a company that was established in 2014 and has become known as an epitome of innovation and excellence within Orange City. Every architectural requirement you have in Nagpur will be taken care of with our wide variety of services, offering high-quality and dependable results. From the beginning to the end, we are there for you – a reliable companion in turning visions into reality.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-nagpur.webp",
+      "imageAlt": "Apartment facade with balconies in blue and brick tones",
       "body": [],
       "blocks": [
         {
@@ -37662,8 +37668,8 @@
       "title": "Best ACP Sheets Solutions in Raipur",
       "accent": "",
       "description": "CityBond's Aluminium Composite Panels introduce a new meaning to the architectural scene of Raipur. We started our journey in 2017, located at the center of Chhattisgarh's capital city. We have become a powerful force behind an ACP (Aluminium Composite Panel) revolution that breathes fresh energy into this area's urban character. The ACP creations we have done are a symbol of Raipur's character. They blend naturally into the green scenery, famous Telibandha Talab and mix with sounds from its lively cultural fabric. These panels can be seen matching vibes with many places, starting from holy places like Dudhadhari Temple to modern buildings managed by Naya Raipur Development Authority.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-raipur.webp",
+      "imageAlt": "Black and white modern building seen from below",
       "body": [],
       "blocks": [
         {
@@ -37697,8 +37703,8 @@
       "title": "Supreme ACP Solutions in Ranchi",
       "accent": "",
       "description": "Step into the realm of architectural marvels as CityBond's Aluminium Composite Panels rewrite the narrative of Ranchi's cityscape. Born in the heart of Jharkhand's capital in 2014, we have emerged as the vanguard of an ACP revolution that breathes life into the city's urban tapestry. Our ACP masterpieces are a symphony of Ranchi's essence, harmonizing seamlessly with its rolling hills, pristine waterfalls, and the echoes of its tribal soul. From the sacred grounds of the Jagannath Temple to the cutting-edge auditoriums of JSCA International Stadium Complex, CityBond's panels are the brushstrokes that paint Ranchi's architectural canvas.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-ranchi.webp",
+      "imageAlt": "Modern apartment building with balconies and large windows",
       "body": [],
       "blocks": [
         {
@@ -37778,8 +37784,8 @@
       "title": "Finest ACP Solutions in Vijayawada",
       "accent": "",
       "description": "Boost your architectural dream with CityBond Aluminium Composite Panels, the leading ACP maker in Vijayawada! Having started our journey from 2014, we have always stood for creativity and quality. We are dedicated to serving the lively city of Vijayawada by providing top-notch products and service. Our ACP solutions are thoughtfully created to match the specific requirements of Vijayawada's architectural environment. CityBond offers a wide variety of ACP panels that can be used for various applications, from smooth commercial facades to stylish residential towers. The combination of beauty and practicality found in our ACP panels transforms regular structures into exceptional works of art.",
-      "image": "/assets/images/homepage/about-citybond_old.jpg",
-      "imageAlt": "",
+      "image": "/stock/city-vijayawada.webp",
+      "imageAlt": "Grey and blue curtain-wall building under a clear sky",
       "body": [],
       "blocks": [
         {
@@ -37814,8 +37820,8 @@
       "title": "Our Magazine",
       "type": "magazine",
       "description": "Are you planning to give your space a modern, world-class upgrade? Whether it's for your home or a commercial space such as offices, coworking areas, or large-scale commercial projects, choosing the right material is crucial. Our Quarterly Aluminium Composite Panels (ACP) Magazine is here to guide you through the process of making the best decisions for both interior and exterior designs.",
-      "image": "/assets/images/magazine/magazine-jan-march.jpg",
-      "imageAlt": "The Growth Magazine Jan-March 2024",
+      "image": "/stock/magazine-hero.webp",
+      "imageAlt": "Open architecture magazine beside succulents on a marble table",
       "body": [
         "Explore product information and design inspiration. The official resource is available through CityBond’s request form."
       ],
@@ -37840,8 +37846,8 @@
       "title": "How to Choose the Best ACP Sheet for Building Facades: A Complete Guide",
       "type": "article",
       "description": "This facade-selection guide outlines core type, panel and skin thickness, coating, fabrication and documentation as factors to review before ordering ACP.",
-      "image": "/citybond/projects/commercial-prayagraj-resort-prayagraj.webp",
-      "imageAlt": "Shanbh Resort facade in Prayagraj with bronze-toned cladding and tall windows",
+      "image": "/stock/folded-facade.webp",
+      "imageAlt": "Warm perforated vertical facade panels and a curved roofline",
       "body": [
         "This facade-selection guide outlines core type, panel and skin thickness, coating, fabrication and documentation as factors to review before ordering ACP.",
         "Read the full guide on the official CityBond website, or speak with our team about the requirements of your project."
@@ -37868,8 +37874,8 @@
       "title": "Top ACP Sheets for Petrol Pump Canopies",
       "type": "article",
       "description": "This article discusses ACP selection for fuel-station canopies, considering coatings, brand appearance and project-specific safety requirements.",
-      "image": "/citybond/projects/brand-projects-corporate-indian-oil.webp",
-      "imageAlt": "Indian Oil service station with orange and blue canopy",
+      "image": "/stock/fuel-canopy.webp",
+      "imageAlt": "Brightly lit fuel station canopy at night",
       "body": [
         "This article discusses ACP selection for fuel-station canopies, considering coatings, brand appearance and project-specific safety requirements.",
         "Read the full guide on the official CityBond website, or speak with our team about the requirements of your project."

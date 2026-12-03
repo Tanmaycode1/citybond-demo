@@ -1819,8 +1819,10 @@ function MaterialInfoPage({ page }: { page: ContentPage }) {
   const blocks = (original?.blocks || []).filter(block => !enquiryBlockIds.includes(block.id));
   const storyParas = blocks.filter(block => block.type === "paragraph").map(block => block.text);
   // A page without a second photo of its own can use one set in the portal's UI text (applicationPhoto_<page>).
-  const storyPhoto = original?.media.filter(m => m.layout !== "logos").flatMap(m => m.images).find(img => img.image !== page.image)
-    || (content.ui[`applicationPhoto_${page.slug}`] ? { image: content.ui[`applicationPhoto_${page.slug}`], imageAlt: content.ui[`applicationPhotoAlt_${page.slug}`] || "" } : undefined);
+  // A photo set in the portal's UI text (applicationPhoto_<page>) comes first, then the page's own second photo.
+  const storyPhoto = (content.ui[`applicationPhoto_${page.slug}`] ? { image: content.ui[`applicationPhoto_${page.slug}`], imageAlt: content.ui[`applicationPhotoAlt_${page.slug}`] || "" } : undefined)
+    || original?.media.filter(m => m.layout !== "logos").flatMap(m => m.images).find(img => img.image !== page.image);
+  const storyCaption = storyPhoto && photoCaption(storyPhoto.image, content.ui);
   return <div className={`thickness-page${isApplication ? " application-page" : ""}${isThickness ? " product-page" : ""}`}>
     {isThickness ? <section className={`wrap about-hero product-hero thickness-hero-new${isCore ? " is-core" : ""}`}>
       <div>
@@ -1862,7 +1864,10 @@ function MaterialInfoPage({ page }: { page: ContentPage }) {
       <div className="product-overview-text"><ClampedText paras={storyParas} limit={520} /></div>
     </section> : isApplication ? storyParas.length > 0 && <section className={`wrap application-story${storyPhoto ? "" : " no-photo"}`}>
       {/* The second photo on the left, the page's full description on the right. */}
-      {storyPhoto && <Photo src={storyPhoto.image} alt={storyPhoto.imageAlt} />}
+      {storyPhoto && (storyCaption ? <figure>
+        <Photo src={storyPhoto.image} alt={storyPhoto.imageAlt} />
+        <figcaption className="stock-note">{storyCaption}</figcaption>
+      </figure> : <Photo src={storyPhoto.image} alt={storyPhoto.imageAlt} />)}
       <div>
         {content.ui[`applicationHeading_${page.slug}`] && <h2>{content.ui[`applicationHeading_${page.slug}`]}</h2>}
         {storyParas.map((text, i) => <p key={i}>{text}</p>)}
@@ -2133,7 +2138,10 @@ function AboutPage({ page }: { page: ContentPage }) {
   } else if (slug === "about/clientele") {
     const groups = sectionsFrom(blocks);
     const lead = groups.find(g => !g.heading);
-    const leadPhoto = lead?.blocks.flatMap(b => media(b.id))[0];
+    const leadPhoto = u.clienteleStoriesImage
+      ? { image: u.clienteleStoriesImage, imageAlt: u.clienteleStoriesImageAlt }
+      : lead?.blocks.flatMap(b => media(b.id))[0];
+    const storiesCaption = leadPhoto && photoCaption(leadPhoto.image, u);
     const brandsHeading = groups.find(g => g.heading && /brand/i.test(g.heading.text))?.heading;
     const stories = groups.find(g => g.heading && /stor/i.test(g.heading.text));
     const quotes = (stories?.blocks || []).reduce<{ quote: string; role?: string }[]>((list, b) => {
@@ -2154,7 +2162,10 @@ function AboutPage({ page }: { page: ContentPage }) {
         </div>)}</div>
       </section>}
       {quotes.length > 0 && <section className={`wrap about-stories${leadPhoto ? "" : " no-photo"}`}>
-        {leadPhoto && <Photo src={leadPhoto.image} alt={leadPhoto.imageAlt} />}
+        {leadPhoto && <div className="about-stories-photo">
+          <Photo src={leadPhoto.image} alt={leadPhoto.imageAlt} />
+          {storiesCaption && <span className="stock-note">{storiesCaption}</span>}
+        </div>}
         <div>
           <h2>{stories!.heading!.text}</h2>
           {quotes.map(q => <figure key={q.quote}>
