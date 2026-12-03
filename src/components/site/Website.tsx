@@ -41,8 +41,10 @@ import {
 } from "./OriginalCopy";
 const Context = createContext<SiteContent>(null!);
 export const useContent = () => useContext(Context);
-function photoCaption(src: string, ui: SiteContent["ui"]) {
-  return /^\/(stock|images)\//.test(src) ? ui.stockCaption : null;
+/** Photos carry no "stock image" labels; kept so existing caption slots simply render nothing. */
+function photoCaption(src: string, ui: SiteContent["ui"]): string | null {
+  void src; void ui;
+  return null;
 }
 const Arrow = () => <span aria-hidden="true">↗</span>;
 /** Arrow drawn as an icon, for the round arrow buttons on card photos. */
@@ -310,6 +312,7 @@ function Hero({ role, exploreHome = false, onExplore }: { role?: SiteContent["ro
   const c = useContent();
   const original = useOriginalPage();
   const [active, setActive] = useState(c.roles[0].id);
+  const activeRole = c.roles.find(r => r.id === active);
   return (
     <section
       className={`entry ${role ? "role-entry" : ""} ${original?.route === "" ? "editorial-entry" : ""}`}
@@ -380,11 +383,13 @@ function Hero({ role, exploreHome = false, onExplore }: { role?: SiteContent["ro
         </div>
       </div>
       <div className="entry-visual">
-        <Photo
+        {/* Home: each audience has its own project photo; the hovered one crossfades in. */}
+        {!role ? c.roles.map((r, i) => <img key={r.id} className={`entry-role-photo${active === r.id ? " is-active" : ""}`} src={r.image || c.home.image} alt={active === r.id ? r.imageAlt || c.home.imageAlt : ""} aria-hidden={active === r.id ? undefined : true} loading={i ? "lazy" : "eager"} />) : <Photo
           src={role?.image || c.home.image}
           alt={role?.imageAlt || c.home.imageAlt}
           eager
-        />
+        />}
+        {!role && activeRole && <p className="entry-photo-chip" aria-live="polite"><span>{activeRole.label}</span>{activeRole.imageAlt}</p>}
         <div className="entry-shade" />
         <div className="sample-fan" aria-hidden="true">
           <i className="sample-wood" />
@@ -495,7 +500,7 @@ function ScrollStory() {
       <div className="story-sticky">
         <div className="story-top">
           <p className="eyebrow">{c.home.scrollEyebrow}</p>
-          <span>{c.ui.storyInstruction} ↓</span>
+          <span className="story-hint">{c.ui.storyInstruction}<i aria-hidden="true" /></span>
         </div>
         <div className="story-heading">
           <h2>
@@ -534,7 +539,7 @@ function ScrollStory() {
           {photoCaption(c.home.scrollImage, c.ui) && <span className="scene-caption">{photoCaption(c.home.scrollImage, c.ui)}</span>}
         </div>
         <div className="story-bottom">
-          <div className="story-chapter">
+          <div className="story-chapter" key={chapter}>
             <span className="chapter-count">0{chapter + 1}</span>
             <div>
               <h3>{c.home.chapters[chapter].title}</h3>
@@ -586,6 +591,7 @@ function ProductSection({
 }: { hideHeading?: boolean; linkBelow?: boolean } = {}) {
   const c = useContent();
   const [active, setActive] = useState(0);
+  const [finishAt, setFinishAt] = useState(0);
   const picks = [
     "wooden-series",
     "lamio-series",
@@ -596,6 +602,7 @@ function ProductSection({
     .filter(Boolean) as Product[];
   if (!picks.length) return null;
   const selected = picks[Math.min(active, picks.length - 1)];
+  const chosen = selected.finishes[Math.min(finishAt, Math.max(0, selected.finishes.length - 1))];
   return (
     <section className="material-edit palette-surface wrap section" id="materials">
       <SurfaceWaves />
@@ -620,7 +627,7 @@ function ProductSection({
             aria-selected={active === i}
             aria-controls="material-panel"
             tabIndex={active === i ? 0 : -1}
-            onClick={() => setActive(i)}
+            onClick={() => { setActive(i); setFinishAt(0); }}
             onKeyDown={(e) => {
               if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
                 e.preventDefault();
@@ -632,13 +639,13 @@ function ProductSection({
                       : (i + (e.key === "ArrowLeft" ? -1 : 1) + picks.length) %
                         picks.length;
                 setActive(next);
+                setFinishAt(0);
                 document.getElementById(`material-tab-${next}`)?.focus();
               }
             }}
           >
-            <span>0{i + 1}</span>
-            {p.collection}
-            <Arrow />
+            <span className="material-tab-swatch" aria-hidden="true" style={{ background: p.finishes[0]?.hex }}>{p.finishes[0]?.image && <img src={p.finishes[0].image} alt="" loading="lazy" />}</span>
+            <span className="material-tab-text"><strong>{p.collection}</strong><small>{p.finishes.length} {c.ui.finishesLabel}</small></span>
           </button>
         ))}
       </div>
@@ -654,28 +661,26 @@ function ProductSection({
             src={selected.image}
             alt={selected.imageAlt}
           />
-          {(selected.image.startsWith("/stock/") || selected.image.startsWith("/images/")) && <span>{c.ui.stockCaption}</span>}
         </div>
         <div className="material-copy" key={selected.slug}>
-          <p className="eyebrow">
-            {selected.category} / {selected.name}
-          </p>
-          <h3>
-            {selected.name}
-            <em>{selected.finishes[0]?.name || selected.collection}.</em>
-          </h3>
+          <p className="eyebrow">{selected.category} / {selected.collection}</p>
+          <h3>{selected.name}</h3>
           <p>{selected.description}</p>
-          <div className="material-swatches">
-            {selected.finishes.map((f) => (
-              <span key={f.name} style={{ background: f.hex }} title={f.name} />
-            ))}
-            <span>{selected.finishes[0]?.name || selected.collection}</span>
+          {selected.finishes.length > 0 && <div className="material-finish">
+            {/* Pick a finish: the swatches are buttons; the chosen one's name shows above them. */}
+            <p className="material-finish-name"><span>{selected.finishes.length} {c.ui.finishesLabel}</span>{chosen?.name}</p>
+            <div className="material-swatches" role="radiogroup" aria-label={c.ui.finishes}>
+              {selected.finishes.map((f, i) => (
+                <button type="button" role="radio" aria-checked={chosen === f} key={f.name} title={f.name} aria-label={f.name} onClick={() => setFinishAt(i)} style={{ background: f.hex }}>
+                  {f.image && <img src={f.image} alt="" loading="lazy" />}
+                </button>
+              ))}
+            </div>
+          </div>}
+          <div className="material-actions">
+            <Link className="company-leader-more" href={`/products/${selected.slug}`}>{c.ui.explore}<span className="card-arrow"><CardArrow /></span></Link>
           </div>
-          <Link className="text-link" href={`/products/${selected.slug}`}>
-            {c.ui.explore}
-            <Arrow />
-          </Link>
-          <p className="material-use">{selected.applications.join(" / ")}</p>
+          <ul className="material-uses">{selected.applications.map(a => <li key={a}>{a}</li>)}</ul>
         </div>
       </div>
       <div className="material-foot">
@@ -704,12 +709,16 @@ function ProjectSection({
             href={linkBelow ? undefined : "/projects"}
           />
         )}
-        <div className="project-grid">
-          {c.projects.filter(p => !categories.length || categories.includes(p.category)).slice(0, 2).map((p) => (
-            <ProjectCard key={p.slug} p={p} />
-          ))}
+        {/* The latest three, as the same open cards as the Projects page. */}
+        <div className="projects-grid home-project-grid">
+          {c.projects.filter(p => !categories.length || categories.includes(p.category)).slice(0, 3).map((p, i) => <Link className="projects-card" href={`/projects/${p.slug}`} key={p.slug}>
+            <span className="projects-card-photo"><img src={p.image} alt={p.imageAlt} loading="lazy" /><span className="card-arrow"><CardArrow /></span>
+              <span className="home-project-overlay"><span className="home-project-num">{String(i + 1).padStart(2, "0")}</span><strong>{p.name}</strong><small>{projectMeta(p)}</small></span>
+            </span>
+            <span className="projects-card-text"><strong>{p.name}</strong><small>{projectMeta(p)}</small></span>
+          </Link>)}
         </div>
-        {linkBelow && <SectionFooterLink href="/projects" />}
+        <div className="home-section-more"><Link className="company-leader-more" href="/projects">{c.ui.projectAll}<span className="card-arrow"><CardArrow /></span></Link></div>
       </div>
     </section>
   );
@@ -720,9 +729,6 @@ function ProjectCard({ p }: { p: SiteContent["projects"][number] }) {
     <Link className="project-card reveal" href={`/projects/${p.slug}`}>
       <div className="card-photo">
         <Photo src={p.image} alt={p.imageAlt} />
-        {p.image.startsWith("/stock/") && (
-          <span className="stock-note">{c.ui.stockCaption}</span>
-        )}
         <span className="card-arrow">
           <CardArrow />
         </span>
@@ -787,16 +793,20 @@ function SectionFooterLink({ href }: { href: string }) {
 function ResourcesSection({ linkBelow = false }: { linkBelow?: boolean } = {}) {
   const c = useContent();
   return (
-    <section className="wrap section">
-      <SectionHead
-        title={c.ui.resources}
-        description={c.ui.resourcesDescription}
-        href={linkBelow ? undefined : "/resources"}
-      />
-      <div className="resource-grid">
-        {c.resources.slice(0, 3).map((r) => (
-          <ResourceCard key={r.slug} r={r} />
-        ))}
+    <section className="wrap section home-ideas">
+      {/* Heading and line on the left, an outline "View all" pill top right, then three open cards. */}
+      <div className="home-ideas-head">
+        <div>
+          <h2>{c.ui.resources.replace(/\.$/, "")}</h2>
+          <p>{c.ui.resourcesDescription}</p>
+        </div>
+        {!linkBelow && <Link className="company-leader-more home-ideas-all" href="/resources">{c.ui.viewAll}<span className="card-arrow"><CardArrow /></span></Link>}
+      </div>
+      <div className="projects-grid home-ideas-grid">
+        {c.resources.slice(0, 3).map((r) => <Link className="projects-card home-idea" href={`/resources/${r.slug}`} key={r.slug}>
+          <span className="projects-card-photo"><img src={r.image} alt={r.imageAlt} loading="lazy" /><span className="card-arrow"><CardArrow /></span></span>
+          <span className="projects-card-text"><span className="home-idea-type">{r.type}</span><strong>{r.title}</strong><small>{r.description}</small></span>
+        </Link>)}
       </div>
       {linkBelow && <SectionFooterLink href="/resources" />}
     </section>
