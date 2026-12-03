@@ -28,7 +28,7 @@ test("contact heading edits and inserted copy retain the form and presence layou
   const html = render(content, "contact");
   assert.ok(html.includes('class="wrap contact-main"'));
   assert.ok(html.includes('class="contact-form-area"'));
-  assert.ok(html.includes('class="wrap contact-presence"'));
+  assert.ok(html.includes('class="wrap nwe-cities"'), "Presence uses the shared cities list");
   for (const text of ["Speak with our team", "Find CityBond nearby", "Owner-added office note"])
     assert.ok(html.includes(text), text);
   assert.ok(html.includes('name="email"'));
@@ -79,7 +79,7 @@ test("imported product specifications still take precedence over fallback fields
   content.products[0].specs = [{ label: "Fallback only", value: "Must not duplicate imported specifications" }];
   const html = render(content, `products/${content.products[0].slug}`);
   assert.ok(!html.includes("Must not duplicate imported specifications"));
-  assert.ok(html.includes("product-specification-table"));
+  assert.ok(html.includes("spec-card"), "The imported specifications render as spec cards");
 });
 
 test("every portal journey option validates and renders on an owner-edited role page", () => {

@@ -106,11 +106,27 @@ export const pageSchema = z.object({
   cta: link,
   source: safeUrl,
 });
+/** A job opening on the Careers page, edited from the portal's Careers tab. */
+export const jobSchema = z.object({
+  slug,
+  title: short.min(1),
+  status: z.enum(["open", "closed"]).default("open"),
+  department: short.default(""),
+  location: short.default(""),
+  employment: short.default("Full-time"),
+  experience: short.default(""),
+  openings: z.number().int().min(1).max(99).default(1),
+  summary: text.default(""),
+  responsibilities: z.array(text).max(30).default([]),
+  requirements: z.array(text).max(30).default([]),
+  postedAt: z.string().max(40).default(""),
+});
+export type Job = z.infer<typeof jobSchema>;
 export const contentSchema = z.object({
   schemaVersion: z.literal(1),
   sourceRevision: z.literal(1).default(1),
   routeRevision: z.literal(2).default(2),
-  navRevision: z.literal(3).default(3),
+  navRevision: z.literal(4).default(4),
   copyRevision: z.literal(1).default(1),
   mediaRevision: z.literal(1).default(1),
   productMenuCategories: z.array(short.trim().min(1)).max(80).default([]),
@@ -266,6 +282,7 @@ export const contentSchema = z.object({
     )
     .max(30),
   brands: z.array(z.object({ name: short, image, imageAlt: short })).max(50),
+  jobs: z.array(jobSchema).max(50).default([]),
 });
 export type SiteContent = z.infer<typeof contentSchema>;
 export type Product = z.infer<typeof productSchema>;
@@ -287,16 +304,42 @@ export function validateContent(input: unknown) {
     raw = {...raw, sourceRevision:1, originalPages:seed.originalPages, seoPages:seed.seoPages,
       products:merge("products"), pages:merge("pages"), resources:merge("resources"),projects:merge("projects"),
       blogs:[...seed.blogs,...previousPosts.filter(p => !p.example && !seed.blogs.some(s => s.slug===p.slug && s.kind===(p.kind || "article")))],
-      blog:{...(raw.blog && typeof raw.blog === "object" ? raw.blog : seed.blog),postsPerPage:8},
+      blog:{...(raw.blog && typeof raw.blog === "object" ? raw.blog : seed.blog),postsPerPage:9},
       brands:seed.brands,testimonials:seed.testimonials,
     };
   }
+  // The petrol-pump web story's "Learn more" pointed back at the story itself; send it to the matching article.
+  if (Array.isArray(raw.blogs)) raw = { ...raw, blogs: (raw.blogs as { kind?: string; storyPages?: { href?: string }[] }[]).map(post =>
+    post.kind === "story" && post.storyPages?.some(page => page.href === "/blog/best-acp-sheets-for-petrol-pump-canopies/")
+      ? { ...post, storyPages: post.storyPages.map(page => page.href === "/blog/best-acp-sheets-for-petrol-pump-canopies/" ? { ...page, href: "/blog/top-acp-sheets-for-petrol-pump-canopies/" } : page) }
+      : post) };
+  // Award photos sat small inside wide transparent margins; point them at trimmed copies (originals are kept).
+  {
+    const trim = (url: unknown) => typeof url === "string" && /^\/assets\/images\/awards\/.+(?<!-trim)\.webp$/.test(url) ? url.replace(/\.webp$/, "-trim.webp") : url;
+    if (Array.isArray(raw.originalPages)) raw = { ...raw, originalPages: (raw.originalPages as { route?: string; media?: { images?: { image?: string }[] }[] }[]).map(page => page.route === "awards" && Array.isArray(page.media)
+      ? { ...page, media: page.media.map(m => ({ ...m, images: (m.images || []).map(img => ({ ...img, image: trim(img.image) as string })) })) } : page) };
+    // The Awards hero repeated the gallery's first photo; it now uses a stock trophy (only if still the old photo).
+    const oldHero = /^\/assets\/images\/awards\/Make%20In%20India%20Icon%20Award-1b(-trim)?\.webp$/;
+    if (Array.isArray(raw.pages)) raw = { ...raw, pages: (raw.pages as { slug?: string; image?: string; imageAlt?: string }[]).map(page => page.slug !== "awards" ? page
+      : oldHero.test(page.image || "") ? { ...page, image: "/stock/gold-trophy.webp", imageAlt: "A gold trophy on a soft grey background" } : { ...page, image: trim(page.image) as string }) };
+  }
+  // Two Quality Assurance points on Infrastructure carried product-benefit titles that didn't match their text.
+  if (Array.isArray(raw.originalPages)) {
+    const retitle = (text: unknown) => typeof text !== "string" ? text : text
+      .replace(/^Long-term Savings on Maintenance and Requires Minimal Upkeep: (We follow an inline process check)/, "Inline process check: $1")
+      .replace(/^Available in a Range of Colors & Finishes with Sleek & Modern Designs: (Before being dispatched)/, "Final inspection before dispatch: $1");
+    raw = { ...raw, originalPages: (raw.originalPages as { route?: string; blocks?: { text?: string }[] }[]).map(page => page.route === "about/infrastructure" && Array.isArray(page.blocks)
+      ? { ...page, blocks: page.blocks.map(b => ({ ...b, text: retitle(b.text) as string })) } : page) };
+  }
+  // The blog list moved to three columns: nine posts a page instead of the earlier eight.
+  if (raw.blog && typeof raw.blog === "object" && (raw.blog as { postsPerPage?: number }).postsPerPage === 8) raw = { ...raw, blog: { ...raw.blog, postsPerPage: 9 } };
   // One-time menu and layout updates for stored content (each step is safe to repeat):
   // 1. the sitemap moves from the Resources menu to a footer link;
   // 2. a top-level Visualizer link and its page are added after Our network;
   // 3. Resources gains a Planning tools group, every journey shows the visualizer,
-  //    and the visualizer no longer carries the Third Eye View label.
-  if (raw.navRevision !== 3 && raw.site && typeof raw.site === "object") {
+  //    and the visualizer no longer carries the Third Eye View label;
+  // 4. the top-level Visualizer link leaves the menu (it is now a button beside Let's talk).
+  if (raw.navRevision !== 3 && raw.navRevision !== 4 && raw.site && typeof raw.site === "object") {
     type NavItem = { href: string; children?: { href: string }[] };
     const site = raw.site as { nav?: NavItem[]; footerLinks?: { href: string }[] };
     const footerLinks = Array.isArray(site.footerLinks) ? site.footerLinks : [];
@@ -327,6 +370,14 @@ export function validateContent(input: unknown) {
         footerLinks: footerLinks.some(link => link.href === "/sitemap.html") ? footerLinks : [...footerLinks, { label: "Sitemap", href: "/sitemap.html", group: "Information" }],
       } };
   }
+  // The catalogue card used a small brochure cut-out; swap in the full catalogue cover photo, unless the owner changed it.
+  if (Array.isArray(raw.resources)) raw = { ...raw, resources: (raw.resources as { slug?: string; image?: string }[]).map(r =>
+    r.slug === "product-catalogue" && r.image === "/assets/images/homepage/brochure.png" ? { ...r, image: "/citybond/catalogue-cover.webp" } : r) };
+  if (raw.navRevision !== 4 && raw.site && typeof raw.site === "object") {
+    const site = raw.site as { nav?: { href: string; children?: unknown[] }[] };
+    const nav = Array.isArray(site.nav) ? site.nav.filter(item => item.href !== "/visualizer" || (Array.isArray(item.children) && item.children.length > 0)) : site.nav;
+    raw = { ...raw, navRevision: 4, site: { ...site, nav } };
+  }
   // One-time spelling fixes in imported copy (see copy-fixes.ts); later owner edits are kept.
   if (raw.copyRevision !== 1) {
     const fixed: Record<string, unknown> = { copyRevision: 1 };
@@ -347,6 +398,8 @@ export function validateContent(input: unknown) {
   const site = raw.site && typeof raw.site === "object" ? raw.site as Record<string, unknown> : undefined;
   if (site && (!site.footerLogo || site.footerLogo === "/citybond/brand-lockup.svg"))
     raw = { ...raw, site: { ...site, footerLogo: "/citybond/brand-lockup-white.svg" } };
+  // Job openings arrived with the Careers tab; stored content without them starts from the current openings.
+  if (!Array.isArray(raw.jobs)) raw = { ...raw, jobs: seed.jobs };
   const c = contentSchema.parse({
     ...raw,
     ...(raw.routeRevision !== 2

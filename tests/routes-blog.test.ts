@@ -19,8 +19,9 @@ test('public links preserve legacy spellings, suffixes, queries and fragments', 
 test('imported blog pagination and historical archives use one template', () => {
   const first=resolveBlog('blog',c), second=resolveBlog('blog/page/2',c);
   assert.ok(first?.kind==='index' && second?.kind==='index');
-  assert.equal(first.total,73); assert.equal(first.posts.length,8);assert.equal(first.totalPages,10);
-  assert.equal(second.posts.length,8);
+  // Nine a page (three rows of three); old page links past the end still resolve.
+  assert.equal(first.total,73); assert.equal(first.posts.length,9);assert.equal(first.totalPages,9);
+  assert.equal(second.posts.length,9);
   assert.ok(!first.posts.some(a=>second.posts.some(b=>a.slug===b.slug)));
   for(const path of ['blog/page/7','blog/page/9','blog/page/10','blog/author/b-k-narayanan/page/7','blog/2023/05','blog/web-stories/page/3']) assert.equal(resolveBlog(path,c)?.kind,'index',path);
   const author=resolveBlog('blog/author/b-k-narayanan',c);assert.ok(author?.kind==='index');assert.equal(author.total,65);
@@ -53,4 +54,14 @@ test('older content gains required pages and editable navigation without losing 
   assert.equal(migrated.pages.length,seed.pages.length);
   assert.equal(migrated.blogs.length,seed.blogs.length);
   assert.ok(migrated.site.nav[0].children.length>10);
+});
+
+test('stored menus lose the top-level Visualizer tab but keep it under Resources',()=>{
+  const old=structuredClone(seed) as typeof seed & { navRevision?: number };
+  old.navRevision=3;
+  old.site.nav=[...old.site.nav,{label:'Visualizer',href:'/visualizer',children:[]}];
+  const migrated=validateContent(old);
+  assert.ok(!migrated.site.nav.some(item=>item.href==='/visualizer'));
+  assert.ok(migrated.site.nav.find(item=>item.href==='/resources')!.children.some(child=>child.href==='/visualizer'));
+  assert.equal(migrated.navRevision,4);
 });

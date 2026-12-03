@@ -27,8 +27,12 @@ async function pageData({ params, searchParams }: Props) {
         ...stored,
         blogs: stored.blogs.filter((p) => p.status === "published"),
       };
-  const blog = resolveBlog(raw, c, q, preview);
   const route = resolveRoute(raw, c);
+  // Resource "articles" are summaries of full blog articles: show the full article in the article template.
+  const resourceArticle = route?.startsWith("resources/") && c.resources.find(r => "resources/" + r.slug === route)?.type === "article"
+    ? c.blogs.find(p => p.kind === "article" && p.slug === route.slice("resources/".length))
+    : undefined;
+  const blog = resourceArticle ? { kind: "post" as const, post: resourceArticle } : resolveBlog(raw, c, q, preview);
   if (!blog && route === null) notFound();
   return {
     raw,
@@ -41,7 +45,13 @@ async function pageData({ params, searchParams }: Props) {
       ...c,
       // Only the current article body is needed by the public renderer.
       blogs: c.blogs.map(post => ({...post, contentHtml: "", body: [], storyPages: []})),
-      originalPages: c.originalPages.filter((p) => p.route === route),
+      // City pages and the shared "Cities we serve" list also need the Network page's city map icons
+      // (media blocks only, no wording).
+      originalPages: c.originalPages.filter((p) => p.route === route).concat(
+        route !== "network"
+          ? c.originalPages.filter((p) => p.route === "network").map(p => ({ ...p, blocks: p.blocks.filter(b => p.media.some(m => m.at === b.id)), description: "" }))
+          : [],
+      ),
     },
     blog,
     route: route ?? "blog",

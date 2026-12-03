@@ -43,23 +43,140 @@
 .enquiry-form [aria-invalid="true"] { border-color: #a01b24; }
 .enquiry-form .form-status[role="alert"] { color: #a01b24; }
 
-/* Third Eye View: service steps beside the request form, then a pointer to the instant visualizer */
-.third-eye-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; padding-block: 8px 64px; }
-.third-eye-layout h2 { font-family: var(--font-sans); font-size: 26px; font-weight: 500; line-height: 1.25; margin: 0 0 24px; color: var(--ink); }
-.third-eye-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.third-eye-steps li { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 16px; padding: 16px 20px; background: #f7f7fa; border: 1px solid var(--line); border-radius: 14px; }
-.third-eye-steps li > span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--brand-navy); color: #fff; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; }
-.planning-page .third-eye-steps p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
-.planning-page .third-eye-note { margin: 20px 0 0; padding-left: 14px; border-left: 3px solid var(--brand-red); font-size: 15px; line-height: 1.6; color: var(--muted); }
-.third-eye-form h2 { margin-bottom: 20px; }
-.visualizer-promo { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 72px; padding: 36px 40px; border-radius: 20px; background: linear-gradient(115deg, #25225e, #17153f); color: #fff; }
-.site-shell .visualizer-promo .eyebrow { color: var(--brand-lavender); }
-.visualizer-promo h2 { margin: 8px 0 8px; color: #fff; font-size: clamp(26px, 2.6vw, 36px); }
-.site-shell .visualizer-promo p:not(.eyebrow) { margin: 0; max-width: 52ch; color: #d4d2e5; font-size: 16px; }
-.visualizer-promo .button { flex: none; background: #fff; color: var(--ink); }
+.third-eye-note { margin: 32px 0 0; padding-left: 14px; border-left: 3px solid var(--brand-red); font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+/* Visualizer page: hero with how-it-works, the tool between short centred lines, tips and a Third Eye View pointer */
+/* Hero: copy on the left, the before/after slider on the right (same layout as Third Eye View) */
+.visualizer-page .viz-hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding-block: 56px 64px; }
+.visualizer-page .viz-hero h1 { font-size: clamp(44px, 5.4vw, 80px); line-height: .95; margin: 10px 0 18px; }
+.site-shell .visualizer-page .viz-hero-description { max-width: 46ch; font-size: 18px; line-height: 1.65; color: var(--muted); margin: 0; }
+.viz-stage-band { position: relative; padding-block: 48px 40px; }
+/* Short centred lines above and below the tool, matching the Our Network map */
+.viz-stage-band::before, .viz-stage-band::after { content: ""; position: absolute; left: 50%; width: min(60%, 820px); height: 1px; background: #e2e1ea; transform: translateX(-50%); }
+.viz-stage-band::before { top: 0; }
+.viz-stage-band::after { bottom: 0; }
+.viz-stage-band .nv { padding-top: 20px; }
+/* Third Eye View pointer: light card with the 3D drawing beside the finished project */
+.viz-third-eye { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 40px; align-items: center; margin-block: 48px 80px; padding: 36px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(120deg, #fff 40%, #f3f2f9); }
+.viz-third-eye h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1; margin: 10px 0 14px; color: var(--ink); }
+.site-shell .viz-third-eye-copy > p:not(.eyebrow) { margin: 0 0 26px; max-width: 42ch; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.viz-third-eye-media { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.viz-third-eye-media img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 14px; box-shadow: 0 16px 32px -24px rgb(32 30 87 / .5); }
 @media (max-width: 900px) {
-  .third-eye-layout { grid-template-columns: 1fr; gap: 32px; padding-bottom: 48px; }
-  .third-eye-steps li { grid-template-columns: 44px 1fr; padding: 14px 16px; }
-  .third-eye-steps li > span { width: 44px; height: 44px; font-size: 14px; }
-  .visualizer-promo { flex-direction: column; align-items: flex-start; padding: 28px 22px; margin-bottom: 48px; }
+  .visualizer-page .viz-hero { grid-template-columns: 1fr; gap: 28px; padding-block: 32px 28px; }
+  .viz-stage-band { padding-block: 32px 40px; }
+  .viz-stage-band::before, .viz-stage-band::after { width: 70%; }
+  .viz-third-eye { grid-template-columns: 1fr; gap: 24px; padding: 22px; margin-block: 32px 48px; }
+}
+@media (max-width: 600px) {
+  .visualizer-page .viz-hero-description { font-size: 16px; }
+}
+
+
+/* Third Eye View page: editorial title, a 3D-vs-actual comparison slider, then one request section */
+.third-eye-page .te-hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding-block: 56px 72px; }
+.third-eye-page .te-hero h1 { font-size: clamp(44px, 4.6vw, 72px); line-height: .92; margin: 0 0 10px; }
+.third-eye-page .te-tagline { margin: 0 0 20px; font-family: var(--font-heading); font-size: clamp(22px, 2vw, 30px); line-height: 1; text-transform: uppercase; color: var(--brand-red); }
+.site-shell .third-eye-page .te-lead { max-width: 52ch; margin: 0 0 26px; font-size: 16px; line-height: 1.7; color: var(--muted); }
+.te-compare { position: relative; width: 100%; margin: 0; aspect-ratio: 8 / 5; border-radius: 22px; overflow: hidden; background: #eceaf4; box-shadow: 0 40px 80px -50px rgb(32 30 87 / .6); user-select: none; }
+.te-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.te-compare-before { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.te-compare::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 12px #0003; pointer-events: none; }
+.te-compare-handle { position: absolute; z-index: 2; top: 50%; left: var(--split); display: grid; place-items: center; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #fff; box-shadow: 0 6px 20px #20195740; pointer-events: none; }
+.te-compare-handle svg { width: 24px; height: 24px; fill: none; stroke: var(--brand-navy); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.te-compare-tag { position: absolute; z-index: 1; top: 20px; padding: 8px 14px; border-radius: 999px; background: #fffffff0; color: var(--brand-navy); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
+.te-compare-tag-before { left: 20px; }
+.te-compare-tag-after { right: 20px; }
+.te-compare input[type=range] { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.te-compare:has(input:focus-visible) .te-compare-handle { outline: 3px solid var(--brand-red); outline-offset: 3px; }
+.te-request-band { position: relative; padding-block: 64px 72px; scroll-margin-top: 90px; }
+/* Short centred lines above and below the request, matching the Visualizer and Our Network pages */
+.te-request-band::before, .te-request-band::after { content: ""; position: absolute; left: 50%; width: min(60%, 820px); height: 1px; background: #e2e1ea; transform: translateX(-50%); }
+.te-request-band::before { top: 0; }
+.te-request-band::after { bottom: 0; }
+.te-request { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; align-items: start; }
+.te-request h2 { font-size: clamp(32px, 3.2vw, 48px); line-height: .95; margin: 0 0 28px; color: var(--ink); }
+/* Steps as a vertical timeline: numbered circles joined by a line running down to the next step */
+.te-steps { --dot: 48px; list-style: none; margin: 0; padding: 0; }
+.te-steps li { position: relative; display: grid; grid-template-columns: var(--dot) 1fr; gap: 20px; align-items: start; padding: 0 0 36px; }
+.te-steps li:last-child { padding-bottom: 0; }
+.te-steps li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--dot) / 2 - 1px); top: calc(var(--dot) + 6px); bottom: 6px; width: 2px; border-radius: 2px; background: var(--brand-red); transform-origin: top; }
+.te-steps li > span { position: relative; z-index: 1; display: grid; place-items: center; width: var(--dot); height: var(--dot); border: 1.5px solid var(--brand-red); border-radius: 50%; background: #fff; font-family: var(--font-heading); font-size: 20px; line-height: 1; color: var(--brand-red); transition: background .3s, color .3s; }
+.te-steps li:hover > span { background: var(--brand-red); color: #fff; }
+/* The last step fills once the list has been scrolled to, and clears again when scrolled back above it */
+.te-steps.is-done li:last-child > span { background: var(--brand-red); color: #fff; transition-delay: var(--fill-delay, 0s); }
+.site-shell .te-steps li p { margin: 0; padding-top: calc((var(--dot) - 27px) / 2); font-size: 18px; line-height: 1.5; color: var(--ink); }
+@media (max-width: 900px) {
+  .third-eye-page .te-hero { grid-template-columns: 1fr; gap: 28px; padding-block: 32px 44px; }
+    .te-compare { border-radius: 16px; aspect-ratio: 4 / 3; }
+  .te-compare-tag { top: 12px; padding: 6px 10px; font-size: 11px; }
+  .te-compare-tag-before { left: 12px; }
+  .te-compare-tag-after { right: 12px; }
+  .te-request-band { padding-block: 40px 48px; }
+  .te-request-band::before, .te-request-band::after { width: 70%; }
+  .te-request { grid-template-columns: 1fr; gap: 40px; }
+  .te-steps { --dot: 40px; }
+  .te-steps li { gap: 16px; padding-bottom: 28px; }
+  .te-steps li > span { font-size: 17px; }
+  .site-shell .te-steps li p { font-size: 16px; padding-top: calc((var(--dot) - 24px) / 2); }
+}
+.te-visualizer-card { margin-block: 64px 80px; }
+.resources-page .te-visualizer-card { margin-top: 16px; }
+.te-visualizer-media figure { position: relative; margin: 0; }
+.te-visualizer-media figure > img, .te-finish-grid > div { display: block; width: 100%; aspect-ratio: 8 / 5; border-radius: 14px; box-shadow: 0 16px 32px -24px rgb(32 30 87 / .5); }
+.te-finish-grid > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px; overflow: hidden; background: #fff; }
+.te-finish-grid img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 0; box-shadow: none; aspect-ratio: auto; }
+.te-visualizer-media figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: #fffffff0; color: var(--brand-navy); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 900px) { .te-visualizer-card { margin-block: 40px 48px; } }
+@media (max-width: 600px) {
+  .te-visualizer-media figcaption { left: 8px; bottom: 8px; padding: 4px 8px; font-size: 10px; letter-spacing: .04em; white-space: nowrap; }
+}
+
+/* Page entrance: hero copy rises in, steps follow one by one; scroll reveals come from useInnerMotion */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes page-fade-scale { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+  .viz-hero-copy > *, .te-hero-copy > * { animation: page-rise .7s cubic-bezier(.22, 1, .36, 1) both; }
+  .viz-hero-copy > :nth-child(2), .te-hero-copy > :nth-child(2) { animation-delay: .08s; }
+  .viz-hero-copy > :nth-child(3), .te-hero-copy > :nth-child(3) { animation-delay: .16s; }
+  .viz-hero-copy > :nth-child(4), .te-hero-copy > :nth-child(4) { animation-delay: .24s; }
+  .viz-hero-copy > :nth-child(n+5), .te-hero-copy > :nth-child(n+5) { animation-delay: .32s; }
+  :is(.te-hero, .viz-hero) .te-compare { animation: page-fade-scale .9s .2s cubic-bezier(.22, 1, .36, 1) both; }
+  .viz-third-eye-media img, .te-finish-grid > div { transition: transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .5s; }
+  .viz-third-eye:hover .viz-third-eye-media > :first-child img, .viz-third-eye:hover .viz-third-eye-media > img:first-child { transform: translateY(-4px) rotate(-.6deg); }
+  .viz-third-eye:hover .viz-third-eye-media > :last-child img, .viz-third-eye:hover .viz-third-eye-media > img:last-child, .viz-third-eye:hover .te-finish-grid > div { transform: translateY(-4px) rotate(.6deg); }
+  /* Steps, one beat (0.6s) each: the circle grows in, its text slides in, then the line draws down
+     and reaches the next circle exactly as that circle starts. */
+  @keyframes te-step-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+  @keyframes te-step-text { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+  @keyframes te-step-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .te-steps.is-armed li > span, .te-steps.is-armed li p { opacity: 0; }
+  .te-steps.is-armed li::after { transform: scaleY(0); }
+  .te-steps.is-live li > span { animation: te-step-pop .4s calc(var(--i) * .6s) cubic-bezier(.22, 1, .36, 1) both; }
+  .te-steps.is-live li p { animation: te-step-text .5s calc(var(--i) * .6s + .08s) cubic-bezier(.22, 1, .36, 1) both; }
+  .te-steps.is-live li::after { animation: te-step-draw .3s calc(var(--i) * .6s + .3s) cubic-bezier(.45, 0, .55, 1) both; }
+  .te-compare-handle { transition: transform .25s; }
+  .te-compare:hover .te-compare-handle { transform: scale(1.08); }
+}
+
+/* Buttons on the Visualizer, Third Eye View and Resources pages: solid navy for the main action, navy outline for secondary */
+.site-shell :is(.visualizer-page, .third-eye-page, .resources-page, .products-page) .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 48px; padding: 12px 22px; border: 1.5px solid var(--brand-navy); border-radius: 10px;
+  background: var(--brand-navy); color: #fff;
+  font-size: 15px; font-weight: 500; letter-spacing: .01em; line-height: 1;
+  box-shadow: 0 10px 22px -14px rgb(32 30 87 / .7);
+  transition: background .25s, color .25s, border-color .25s, box-shadow .25s, transform .25s;
+}
+.site-shell :is(.visualizer-page, .third-eye-page, .resources-page, .products-page) .button > span { font-size: 17px; line-height: 1; transition: transform .25s; }
+.site-shell :is(.visualizer-page, .third-eye-page, .resources-page, .products-page) .button:hover:not(:disabled) { background: #2d2a75; border-color: #2d2a75; color: #fff; transform: translateY(-1px); box-shadow: 0 14px 26px -14px rgb(32 30 87 / .8); }
+.site-shell :is(.visualizer-page, .third-eye-page, .resources-page, .products-page) .button:hover:not(:disabled) > span { transform: translate(2px, -2px); }
+.site-shell :is(.visualizer-page, .third-eye-page, .resources-page, .products-page) .button:focus-visible { outline: 3px solid var(--brand-lavender); outline-offset: 3px; }
+/* Secondary: the cross-link cards */
+.site-shell :is(.visualizer-page, .third-eye-page, .resources-page, .products-page) .viz-third-eye .button { background: transparent; color: var(--brand-navy); box-shadow: none; }
+.site-shell :is(.visualizer-page, .third-eye-page, .resources-page, .products-page) .viz-third-eye .button:hover { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; box-shadow: 0 10px 22px -14px rgb(32 30 87 / .7); }
+/* The request form's submit matches the main action */
+.site-shell .third-eye-page .enquiry-surface .button { min-width: 0; border-radius: 10px; }
+@media (max-width: 600px) {
+  .site-shell :is(.visualizer-page, .third-eye-page, .resources-page, .products-page) .button { width: 100%; }
 }
