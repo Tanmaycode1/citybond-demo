@@ -92,3 +92,20 @@ button.careers-apply:hover .card-arrow { background: #fff; color: var(--brand-re
 @media (prefers-reduced-motion: reduce) {
   .careers-job-body, .careers-job-body > div, .careers-job-plus { transition: none; }
 }
+
+/* Become a dealer: shares the careers layout (stories, form beside its copy) */
+.site-shell .dealer-page h2 { margin: 0; font-family: var(--font-heading); font-size: clamp(32px, 3.4vw, 44px); font-weight: 400; line-height: 1; letter-spacing: .01em; text-transform: uppercase; color: var(--brand-navy); }
+.dealer-page .product-hero-actions { margin-top: 26px; }
+.dealer-page a.product-cta { text-decoration: none; }
+.dealer-facts { margin-top: 0; }
+.dealer-stories figcaption { display: flex; align-items: center; gap: 12px; letter-spacing: .02em; text-transform: none; }
+.dealer-stories figcaption::before { display: none; }
+.dealer-stories figcaption img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.dealer-stories figcaption span { display: grid; gap: 2px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.dealer-stories figcaption strong { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-navy); }
+.dealer-stories figcaption strong::after { display: none; }
+.dealer-form .careers-apply-copy > img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 24px; border-radius: 16px; }
+.dealer-contact { display: grid; gap: 14px; margin: 22px 0 0; }
+.dealer-contact dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-red); }
+.dealer-contact dd { margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.dealer-contact a { color: var(--brand-navy); font-weight: 600; }

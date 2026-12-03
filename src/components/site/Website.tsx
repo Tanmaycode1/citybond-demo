@@ -2976,6 +2976,65 @@ function RolePicker({ label, value, options, onChange }: { label: string; value:
     </ul>
   </div>;
 }
+/** Become a dealer: About-style hero with the showroom photo, the network in numbers, dealers' own stories, then the
+ *  call-back form beside the head office details. */
+function DealerPage({ page }: { page: ContentPage }) {
+  const c = useContent();
+  const u = c.ui;
+  const original = useOriginalPage();
+  const blocks = original?.blocks || [];
+  const lead = blocks.find(b => b.type === "paragraph");
+  const photo = original?.media.find(m => m.at === lead?.id && m.layout !== "avatar")?.images[0];
+  const storiesAt = blocks.findIndex(b => b.type === "heading" && /stor/i.test(b.text));
+  const formAt = blocks.findIndex(b => b.type === "heading" && /call/i.test(b.text));
+  const stories = (storiesAt >= 0 ? blocks.slice(storiesAt + 1, formAt > storiesAt ? formAt : undefined) : [])
+    .filter(b => b.type === "paragraph")
+    .reduce<{ quote: string; who?: string; avatar?: string }[]>((list, b) => {
+      const avatar = original?.media.find(m => m.at === b.id && m.layout === "avatar")?.images[0]?.image;
+      if (b.text.length > 90) list.push({ quote: b.text, avatar });
+      else if (list.length) list[list.length - 1].who = b.text;
+      return list;
+    }, []);
+  const facts = (u.dealerFacts || "").split("|").map(f => f.split("::").map(t => t.trim())).filter(f => f[0] && f[1]);
+  return <div className="company-page about-page dealer-page">
+    <section className={`wrap about-hero${photo || page.image ? "" : " no-photo"}`}>
+      <div>
+        <p className="eyebrow">{page.eyebrow}</p>
+        <h1>{original?.title || page.title}</h1>
+        {(original?.description || page.description) && <p className="about-intro">{original?.description || page.description}</p>}
+        {lead && <div className="about-hero-lead"><ClampedText paras={[lead.text]} limit={260} /></div>}
+        <div className="product-hero-actions">
+          <a className="company-leader-more product-cta" href="#dealer-form">{formAt >= 0 ? blocks[formAt].text : u.contact}<span className="card-arrow"><CardArrow /></span></a>
+          <Link className="product-text-link" href="/products">{u.dealerExplore}<span aria-hidden="true">→</span></Link>
+        </div>
+      </div>
+      {(photo || page.image) && <Photo src={photo?.image || page.image} alt={photo?.imageAlt || page.imageAlt} eager />}
+    </section>
+    {facts.length > 0 && <dl className="wrap soffit-facts dealer-facts">{facts.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl>}
+    {stories.length > 0 && <section className="wrap about-stories no-photo careers-stories dealer-stories">
+      <div>
+        <h2>{blocks[storiesAt].text}</h2>
+        <div className="careers-story-grid">{stories.map(st => { const [name, ...rest] = (st.who || "").split(","); return <figure key={st.quote}>
+          <span aria-hidden="true">“</span>
+          <blockquote>{st.quote}</blockquote>
+          {st.who && <figcaption>{st.avatar && <img src={st.avatar} alt="" loading="lazy" />}<span><strong>{name.trim()}</strong>{rest.join(",").trim()}</span></figcaption>}
+        </figure>; })}</div>
+      </div>
+    </section>}
+    <section className="wrap careers-apply-section dealer-form" id="dealer-form">
+      <div className="careers-apply-copy">
+        <h2>{formAt >= 0 ? blocks[formAt].text : u.contact}</h2>
+        {blocks[formAt + 1]?.type === "paragraph" && <p>{blocks[formAt + 1].text}</p>}
+        {page.image && <Photo src={page.image} alt={page.imageAlt} />}
+        <dl className="dealer-contact">
+          <div><dt>{u.headOffice}</dt><dd>{c.site.address}</dd></div>
+          <div><dt>{u.dealerCall}</dt><dd><a href={`tel:${c.site.phone.replaceAll(" ", "")}`}>{c.site.phone}</a> · <a href={`mailto:${c.site.email}`}>{c.site.email}</a></dd></div>
+        </dl>
+      </div>
+      <EnquiryForm c={c} type="dealer" />
+    </section>
+  </div>;
+}
 /** Careers: an About-style hero, the open roles (from the portal's Careers tab) as rows that open to show the
  *  role, colleagues' stories, then the application form, which records the role being applied for. */
 function CareersPage({ page }: { page: ContentPage }) {
@@ -3223,7 +3282,8 @@ export function Website({
   else if (route === "visualizer") body = <VisualizerPage page={p!} />;
   else if (route === "product-finder") body = <Quiz />;
   else if (route === "careers" && p) body = <CareersPage page={p} />;
-  else if (["contact", "become-a-dealer", "samples"].includes(route))
+  else if (route === "become-a-dealer" && p) body = <DealerPage page={p} />;
+  else if (["contact", "samples"].includes(route))
     body = (
       <ContactPage
         page={p!}
