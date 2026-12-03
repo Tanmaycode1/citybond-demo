@@ -199,3 +199,59 @@
 @media (max-width: 900px) {
   .metacity-profiles, .metacity-specs, .metacity-sample { grid-template-columns: 1fr; gap: 24px; }
 }
+
+/* Soffit panels */
+.soffit-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 8px auto 0; border-block: 1px solid var(--line); }
+.soffit-facts > div { position: relative; padding: 22px 12px; text-align: center; }
+.soffit-facts > div + div::before { content: ""; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px; background: var(--line); }
+.soffit-facts dt { font-family: var(--font-heading); font-size: 44px; line-height: 1; color: var(--brand-navy); }
+.soffit-facts dd { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.soffit-page .product-block:first-of-type { border-top: 0; }
+.soffit-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+.site-shell .soffit-page .soffit-split > div > p, .site-shell .soffit-page .soffit-cta p { margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #4a4958; }
+.soffit-ticks { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.soffit-ticks li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; color: var(--ink); }
+.soffit-ticks li > span { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-red); color: #fff; }
+.soffit-columns, .soffit-features, .soffit-steps { display: grid; margin: 28px 0 0; padding: 0; list-style: none; }
+.soffit-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.soffit-columns li, .soffit-features li { position: relative; padding-top: 18px; border-top: 1px solid var(--line); }
+.soffit-columns li::before, .soffit-features li::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--brand-red); transition: width .45s ease; }
+.soffit-columns li:hover::before, .soffit-features li:hover::before { width: 100%; }
+.soffit-columns li > span { font-family: var(--font-heading); font-size: 26px; color: var(--brand-red); }
+.site-shell .soffit-page :is(.soffit-columns, .soffit-features, .soffit-steps) h3 { margin: 8px 0 0; font-family: var(--font-heading); font-size: 24px; font-weight: 400; line-height: 1.05; text-transform: uppercase; color: var(--brand-navy); }
+.site-shell .soffit-page :is(.soffit-columns, .soffit-features, .soffit-steps) p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #4a4958; }
+.soffit-features { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; }
+.soffit-finish-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.soffit-finish-grid strong { display: block; margin-top: -4px; font-size: 13px; font-weight: 600; color: var(--brand-navy); }
+.site-shell .soffit-page .soffit-finish-note { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.soffit-availability { margin-top: 28px; border-top: 1px solid var(--line); }
+.soffit-availability-head, .soffit-availability-row { display: grid; grid-template-columns: minmax(0, 2fr) repeat(var(--cols), minmax(0, 1fr)); gap: 12px; align-items: center; }
+.soffit-availability-head { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 700; letter-spacing: .1em; line-height: 1.4; text-transform: uppercase; white-space: pre-line; color: var(--brand-red); }
+.soffit-availability-head span:not(:first-child), .soffit-availability-row > span:not(:first-child) { text-align: center; }
+.soffit-availability-row { padding: 12px 0; border-bottom: 1px solid var(--line); transition: background .2s; }
+.soffit-availability-row:hover { background: #fafafc; }
+.soffit-availability-row small { display: block; font-size: 12px; font-weight: 700; color: var(--brand-red); }
+.soffit-availability-row strong { display: block; font-family: var(--font-heading); font-size: 22px; font-weight: 400; line-height: 1; text-transform: uppercase; color: var(--brand-navy); }
+.soffit-availability-row .is-yes { display: grid; place-items: center; color: var(--brand-navy); }
+.soffit-availability-row .is-yes svg { width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: #f1f0f6; }
+.soffit-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.soffit-steps li { position: relative; }
+.soffit-steps li > span { position: relative; z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; border: 1.5px solid var(--brand-red); border-radius: 50%; background: #fff; font-family: var(--font-heading); font-size: 22px; color: var(--brand-red); transition: background .3s, color .3s; }
+.soffit-steps li:not(:last-child)::after { content: ""; position: absolute; left: 64px; right: -16px; top: 26px; height: 1px; background: var(--line); }
+.soffit-steps li:hover > span { background: var(--brand-red); color: #fff; }
+.soffit-steps h3 { margin-top: 18px !important; }
+.soffit-cta { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: end; }
+@media (max-width: 1000px) {
+  .soffit-columns, .soffit-features, .soffit-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .soffit-steps li::after { display: none; }
+}
+@media (max-width: 760px) {
+  .soffit-split, .soffit-cta { grid-template-columns: 1fr; gap: 24px; }
+  .soffit-facts dt { font-size: 32px; }
+  .soffit-columns, .soffit-features, .soffit-steps { grid-template-columns: 1fr; }
+  .soffit-finish-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* The chart stays a chart on phones and scrolls sideways, with the finish names pinned on the left. */
+  .soffit-availability { overflow-x: auto; scrollbar-width: thin; }
+  .soffit-availability-head, .soffit-availability-row { min-width: 620px; grid-template-columns: 130px repeat(var(--cols), minmax(0, 1fr)); }
+  .soffit-availability-head > span:first-child, .soffit-availability-row > span:first-child { position: sticky; left: 0; z-index: 1; background: #fff; }
+}

@@ -1213,6 +1213,126 @@ function MetacityDetail({ product }: { product: Product }) {
     <ContactSection />
   </div>;
 }
+/** The site's FAQ list: one question open at a time, the answer sliding open (city pages, Soffit panels). */
+function FaqList({ items }: { items: { q: string; a: string }[] }) {
+  const [open, setOpen] = useState(0);
+  const id = useId();
+  return <div className="faq-list">{items.map((f, i) => <div className="city-faq-item" key={f.q} data-open={open === i || undefined}>
+    <h3><button type="button" aria-expanded={open === i} aria-controls={`${id}-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>{f.q}<span aria-hidden="true" /></button></h3>
+    <div className="city-faq-answer" id={`${id}-${i}`} role="region" aria-hidden={open !== i}><div><p>{f.a}</p></div></div>
+  </div>)}</div>;
+}
+/** Soffit panels: the long imported page laid out in the product-page style. Sections are bound to the imported
+ *  block IDs (as the homepage and Metacity are), so wording edits in the portal still show up in place. */
+function SoffitDetail({ product }: { product: Product }) {
+  const c = useContent();
+  const ui = c.ui;
+  const original = useOriginalPage();
+  const blocks = original?.blocks || [];
+  const at = (id: string) => blocks.findIndex(b => b.id === id);
+  const text = (id: string) => blocks[at(id)]?.text || "";
+  const range = (from: string, to: string) => { const i = at(from), j = at(to); return i >= 0 && j >= i ? blocks.slice(i, j + 1) : []; };
+  // Heading + paragraph pairs inside a range.
+  const pairs = (from: string, to: string) => range(from, to).reduce<{ title: string; text: string }[]>((list, b) => {
+    if (b.type === "heading") list.push({ title: b.text, text: "" });
+    else if (b.type === "paragraph" && list.length && !list[list.length - 1].text) list[list.length - 1].text = b.text;
+    return list;
+  }, []);
+  const facts = range("original-0005", "original-0007").map(b => b.text.match(/^(\S+(?:\s+Yrs)?)\s+(.+)$/)).filter((m): m is RegExpMatchArray => !!m).map(m => ({ value: m[1], label: m[2] }));
+  const reasons = blocks[at("original-0011")]?.items || [];
+  const approach = pairs("original-0015", "original-0022");
+  const features = pairs("original-0054", "original-0069");
+  const steps = pairs("original-0074", "original-0084");
+  const faqs = pairs("original-0092", "original-0115");
+  const table = blocks.find(b => b.type === "table");
+  const spec = table ? readSpecTable(table.rows) : undefined;
+  const [finish, setFinish] = useState(0);
+  const label = (name = "") => { const m = name.match(/^([A-Z]{2}-\d+)\s+(.+)$/); return m ? { code: m[1], name: m[2] } : { code: "", name }; };
+  const noteFor = (name: string) => { const i = blocks.findIndex(b => b.type === "paragraph" && b.text.trim().toLowerCase() === name.toLowerCase()); return i >= 0 ? blocks[i + 1]?.text : ""; };
+  const current = product.finishes[finish];
+  const currentLabel = label(current?.name);
+  const sampleHref = `/samples?product=${product.slug}`, supportHref = `/contact?product=${product.slug}`;
+  const check = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>;
+  return <div className="product-template product-page soffit-page">
+    <section className="wrap about-hero product-hero">
+      <div>
+        <p className="eyebrow"><Link href="/products">{ui.productsCrumb}</Link> / {product.category} / {product.collection}</p>
+        <h1>{product.name}</h1>
+        <p className="about-intro">{original?.description || product.description}</p>
+        <div className="product-hero-actions">
+          <Link className="company-leader-more product-cta" href={sampleHref}>{ui.sample}<span className="card-arrow"><CardArrow /></span></Link>
+          <Link className="product-text-link" href={supportHref}>{ui.technical}<span aria-hidden="true">→</span></Link>
+        </div>
+      </div>
+      <Photo src={product.image} alt={product.imageAlt} eager />
+    </section>
+    {facts.length > 0 && <dl className="wrap soffit-facts">{facts.map(f => <div key={f.label}><dt>{f.value}</dt><dd>{f.label}</dd></div>)}</dl>}
+
+    {reasons.length > 0 && <section className="wrap product-block soffit-split">
+      <div><h2>{text("original-0009")}</h2><p>{text("original-0010")}</p></div>
+      <ul className="soffit-ticks">{reasons.map(r => <li key={r}><span>{check}</span>{r}</li>)}</ul>
+    </section>}
+
+    {approach.length > 0 && <section className="wrap product-block">
+      <div className="product-block-head"><h2>{text("original-0013")}</h2><p>{text("original-0014")}</p></div>
+      <ol className="soffit-columns">{approach.map((x, i) => <li key={x.title}><span>{String(i + 1).padStart(2, "0")}</span><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+    </section>}
+
+    {product.finishes.length > 0 && <section className="wrap product-block" id="product-finishes">
+      <div className="product-block-head"><h2>{text("original-0024")}</h2><p>{text("original-0025")}</p></div>
+      <div className="finish-explorer">
+        <figure className="finish-preview">
+          {current?.image ? <img key={current.image} src={current.image} alt={current.name} /> : <span style={{ background: current?.hex }} />}
+          <figcaption>{currentLabel.code && <span>{currentLabel.code}</span>}<strong>{currentLabel.name}</strong></figcaption>
+          {noteFor(currentLabel.name) && <p className="soffit-finish-note">{noteFor(currentLabel.name)}</p>}
+        </figure>
+        <div className="finish-grid soffit-finish-grid" role="radiogroup" aria-label={text("original-0024")}>
+          {product.finishes.map((f, i) => <button type="button" role="radio" aria-checked={finish === i} key={f.name} onClick={() => setFinish(i)} title={f.name}>
+            <span className="finish-thumb">{f.image ? <img src={f.image} alt="" loading="lazy" /> : <span style={{ background: f.hex }} />}</span>
+            <small>{label(f.name).code}</small>
+            <strong>{label(f.name).name}</strong>
+          </button>)}
+        </div>
+      </div>
+    </section>}
+
+    {spec && spec.rows.length > 0 && <section className="wrap product-block" id="product-specs">
+      <div className="product-block-head"><h2>{text("original-0048")}</h2><p>{text("original-0049")}</p></div>
+      {/* Availability: a tick for each length and trim a finish comes in. */}
+      <div className="soffit-availability" style={{ "--cols": spec.header.length - 2 } as CSSProperties}>
+        <div className="soffit-availability-head"><span>{spec.header[1]}</span>{spec.header.slice(2).map(h => <span key={h}>{h.replace(/\s*(\d+\s*MM)$/i, "\n$1")}</span>)}</div>
+        {spec.rows.map(r => <div className="soffit-availability-row" key={r[0]}>
+          <span><small>{r[0]}</small><strong>{r[1]}</strong></span>
+          {r.slice(2).map((v, i) => <span key={i} data-label={spec.header[i + 2]} className={/✓|yes/i.test(v) ? "is-yes" : ""}>{/✓|yes/i.test(v) ? check : v || "–"}</span>)}
+        </div>)}
+      </div>
+    </section>}
+
+    {features.length > 0 && <section className="wrap product-block">
+      <div className="product-block-head"><h2>{text("original-0052")}</h2><p>{text("original-0053")}</p></div>
+      <ul className="soffit-features">{features.map(x => <li key={x.title}><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul>
+    </section>}
+
+    {steps.length > 0 && <section className="wrap product-block">
+      <div className="product-block-head"><h2>{text("original-0071")}</h2><p>{text("original-0072")}</p></div>
+      <ol className="soffit-steps">{steps.map((x, i) => <li key={x.title}><span>{String(i + 1).padStart(2, "0")}</span><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+    </section>}
+
+    {faqs.length > 0 && <section className="wrap product-block soffit-split soffit-faq">
+      <div><h2>{text("original-0090")}</h2><p>{text("original-0091")}</p></div>
+      <FaqList items={faqs.map(x => ({ q: x.title, a: x.text }))} />
+    </section>}
+
+    <section className="wrap product-block soffit-cta">
+      <div><h2>{text("original-0086")}</h2><p>{text("original-0087")}</p><p>{text("original-0088")}</p></div>
+      <div className="product-hero-actions">
+        <Link className="company-leader-more product-cta" href={sampleHref}>{ui.sample}<span className="card-arrow"><CardArrow /></span></Link>
+        <Link className="product-text-link" href={supportHref}>{ui.technical}<span aria-hidden="true">→</span></Link>
+      </div>
+    </section>
+    <ContactSection />
+  </div>;
+}
 function ProductDetail({ p }: { p: Product }) {
   const c = useContent();
   const u = c.ui;
@@ -2587,7 +2707,6 @@ function CityPage({ page }: { page: ContentPage }) {
   });
   const cityName = office?.city || page.slug.replace(/^./, ch => ch.toUpperCase());
   // FAQ accordion keeps exactly one answer open; the closing city paragraph starts collapsed.
-  const [openFaq, setOpenFaq] = useState(0);
   const [storyOpen, setStoryOpen] = useState(false);
   return (
     <div className="city-page">
@@ -2647,10 +2766,7 @@ function CityPage({ page }: { page: ContentPage }) {
       </section>}
       {faqs.length > 0 && <section className="wrap city-faq">
         <h2>{heading("Frequently Asked Questions")}</h2>
-        <div>{faqs.map((f, i) => <div className="city-faq-item" key={f.q} data-open={openFaq === i || undefined}>
-          <h3><button type="button" aria-expanded={openFaq === i} aria-controls={`city-faq-${i}`} onClick={() => setOpenFaq(openFaq === i ? -1 : i)}>{f.q}<span aria-hidden="true" /></button></h3>
-          <div className="city-faq-answer" id={`city-faq-${i}`} role="region" aria-hidden={openFaq !== i}><div><p>{f.a}</p></div></div>
-        </div>)}</div>
+        <FaqList items={faqs} />
       </section>}
       {story.length > 0 && <section className="wrap city-story">
         <h2>{u.cityStoryTitle.replace("{city}", cityName)}</h2>
@@ -3083,6 +3199,8 @@ export function Website({
     body = (
       route === "products/metacity"
         ? <MetacityDetail product={c.products.find(product => product.slug === "metacity")!} />
+        : route === "products/soffit-panels"
+        ? <SoffitDetail product={c.products.find(product => product.slug === "soffit-panels")!} />
         : <ProductDetail p={c.products.find(product => product.slug === route.split("/")[1])!} />
     );
   else if (route === "projects") body = <Projects />;
