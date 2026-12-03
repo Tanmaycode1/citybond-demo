@@ -72,15 +72,13 @@ export function HomeContent({
                   alt={c.home.aboutImageAlt}
                   loading="lazy"
                 />
+                {/^\/(stock|images)\//.test(c.home.aboutImage) && <span className="home-photo-note">{c.ui.stockCaption}</span>}
               </div>
               <div className="home-about-copy reveal">
                 <p className="eyebrow">{c.site.tagline}</p>
                 <Heading section={s} />
                 <Copy section={s} />
-                <Link href="/about" className="company-leader-more home-brochure-cta home-about-cta">
-                  {c.ui.learn}
-                  <span className="card-arrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
-                </Link>
+                <Action href="/about">{c.ui.learn}</Action>
               </div>
               <div className="home-stats">
                 {c.home.stats.map((stat) => (
@@ -189,134 +187,104 @@ export function HomeContent({
               </div>
               <div className="home-industry-image reveal">
                 <img src={c.home.image} alt={c.home.imageAlt} loading="lazy" />
+                {/^\/(stock|images)\//.test(c.home.image) && <span className="home-photo-note">{c.ui.stockCaption}</span>}
               </div>
             </section>
           );
         if (s.kind === "projects")
           return (
             <section className="home-projects" key={s.id}>
-              <div className="wrap home-section-heading home-projects-head reveal">
-                <div>
-                  <Heading section={s} />
-                  {/* One line: the intro's first sentence ("CityBond has been building relationships and projects that last."). */}
-                  <p className="home-projects-lead">{(s.blocks.find((b) => b.type === "paragraph")?.text || "").split(/(?<=\.)\s/)[0]}</p>
-                </div>
-                <Link href="/projects" className="company-leader-more home-projects-all">
-                  {c.ui.projectAll}
-                  <span className="card-arrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
-                </Link>
+              <div className="wrap home-section-heading reveal">
+                <Heading section={s} />
+                <Copy section={s} />
               </div>
               {projects}
             </section>
           );
-        if (s.kind === "brochure") {
-          const cover = c.resources.find((r) => r.type === "catalogue");
+        if (s.kind === "brochure")
           return (
-            <section className="home-brochure home-feature wrap reveal" key={s.id}>
-              <div className="home-feature-copy">
-                <p className="eyebrow">{c.ui.homeBrochureEyebrow}</p>
-                <Heading section={s} />
-                <Copy section={s} />
-                <Link href="/catalogue-download" className="company-leader-more home-brochure-cta">
-                  {c.ui.homeBrochureCta}
-                  <span className="card-arrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
-                </Link>
-              </div>
-              {cover?.image && <Link href="/catalogue-download" className="home-feature-photo home-brochure-cover" tabIndex={-1} aria-hidden="true"><img src={cover.image} alt="" loading="lazy" /></Link>}
+            <section className="home-brochure wrap reveal" key={s.id}>
+              <Heading section={s} />
+              <Copy section={s} />
+              <Link
+                href="/catalogue-download"
+                className="home-round-link"
+                aria-label={s.heading?.text || c.ui.resources}
+              >
+                <span aria-hidden="true">↗</span>
+              </Link>
             </section>
           );
-        }
         if (s.kind === "brands")
           return (
             <div key={s.id}>
             <section className="home-brands wrap reveal" key={s.id}>
               <Heading section={s} />
               <Copy section={s} />
-              {/* Two rows of logos sliding in opposite directions, as on the Clientele page. */}
-              <div className="about-ticker about-logo-ticker home-logo-ticker">
-                {[c.brands.slice(0, Math.ceil(c.brands.length / 2)), c.brands.slice(Math.ceil(c.brands.length / 2))].filter((row) => row.length).map((row, r) => (
-                  <div className={`about-ticker-track${r ? " is-reverse" : ""}`} key={r}>
-                    {[0, 1].map((copy) => (
-                      <ul key={copy} aria-hidden={copy ? true : undefined}>
-                        {row.map((b) => <li key={b.name}>{b.image ? <img src={b.image} alt={copy ? "" : b.imageAlt || b.name} loading="lazy" /> : <span>{b.name}</span>}</li>)}
-                      </ul>
-                    ))}
-                  </div>
+              <div>
+                {c.brands.map((b) => (
+                  <span key={b.name}>
+                    {b.image ? (
+                      <img src={b.image} alt={b.imageAlt} loading="lazy" />
+                    ) : (
+                      b.name
+                    )}
+                  </span>
                 ))}
               </div>
             </section>
             {finder}
             </div>
           );
-        if (s.kind === "stories") {
-          // Same story layout as the Careers and Become a dealer pages: open quotes with a red mark, the person's
-          // photo (from Testimonials, matched by first name), name in small capitals and their business below.
-          const pairs = Array.from({ length: Math.ceil(s.blocks.length / 2) }, (_, i) => ({ quote: s.blocks[i * 2]?.text || "", who: s.blocks[i * 2 + 1]?.text || "" }));
+        if (s.kind === "stories")
           return (
-            <section className="home-stories wrap about-stories no-photo careers-stories dealer-stories" key={s.id}>
-              <div>
+            <section className="home-stories wrap" key={s.id}>
+              <div className="reveal">
                 <Heading section={s} />
-                <div className="careers-story-grid">
-                  {pairs.map((p) => {
-                    const [name, ...rest] = p.who.split(",");
-                    const first = name.trim().split(/\s+/)[0]?.toLowerCase();
-                    const avatar = c.testimonials.find((t) => t.name.toLowerCase().startsWith(first))?.image;
-                    return (
-                      <figure key={p.quote}>
-                        <span aria-hidden="true">“</span>
-                        <blockquote>{p.quote}</blockquote>
-                        {p.who && <figcaption>{avatar && <img src={avatar} alt="" loading="lazy" />}<span><strong>{name.trim()}</strong>{rest.join(",").trim()}</span></figcaption>}
-                      </figure>
-                    );
-                  })}
-                </div>
+              </div>
+              <div className="home-quote-grid">
+                {Array.from(
+                  { length: Math.ceil(s.blocks.length / 2) },
+                  (_, i) => (
+                    <blockquote className="reveal" key={s.blocks[i * 2].id}>
+                      <span className="home-quote-mark" aria-hidden="true">
+                        “
+                      </span>
+                      <OriginalBlocks
+                        blocks={s.blocks.slice(i * 2, i * 2 + 1)}
+                      />
+                      <footer>
+                        <OriginalBlocks
+                          blocks={s.blocks.slice(i * 2 + 1, i * 2 + 2)}
+                        />
+                      </footer>
+                    </blockquote>
+                  ),
+                )}
               </div>
             </section>
           );
-        }
         if (s.kind === "awards")
           return (
-            <section className="home-awards home-feature is-flipped wrap reveal" key={s.id}>
-              {c.ui.homeAwardsImage && <div className="home-feature-photo"><img src={c.ui.homeAwardsImage} alt={c.ui.homeAwardsImageAlt} loading="lazy" /></div>}
-              <div className="home-feature-copy">
-                <p className="eyebrow">{c.ui.homeAwardsEyebrow}</p>
-                <Heading section={s} />
-                <Copy section={s} />
-                <Link href="/awards" className="company-leader-more home-brochure-cta">
-                  {c.ui.homeAwardsCta}
-                  <span className="card-arrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
-                </Link>
-              </div>
+            <section className="home-awards wrap reveal" key={s.id}>
+              <Heading section={s} />
+              {c.ui.homeAwardsImage && <img className="home-awards-image" src={c.ui.homeAwardsImage} alt={c.ui.homeAwardsImageAlt} loading="lazy"/>}
+              <Copy section={s} />
+              <Action href="/awards">{c.ui.viewAll}</Action>
             </section>
           );
-        if (s.kind === "certifications") {
-          // The certifying bodies' logos and names, from the Infrastructure page's certifications block.
-          const infra = c.originalPages.find((p) => p.route === "about/infrastructure");
-          const logos = infra?.media.find((m) => m.layout === "logos")?.images || [];
+        if (s.kind === "certifications")
           return (
             <section className="home-certifications wrap reveal" key={s.id}>
-              <div className="home-cert-head">
-                <h2>{(s.heading?.text || "").replace(/:\s*$/, "")}</h2>
-                <Link href="/infrastructure" className="home-cert-link">
-                  {c.pages.find((p) => p.slug === "about/infrastructure")?.title || c.ui.viewAll}
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-              {logos.length > 0 ? (
-                <ul className="home-cert-list">
-                  {logos.map((l) => (
-                    <li key={l.image}>
-                      <img src={l.image} alt="" loading="lazy" />
-                      <span>{l.imageAlt}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                c.ui.homeCertificationsImage && <img className="home-certification-image" src={c.ui.homeCertificationsImage} alt={c.ui.homeCertificationsImageAlt} loading="lazy" />
-              )}
+              <Heading section={s} />
+              {c.ui.homeCertificationsImage && <img className="home-certification-image" src={c.ui.homeCertificationsImage} alt={c.ui.homeCertificationsImageAlt} loading="lazy"/>}
+              <Copy section={s} />
+              <Action href="/infrastructure">
+                {c.pages.find((p) => p.slug === "about/infrastructure")
+                  ?.title || c.ui.viewAll}
+              </Action>
             </section>
           );
-        }
         return (
           <section className="home-extra wrap reveal" key={s.id}>
             <Heading section={s} />
