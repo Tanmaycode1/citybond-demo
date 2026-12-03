@@ -164,67 +164,38 @@
    matches whatever image it is given. The two core pages use wide banners with text, shown at their own 19:10 shape. */
 .about-hero.is-core > img { aspect-ratio: 19 / 10; height: auto; object-fit: cover; }
 
-/* Metacity louvre systems */
-.metacity-page {
-  --metacity-ink: #242420;
-  --metacity-paper: #f5f2ed;
-  background: var(--metacity-paper);
-  color: var(--metacity-ink);
+/* Metacity louvres: the same open style as the other product pages */
+.metacity-profiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
+.metacity-profiles article { position: relative; }
+.metacity-profile-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 18px; background: #eceaf1; box-shadow: 0 24px 48px -36px rgb(32 30 87 / .6); }
+.metacity-profile-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.metacity-profiles article:hover .metacity-profile-photo img { transform: scale(1.05); }
+.metacity-profile-plan { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: #ffffffeb; color: var(--brand-navy); box-shadow: 0 10px 24px -14px rgb(32 30 87 / .6); transition: background .3s, color .3s; }
+.metacity-profiles article:hover .metacity-profile-plan { background: var(--brand-red); color: #fff; }
+.metacity-profile-text { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.metacity-profile-text::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--brand-red); transition: width .5s ease; }
+.metacity-profiles article:hover .metacity-profile-text::before { width: 100%; }
+.metacity-profile-number { font-family: var(--font-heading); font-size: 40px; line-height: .9; color: var(--brand-red); }
+.site-shell .metacity-page .metacity-profile-text h3 { margin: 0; font-family: var(--font-heading); font-size: 34px; font-weight: 400; line-height: 1; text-transform: uppercase; color: var(--brand-navy); }
+.site-shell .metacity-page .metacity-profile-text p { max-width: 46ch; margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #4a4958; }
+.metacity-profile-text ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.metacity-profile-text li { padding: 5px 12px; border-radius: 999px; background: #f1f0f6; font-size: 12px; font-weight: 600; color: var(--brand-navy); }
+@media (max-width: 600px) {
+  .metacity-profile-text { grid-template-columns: 40px minmax(0, 1fr); }
+  .metacity-profile-number { font-size: 32px; }
+  .site-shell .metacity-page .metacity-profile-text h3 { font-size: 28px; }
+  .metacity-profile-plan { width: 48px; height: 48px; top: 12px; right: 12px; }
 }
-.site-shell .metacity-page :is(h1, h2, h3) {
-  margin: 0;
-  color: inherit;
-  font-family: var(--font-heading);
-  font-weight: 400;
-  line-height: .98;
-  text-transform: uppercase;
-}
-.site-shell .metacity-page h1 { font-size: clamp(56px, 8vw, 132px); max-width: 8ch; }
-.site-shell .metacity-page h2 { font-size: clamp(36px, 5vw, 72px); }
-.site-shell .metacity-page h3 { font-size: clamp(32px, 4vw, 52px); }
-.metacity-page a { color: inherit; text-underline-offset: .25em; }
-.metacity-hero { position: relative; isolation: isolate; background: #26221d; color: #fff; }
-.metacity-hero > img, .metacity-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.metacity-hero > img { object-fit: cover; object-position: 58% center; }
-.metacity-hero::after { content: ""; background: linear-gradient(90deg, rgba(24, 20, 17, .94), rgba(24, 20, 17, .75) 39%, rgba(24, 20, 17, .12) 76%); }
-.metacity-hero-inner { display: flex; align-items: end; min-height: clamp(530px, 48vw, 710px); padding-block: 52px; }
-.metacity-intro { max-width: 650px; }
-.site-shell .metacity-hero .eyebrow { margin: 0 0 22px; color: #f5e9db; }
-.metacity-intro > p:not(.eyebrow), .metacity-sample p { max-width: 43ch; margin: 20px 0 0; line-height: 1.65; font-size: 17px; }
-.site-shell .metacity-intro > p:not(.eyebrow) { color: #f8f2ea; }
-.metacity-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-top: 28px; }
-.metacity-actions a, .metacity-section-head a { font-size: 14px; font-weight: 700; }
-.metacity-actions .metacity-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 20px;
-  padding: 13px 18px;
-  border: 1px solid transparent;
-  background: var(--metacity-ink);
-  color: #fff;
-  text-decoration: none;
-}
-.metacity-hero .metacity-primary { background: #f5ede1; color: var(--metacity-ink); }
-.metacity-actions .metacity-primary:hover { background: #9b452a; color: #fff; }
-.metacity-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.metacity-section { padding-block: clamp(45px, 7vw, 96px); }
-#metacity-profiles { scroll-margin-top: 100px; }
-.metacity-section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; margin-bottom: 28px; }
-.metacity-profiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.metacity-profiles article { min-width: 0; background: #ebe4da; }
-.metacity-profiles img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.metacity-profiles article > div { padding: clamp(20px, 3vw, 36px); }
-.metacity-profiles p { margin: 10px 0 0; max-width: 43ch; line-height: 1.55; }
-.metacity-material { background: #282721; color: #f5eee4; }
-.metacity-specs { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.metacity-specs > div { border-top: 1px solid #837a6e; padding-top: 18px; }
-.metacity-specs dt { font: 400 clamp(26px, 3vw, 42px)/1.1 var(--font-heading); }
-.metacity-specs dd { margin: 8px 0 0; max-width: 34ch; line-height: 1.55; }
-.metacity-sample { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 90px); align-items: center; }
-.metacity-sample > img { display: block; width: 100%; height: auto; }
-@media (max-width: 680px) {
-  .metacity-hero-inner { min-height: 570px; padding-block: 32px; }
-  .metacity-hero > img { object-position: 66% center; }
-  .metacity-hero::after { background: linear-gradient(0deg, rgba(24, 20, 17, .97), rgba(24, 20, 17, .75) 56%, rgba(24, 20, 17, .1)); }
-  .metacity-profiles, .metacity-specs, .metacity-sample { grid-template-columns: 1fr; }
+.metacity-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin: 28px 0 0; }
+.metacity-specs > div { position: relative; padding-top: 18px; border-top: 1px solid var(--line); }
+.metacity-specs > div::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--brand-red); transition: width .45s ease; }
+.metacity-specs > div:hover::before { width: 100%; }
+.metacity-specs dt { font-family: var(--font-heading); font-size: 30px; line-height: 1; text-transform: uppercase; color: var(--brand-navy); }
+.metacity-specs dd { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4a4958; }
+.metacity-sample { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+.metacity-sample-photo { overflow: hidden; border-radius: 20px; }
+.metacity-sample-photo img { display: block; width: 100%; height: auto; }
+.site-shell .metacity-page .metacity-sample p { max-width: 52ch; margin: 14px 0 0; font-size: 17px; line-height: 1.7; color: #4a4958; }
+@media (max-width: 900px) {
+  .metacity-profiles, .metacity-specs, .metacity-sample { grid-template-columns: 1fr; gap: 24px; }
 }

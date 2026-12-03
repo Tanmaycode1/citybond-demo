@@ -1143,60 +1143,70 @@ function MetacityDetail({ product }: { product: Product }) {
   const sampleHref = "/samples?product=metacity";
   const supportHref = "/contact?product=metacity";
   const profiles = [
-    { name: copy("original-0046") || "90° Axis", description: copy("original-0047") || "Bendable louvres for continuous corners and changes in direction.", image: "header-img-2.png", alt: "Dark louvres wrapping around the corner of a two-storey building" },
-    { name: copy("original-0048") || "Linear", description: copy("original-0049") || "Straight louvres for regular spacing and clean facade lines.", image: "header-img-1.png", alt: "Straight vertical louvres across a timber-toned facade" },
+    { name: copy("original-0046") || "90° Axis", description: copy("original-0047") || "Bendable louvres for continuous corners and changes in direction.", image: "header-img-2.png", alt: "Dark louvres wrapping around the corner of a two-storey building", tags: ["Corners & curves", "Continuous lines", "Feature facades"] },
+    { name: copy("original-0048") || "Linear", description: copy("original-0049") || "Straight louvres for regular spacing and clean facade lines.", image: "header-img-1.png", alt: "Straight vertical louvres across a timber-toned facade", tags: ["Straight runs", "Even spacing", "Screens & elevations"] },
   ];
 
-  return <div className="metacity-page">
-    <section className="metacity-hero">
-      <Photo src={`${images}/header/header-img.png`} alt="Contemporary facade with vertical louvres and a glass balcony" eager />
-      <div className="wrap metacity-hero-inner">
-        <div className="metacity-intro">
-          <p className="eyebrow"><Link href="/products">{ui.productsCrumb}</Link> / {product.collection}</p>
-          <h1>{product.name}</h1>
-          <p>{copy("original-0025") || "Hybrid architectural louvres for continuous corners and crisp, linear facades."}</p>
-          <div className="metacity-actions">
-            <a className="metacity-primary" href="#metacity-profiles">Explore profiles <span aria-hidden="true">↓</span></a>
-            <Link href={sampleHref}>{ui.sample} <Arrow /></Link>
-          </div>
+  const specs = [
+    { value: "90° bend", text: "Axis louvres turn corners for continuous facade lines." },
+    { value: "18 mm & 24 mm", text: "Panel sizes listed for the Metacity system." },
+    { value: "Roller coating", text: "Corrosion-resistant finish with a 12-year warranty. Ask the team for terms and available shades." },
+  ];
+  // Built from the same parts as the other product pages: About-style hero, open cards, hairlines, outline buttons.
+  return <div className="product-template product-page metacity-page">
+    <section className="wrap about-hero product-hero">
+      <div>
+        <p className="eyebrow"><Link href="/products">{ui.productsCrumb}</Link> / {product.category} / {product.collection}</p>
+        <h1>{product.name}</h1>
+        <p className="about-intro">{copy("original-0025") || "Hybrid architectural louvres for continuous corners and crisp, linear facades."}</p>
+        <div className="product-hero-actions">
+          <Link className="company-leader-more product-cta" href={sampleHref}>{ui.sample}<span className="card-arrow"><CardArrow /></span></Link>
+          <Link className="product-text-link" href={supportHref}>{ui.technical}<span aria-hidden="true">→</span></Link>
         </div>
       </div>
+      <Photo src={`${images}/header/header-img.png`} alt="Contemporary facade with vertical louvres and a glass balcony" eager />
     </section>
 
-    <section className="wrap metacity-section" id="metacity-profiles">
-      <div className="metacity-section-head">
-        <h2>Two louvre profiles</h2>
-      </div>
+    <section className="wrap product-block" id="metacity-profiles">
+      <div className="product-block-head"><h2>Two louvre profiles</h2><p>Choose the profile by the line you want the facade to follow.</p></div>
       <div className="metacity-profiles">
-        {profiles.map(profile => <article key={profile.image}>
-          <Photo src={`${images}/header/${profile.image}`} alt={profile.alt} />
-          <div><h3>{profile.name}</h3><p>{profile.description}</p></div>
+        {profiles.map((profile, i) => <article key={profile.image}>
+          <div className="metacity-profile-photo">
+            <img src={`${images}/header/${profile.image}`} alt={profile.alt} loading="lazy" />
+            {/* A small plan drawing of the louvre: one bending round a corner, one running straight. */}
+            <span className="metacity-profile-plan" aria-hidden="true">
+              {i === 0
+                ? <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M10 40V18a8 8 0 0 1 8-8h20" /><path d="M18 40V24a6 6 0 0 1 6-6h14" opacity=".45" /></svg>
+                : <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M12 8v32M20 8v32M28 8v32M36 8v32" /></svg>}
+            </span>
+          </div>
+          <div className="metacity-profile-text">
+            <span className="metacity-profile-number">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>{profile.name}</h3>
+              <p>{profile.description}</p>
+              <ul>{profile.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+            </div>
+          </div>
         </article>)}
       </div>
     </section>
 
-    <section className="metacity-material">
-      <div className="wrap metacity-section">
-        <div className="metacity-section-head">
-          <h2>Material &amp; installation</h2>
-          <Link href={supportHref}>{ui.technical} <Arrow /></Link>
-        </div>
-        <dl className="metacity-specs">
-          <div><dt>90° bend</dt><dd>Axis louvres turn corners for continuous facade lines.</dd></div>
-          <div><dt>18 mm &amp; 24 mm</dt><dd>Panel sizes listed for the Metacity system.</dd></div>
-          <div><dt>Roller coating</dt><dd>Corrosion-resistant finish with a 12-year warranty. Ask the team for terms and available shades.</dd></div>
-        </dl>
-      </div>
+    <section className="wrap product-block">
+      <div className="product-block-head"><h2>Material &amp; installation</h2><Link className="product-text-link" href={supportHref}>{ui.technical}<span aria-hidden="true">→</span></Link></div>
+      <dl className="metacity-specs">
+        {specs.map(spec => <div key={spec.value}><dt>{spec.value}</dt><dd>{spec.text}</dd></div>)}
+      </dl>
     </section>
 
-    <section className="wrap metacity-section metacity-sample">
-      <Photo src={`${images}/our-product/metacity-box-group-mockup.png`} alt="Metacity sample kit with a louvre sample and printed catalogue" />
+    <section className="wrap product-block metacity-sample">
+      <div className="metacity-sample-photo"><img src={`${images}/our-product/metacity-box-group-mockup.png`} alt="Metacity sample kit with a louvre sample and printed catalogue" loading="lazy" /></div>
       <div>
         <h2>See the profile in person</h2>
         <p>Request a Metacity sample kit to review the profile and surface finish. The kit includes a louvre sample and catalogue.</p>
-        <div className="metacity-actions">
-          <Link className="metacity-primary" href={sampleHref}>{ui.sample} <Arrow /></Link>
-          <a href="mailto:care@metacitydecor.com">Email Metacity <Arrow /></a>
+        <div className="product-hero-actions">
+          <Link className="company-leader-more product-cta" href={sampleHref}>{ui.sample}<span className="card-arrow"><CardArrow /></span></Link>
+          <a className="product-text-link" href="mailto:care@metacitydecor.com">Email Metacity<span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
