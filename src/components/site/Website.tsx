@@ -1135,6 +1135,74 @@ function readSpecTable(rows: string[][]): SpecTable {
   return t;
 }
 const APPLICATION_LINKS: Record<string, string> = { "exterior facades": "/exterior-facade", "interior features": "/interior-design", "commercial spaces": "/projects", "signage": "/brand-identity", "brand identity": "/brand-identity" };
+function MetacityDetail({ product }: { product: Product }) {
+  const { ui } = useContent();
+  const original = useOriginalPage();
+  const copy = (id: string) => original?.blocks.find(block => block.id === id)?.text;
+  const images = "/metacity/assets/images";
+  const sampleHref = "/samples?product=metacity";
+  const supportHref = "/contact?product=metacity";
+  const profiles = [
+    { name: copy("original-0046") || "90° Axis", description: copy("original-0047") || "Bendable louvres for continuous corners and changes in direction.", image: "header-img-2.png", alt: "Dark louvres wrapping around the corner of a two-storey building" },
+    { name: copy("original-0048") || "Linear", description: copy("original-0049") || "Straight louvres for regular spacing and clean facade lines.", image: "header-img-1.png", alt: "Straight vertical louvres across a timber-toned facade" },
+  ];
+
+  return <div className="metacity-page">
+    <section className="metacity-hero">
+      <Photo src={`${images}/header/header-img.png`} alt="Contemporary facade with vertical louvres and a glass balcony" eager />
+      <div className="wrap metacity-hero-inner">
+        <div className="metacity-intro">
+          <p className="eyebrow"><Link href="/products">{ui.productsCrumb}</Link> / {product.collection}</p>
+          <h1>{product.name}</h1>
+          <p>{copy("original-0025") || "Hybrid architectural louvres for continuous corners and crisp, linear facades."}</p>
+          <div className="metacity-actions">
+            <a className="metacity-primary" href="#metacity-profiles">Explore profiles <span aria-hidden="true">↓</span></a>
+            <Link href={sampleHref}>{ui.sample} <Arrow /></Link>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section className="wrap metacity-section" id="metacity-profiles">
+      <div className="metacity-section-head">
+        <h2>Two louvre profiles</h2>
+      </div>
+      <div className="metacity-profiles">
+        {profiles.map(profile => <article key={profile.image}>
+          <Photo src={`${images}/header/${profile.image}`} alt={profile.alt} />
+          <div><h3>{profile.name}</h3><p>{profile.description}</p></div>
+        </article>)}
+      </div>
+    </section>
+
+    <section className="metacity-material">
+      <div className="wrap metacity-section">
+        <div className="metacity-section-head">
+          <h2>Material &amp; installation</h2>
+          <Link href={supportHref}>{ui.technical} <Arrow /></Link>
+        </div>
+        <dl className="metacity-specs">
+          <div><dt>90° bend</dt><dd>Axis louvres turn corners for continuous facade lines.</dd></div>
+          <div><dt>18 mm &amp; 24 mm</dt><dd>Panel sizes listed for the Metacity system.</dd></div>
+          <div><dt>Roller coating</dt><dd>Corrosion-resistant finish with a 12-year warranty. Ask the team for terms and available shades.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section className="wrap metacity-section metacity-sample">
+      <Photo src={`${images}/our-product/metacity-box-group-mockup.png`} alt="Metacity sample kit with a louvre sample and printed catalogue" />
+      <div>
+        <h2>See the profile in person</h2>
+        <p>Request a Metacity sample kit to review the profile and surface finish. The kit includes a louvre sample and catalogue.</p>
+        <div className="metacity-actions">
+          <Link className="metacity-primary" href={sampleHref}>{ui.sample} <Arrow /></Link>
+          <a href="mailto:care@metacitydecor.com">Email Metacity <Arrow /></a>
+        </div>
+      </div>
+    </section>
+    <ContactSection />
+  </div>;
+}
 function ProductDetail({ p }: { p: Product }) {
   const c = useContent();
   const u = c.ui;
@@ -3003,9 +3071,9 @@ export function Website({
     body = <Products collections={route === "collections"} thicknessByProduct={catalogueThicknesses} />;
   else if (route.startsWith("products/"))
     body = (
-      <ProductDetail
-        p={c.products.find((p) => p.slug === route.split("/")[1])!}
-      />
+      route === "products/metacity"
+        ? <MetacityDetail product={c.products.find(product => product.slug === "metacity")!} />
+        : <ProductDetail p={c.products.find(product => product.slug === route.split("/")[1])!} />
     );
   else if (route === "projects") body = <Projects />;
   else if (route.startsWith("projects/"))
