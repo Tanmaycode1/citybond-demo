@@ -20,6 +20,7 @@ import {
 import type { SiteContent, ContentPage, Product } from "@/lib/cms/schema";
 import { EnquiryForm } from "./forms";
 import { TabIndicator, useSlideOnChange } from "./Slide";
+import { RangeShow } from "./ScrollShows";
 import type { OriginalPage } from "@/lib/cms/original-copy-schema";
 import { SurfaceWaves } from "./SurfaceWaves";
 import { Blog } from "./Blog";
@@ -41,8 +42,10 @@ import {
 } from "./OriginalCopy";
 const Context = createContext<SiteContent>(null!);
 export const useContent = () => useContext(Context);
-function photoCaption(src: string, ui: SiteContent["ui"]) {
-  return /^\/(stock|images)\//.test(src) ? ui.stockCaption : null;
+// Stock photos are no longer labelled on the page (their credits stay in content/stock-assets.json).
+function photoCaption(src: string, ui: SiteContent["ui"]): string | null {
+  void src; void ui;
+  return null;
 }
 const Arrow = () => <span aria-hidden="true">↗</span>;
 /** Arrow drawn as an icon, for the round arrow buttons on card photos. */
@@ -380,11 +383,19 @@ function Hero({ role, exploreHome = false, onExplore }: { role?: SiteContent["ro
         </div>
       </div>
       <div className="entry-visual">
-        <Photo
-          src={role?.image || c.home.image}
-          alt={role?.imageAlt || c.home.imageAlt}
+        {/* Home: every audience has its own photo; the one being hovered (or focused) fades in. */}
+        {role ? <Photo
+          src={role.image || c.home.image}
+          alt={role.imageAlt || c.home.imageAlt}
           eager
-        />
+        /> : c.roles.map((r, i) => <img
+          key={r.id}
+          className={`entry-role-photo${active === r.id ? " is-active" : ""}`}
+          src={r.image || c.home.image}
+          alt={active === r.id ? r.imageAlt || c.home.imageAlt : ""}
+          aria-hidden={active === r.id ? undefined : true}
+          loading={i ? "lazy" : "eager"}
+        />)}
         <div className="entry-shade" />
         <div className="sample-fan" aria-hidden="true">
           <i className="sample-wood" />
@@ -403,9 +414,9 @@ function Hero({ role, exploreHome = false, onExplore }: { role?: SiteContent["ro
             }}
           />
         </div>
-        {photoCaption(role?.image || c.home.image, c.ui) && (
+        {photoCaption(role?.image || c.roles.find(r => r.id === active)?.image || c.home.image, c.ui) && (
           <div className="entry-image-foot">
-            <span>{photoCaption(role?.image || c.home.image, c.ui)}</span>
+            <span>{photoCaption(role?.image || c.roles.find(r => r.id === active)?.image || c.home.image, c.ui)}</span>
           </div>
         )}
       </div>
@@ -654,7 +665,6 @@ function ProductSection({
             src={selected.image}
             alt={selected.imageAlt}
           />
-          {(selected.image.startsWith("/stock/") || selected.image.startsWith("/images/")) && <span>{c.ui.stockCaption}</span>}
         </div>
         <div className="material-copy" key={selected.slug}>
           <p className="eyebrow">
@@ -680,7 +690,7 @@ function ProductSection({
       </div>
       <div className="material-foot">
         <p>{c.ui.finishNote}</p>
-        <Link href="/collections">
+        <Link className="text-link" href="/collections">
           {c.ui.collectionLink}
           <Arrow />
         </Link>
@@ -704,12 +714,16 @@ function ProjectSection({
             href={linkBelow ? undefined : "/projects"}
           />
         )}
-        <div className="project-grid">
-          {c.projects.filter(p => !categories.length || categories.includes(p.category)).slice(0, 2).map((p) => (
-            <ProjectCard key={p.slug} p={p} />
-          ))}
+        {/* The latest three, as the same open cards as the Projects page. */}
+        <div className="projects-grid home-project-grid">
+          {c.projects.filter(p => !categories.length || categories.includes(p.category)).slice(0, 3).map((p, i) => <Link className="projects-card" href={`/projects/${p.slug}`} key={p.slug}>
+            <span className="projects-card-photo"><img src={p.image} alt={p.imageAlt} loading="lazy" /><span className="card-arrow"><CardArrow /></span>
+              <span className="home-project-overlay"><span className="home-project-num">{String(i + 1).padStart(2, "0")}</span><strong>{p.name}</strong><small>{projectMeta(p)}</small></span>
+            </span>
+            <span className="projects-card-text"><strong>{p.name}</strong><small>{projectMeta(p)}</small></span>
+          </Link>)}
         </div>
-        {linkBelow && <SectionFooterLink href="/projects" />}
+        <div className="home-section-more"><Link className="company-leader-more" href="/projects">{c.ui.projectAll}<span className="card-arrow"><CardArrow /></span></Link></div>
       </div>
     </section>
   );
@@ -720,9 +734,6 @@ function ProjectCard({ p }: { p: SiteContent["projects"][number] }) {
     <Link className="project-card reveal" href={`/projects/${p.slug}`}>
       <div className="card-photo">
         <Photo src={p.image} alt={p.imageAlt} />
-        {p.image.startsWith("/stock/") && (
-          <span className="stock-note">{c.ui.stockCaption}</span>
-        )}
         <span className="card-arrow">
           <CardArrow />
         </span>
@@ -787,16 +798,20 @@ function SectionFooterLink({ href }: { href: string }) {
 function ResourcesSection({ linkBelow = false }: { linkBelow?: boolean } = {}) {
   const c = useContent();
   return (
-    <section className="wrap section">
-      <SectionHead
-        title={c.ui.resources}
-        description={c.ui.resourcesDescription}
-        href={linkBelow ? undefined : "/resources"}
-      />
-      <div className="resource-grid">
-        {c.resources.slice(0, 3).map((r) => (
-          <ResourceCard key={r.slug} r={r} />
-        ))}
+    <section className="wrap section home-ideas">
+      {/* Heading and line on the left, an outline "View all" pill top right, then three open cards. */}
+      <div className="home-ideas-head">
+        <div>
+          <h2>{c.ui.resources.replace(/\.$/, "")}</h2>
+          <p>{c.ui.resourcesDescription}</p>
+        </div>
+        {!linkBelow && <Link className="company-leader-more home-ideas-all" href="/resources">{c.ui.viewAll}<span className="card-arrow"><CardArrow /></span></Link>}
+      </div>
+      <div className="projects-grid home-ideas-grid">
+        {c.resources.slice(0, 3).map((r) => <Link className="projects-card home-idea" href={`/resources/${r.slug}`} key={r.slug}>
+          <span className="projects-card-photo"><img src={r.image} alt={r.imageAlt} loading="lazy" /><span className="card-arrow"><CardArrow /></span></span>
+          <span className="projects-card-text"><span className="home-idea-type">{r.type}</span><strong>{r.title}</strong><small>{r.description}</small></span>
+        </Link>)}
       </div>
       {linkBelow && <SectionFooterLink href="/resources" />}
     </section>
@@ -1003,6 +1018,16 @@ function AudiencePage({ role }: { role: SiteContent["roles"][number] }) {
     <ContactSection />
   </div>;
 }
+/** The home page's four product ranges as a scroll slideshow, each with a stock photo (portal: homeRangeImage1–4). */
+function HomeRangeShow() {
+  const c = useContent();
+  const photos = [1, 2, 3, 4].map(n => c.ui[`homeRangeImage${n}`]);
+  const ranges = ["wooden-series", "lamio-series", "metallic-series", "solid-series"]
+    .map(id => c.products.find(p => p.slug === id)).filter((p): p is Product => !!p)
+    .map((p, i) => ({ slug: p.slug, collection: p.collection, name: p.name, description: p.description, image: photos[i] || p.image, alt: `${p.collection} facade`, swatches: p.finishes.slice(0, 8).map(f => f.hex), uses: p.applications.join(" / ") }));
+  if (!ranges.length) return null;
+  return <RangeShow title={c.ui.homeRangeTitle} lead={c.ui.homeRangeLead} ranges={ranges} exploreLabel={c.ui.explore} allHref="/collections" allLabel={c.ui.collectionLink} />;
+}
 function Landing({ exploreHome = false, onExplore }: { exploreHome?: boolean; onExplore: () => void }) {
   const c = useContent();
   const original = useOriginalPage();
@@ -1018,7 +1043,7 @@ function Landing({ exploreHome = false, onExplore }: { exploreHome?: boolean; on
           <HomeContent
             page={editorial}
             content={c}
-            materials={<ProductSection hideHeading />}
+            materials={<HomeRangeShow />}
             projects={<ProjectSection hideHeading />}
             finder={<FeatureSection type="product-finder" />}
             visualizer={<WallVisualizer content={c} />}

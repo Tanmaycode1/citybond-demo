@@ -51,6 +51,11 @@ async function pageData({ params, searchParams }: Props) {
         route !== "network"
           ? c.originalPages.filter((p) => p.route === "network").map(p => ({ ...p, blocks: p.blocks.filter(b => p.media.some(m => m.at === b.id)), description: "" }))
           : [],
+      ).concat(
+        // The homepage's "Certified by" row shows the certifying bodies' logos from the Infrastructure page (logos only).
+        route === ""
+          ? c.originalPages.filter((p) => p.route === "about/infrastructure").map(p => ({ ...p, blocks: [], media: p.media.filter(m => m.layout === "logos"), description: "" }))
+          : [],
       ),
     },
     blog,

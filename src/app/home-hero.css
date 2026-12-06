@@ -1,0 +1,47 @@
+/* Home hero: one screen tall at every size, and the photo changes to the audience being hovered. */
+.editorial-entry .entry-visual { position: relative; overflow: hidden; }
+/* The older entrance animation on hero images holds every photo at full opacity, so it is switched off here. */
+.site-shell .editorial-entry .entry-visual > img.entry-role-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); animation: none; transition: opacity .7s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.site-shell .editorial-entry .entry-visual > img.entry-role-photo.is-active { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .site-shell .editorial-entry .entry-visual > img.entry-role-photo { transition: none; transform: none; } }
+
+/* Text, picker and photo scale with the screen's height so nothing is cut off and nothing sits below. */
+.site-shell .entry.editorial-entry { height: calc(100svh - 84px); min-height: 540px; max-height: none; overflow: hidden; }
+.site-shell .editorial-entry .entry-copy { padding-top: clamp(18px, 4.2vh, 60px); padding-bottom: clamp(12px, 2.6vh, 28px); }
+.site-shell .editorial-entry .entry-copy > .eyebrow { margin-bottom: clamp(8px, 1.8vh, 24px); }
+.site-shell .editorial-entry h1 { font-size: clamp(34px, min(4.8vw, 7.4vh), 96px); }
+.site-shell .editorial-entry .entry-description { margin-top: clamp(8px, 1.6vh, 22px); }
+.site-shell .editorial-entry .entry-roles { margin-top: clamp(10px, 2.2vh, 30px); }
+.site-shell .editorial-entry .entry-roles a { padding-block: clamp(6px, 1.25vh, 16px); }
+.site-shell .editorial-entry .entry-foot { margin-top: auto; padding-top: clamp(10px, 2vh, 20px); }
+.site-shell .editorial-entry .entry-visual { min-height: 0; height: auto; }
+@media (max-width: 900px) {
+  /* Phones: a photo band on top, the copy and picker below, together filling one screen. */
+  .site-shell .entry.editorial-entry { display: grid; grid-template-columns: 1fr; grid-template-rows: minmax(0, 24svh) minmax(0, 1fr); height: calc(100svh - 72px); min-height: 560px; }
+  .site-shell .editorial-entry .entry-visual { order: -1; min-height: 0; height: auto; margin: 0; }
+  .site-shell .editorial-entry .entry-copy { padding: clamp(14px, 2.4vh, 24px) 20px clamp(10px, 2vh, 18px); }
+  .site-shell .editorial-entry h1 { font-size: clamp(28px, min(8.4vw, 4.8vh), 44px); }
+  .site-shell .editorial-entry .entry-description { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .site-shell .editorial-entry .entry-roles small { font-size: 11px; line-height: 1.3; }
+  .site-shell .editorial-entry .entry-roles a { padding-block: clamp(6px, 1.1vh, 12px); }
+}
+
+/* Taller screens: the heading, text and audience rows grow with the screen's height so the hero is filled,
+   instead of leaving a gap above Explore CityBond. */
+@media (min-width: 901px) {
+  .site-shell .editorial-entry h1 { max-width: none; font-size: clamp(36px, min(4.3vw, 9vh), 104px); }
+  .site-shell .editorial-entry .entry-description { max-width: 46ch; font-size: clamp(14px, 2.05vh, 21px); line-height: 1.65; }
+  .site-shell .editorial-entry .entry-roles { margin-top: clamp(10px, calc(5vh - 20px), 56px); }
+  .site-shell .editorial-entry .entry-roles > .eyebrow { margin-bottom: clamp(6px, 1.4vh, 16px); }
+  .site-shell .editorial-entry .entry-roles a { padding-block: clamp(5px, calc(4.6vh - 23px), 36px); }
+  .site-shell .editorial-entry .entry-roles strong { font-size: clamp(15px, 2.05vh, 22px); }
+  .site-shell .editorial-entry .entry-roles small { font-size: clamp(11px, 1.45vh, 15px); }
+  .site-shell .editorial-entry .entry-foot { padding-top: clamp(10px, calc(4vh - 14px), 40px); }
+}
+
+/* The photo as a rounded card with even margins and a soft shadow, matching the rest of the site. */
+.site-shell .editorial-entry .entry-visual { margin: clamp(12px, 2.4vh, 24px) clamp(16px, 2vw, 32px) clamp(12px, 2.4vh, 24px) 0; border-radius: 22px; background: #e9e7f1; box-shadow: 0 30px 60px -44px rgb(32 30 87 / .7); isolation: isolate; }
+.site-shell .editorial-entry .entry-shade { border-radius: inherit; }
+@media (max-width: 900px) {
+  .site-shell .editorial-entry .entry-visual { margin: 12px 16px 0; border-radius: 18px; }
+}

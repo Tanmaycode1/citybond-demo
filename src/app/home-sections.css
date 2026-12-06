@@ -1,0 +1,246 @@
+/* Home: latest projects and the product range in the same open style as the Projects and Products pages. */
+.home-project-grid { margin-top: 28px; }
+.home-section-more { display: flex; justify-content: center; margin-top: 36px; }
+.home-section-more .company-leader-more { margin: 0; text-decoration: none; }
+.site-shell .home-section-more .company-leader-more:hover { background: var(--brand-navy); color: #fff; }
+.site-shell .home-section-more .company-leader-more:hover .card-arrow { background: #fff; color: var(--brand-red); transform: rotate(45deg); }
+
+/* Product range: open cards instead of white boxes, and underline tabs instead of grey buttons */
+.home-collections { background: none; }
+.home-collection { background: none; border: 0; border-radius: 0; overflow: visible; }
+.home-collection-photo { aspect-ratio: 4 / 3; border-radius: 16px; }
+.home-collection-photo > span { border-radius: 999px; font-family: var(--font-heading); font-size: 14px; letter-spacing: 0; }
+.home-collection-copy { position: relative; margin-top: 14px; padding: 12px 0 0; border-top: 1px solid var(--line); }
+.home-collection-copy::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--brand-red); transition: width .45s ease; }
+.home-collection:hover .home-collection-copy::before { width: 100%; }
+.site-shell .home-collection-copy h3 { padding-right: 48px; font-family: var(--font-heading); font-size: 28px; font-weight: 400; line-height: 1; text-transform: uppercase; color: var(--brand-navy); }
+.home-collection-copy p { margin-top: 8px; font-size: 14px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.home-collection .collection-arrow { top: 10px; right: 0; width: 34px; height: 34px; font-size: 20px; }
+.home-collections .material-tabs { gap: 28px; padding: 0; border-radius: 0; background: none; border-bottom: 1px solid var(--line); }
+.home-collections .material-tabs button { min-height: 0; padding: 14px 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; box-shadow: none; color: var(--muted); font-weight: 600; }
+.home-collections .material-tabs button[aria-selected="true"] { border: 0; border-bottom: 2px solid var(--brand-red); background: none; box-shadow: none; color: var(--brand-navy); }
+@media (max-width: 760px) {
+  .home-collections .material-tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .home-collections .material-tabs button { flex: none; }
+}
+
+/* Latest projects, as in the earlier home redesign: square cards with the name over the photo, All projects top right. */
+.home-projects { background: none; border-top: 1px solid var(--line); }
+.home-projects .project-section { border-top: 0; }
+.home-projects > .home-projects-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; margin-bottom: 32px; }
+.home-projects-head h2 { margin-bottom: 12px; }
+.home-projects-head .home-prose p { max-width: 62ch; font-size: 16px; line-height: 1.7; color: #4a4958; }
+.home-projects-head .home-prose p + p { display: none; }
+.home-projects-all { margin: 0; text-decoration: none; white-space: nowrap; }
+.site-shell .home-projects-all:hover { background: var(--brand-navy); color: #fff; }
+.site-shell .home-projects-all:hover .card-arrow { background: #fff; color: var(--brand-red); transform: rotate(45deg); }
+.home-projects .home-section-more { display: none; }
+.home-projects .home-project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 0; }
+.home-projects .home-project-grid .projects-card-photo { aspect-ratio: 4 / 5; border-radius: 18px; }
+.home-projects .home-project-grid .projects-card-text { display: none; }
+.home-project-overlay { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; gap: 4px; padding: 70px 22px 20px; background: linear-gradient(180deg, transparent, rgb(20 18 60 / .8)); color: #fff; }
+.home-project-num { font-family: var(--font-heading); font-size: 18px; line-height: 1; color: #ff8b88; }
+.home-project-overlay strong { font-family: var(--font-heading); font-size: 32px; font-weight: 400; line-height: 1; text-transform: uppercase; }
+.home-project-overlay small { font-size: 13px; color: #e6e5f2; }
+.home-projects .home-project-grid .card-arrow { top: 16px; right: 16px; bottom: auto; }
+@media (hover: hover) { .home-projects .home-project-grid .projects-card .card-arrow { opacity: 0; } .home-projects .home-project-grid .projects-card:hover .card-arrow { opacity: 1; } }
+@media (max-width: 900px) {
+  .home-projects .home-project-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .home-projects .home-project-grid::-webkit-scrollbar { display: none; }
+  .home-projects .home-project-grid .projects-card { flex: 0 0 78%; scroll-snap-align: start; }
+}
+@media (max-width: 600px) {
+  .home-projects > .home-projects-head { grid-template-columns: 1fr; gap: 16px; }
+  .home-projects-all { justify-self: start; }
+}
+.home-projects > .home-projects-head { align-items: start; }
+.home-projects-all { margin-top: 8px; }
+@media (max-width: 900px) { .home-projects .home-project-grid { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; } }
+.home-projects .home-project-grid .projects-card-photo { aspect-ratio: 1; }
+.site-shell .home-projects-lead { margin: 0; font-size: 17px; line-height: 1.6; color: #4a4958; }
+
+/* One button style across the home page: the outline pill with a red arrow circle used site-wide
+   (Explore the collection, Get to know CityBond, Infrastructure, View all, Find your product, Get the brochure). */
+.site-shell .home-discovery :is(.text-link, .feature-band .button) {
+  display: inline-flex; align-items: center; gap: 12px; width: auto; min-height: 0; margin-top: 0;
+  padding: 5px 5px 5px 18px; border: 1px solid var(--brand-navy); border-radius: 999px; background: none; box-shadow: none;
+  font-family: var(--font-sans); font-size: 14px; font-weight: 600; letter-spacing: .02em; text-transform: none; line-height: 1.2;
+  color: var(--brand-navy); text-decoration: none; white-space: nowrap; transition: background .3s ease, color .3s ease;
+}
+.site-shell .home-discovery :is(.text-link, .feature-band .button)::after { display: none; }
+.site-shell .home-discovery :is(.text-link, .feature-band .button) > span:last-child {
+  display: grid; place-items: center; flex: none; width: 30px; height: 30px; margin: 0; border-radius: 50%;
+  background: var(--brand-red); color: #fff; font-size: 15px; line-height: 1; transform: none; transition: background .3s, color .3s, transform .3s;
+}
+.site-shell .home-discovery :is(.text-link, .feature-band .button):hover { background: var(--brand-navy); color: #fff; transform: none; }
+.site-shell .home-discovery :is(.text-link, .feature-band .button):hover > span:last-child { background: #fff; color: var(--brand-red); transform: rotate(45deg); }
+.site-shell .home-discovery :is(.text-link, .feature-band .button):focus-visible { outline: 2px solid var(--brand-red); outline-offset: 3px; }
+.home-brochure { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; gap: 40px; }
+@media (max-width: 760px) { .home-brochure { grid-template-columns: 1fr; gap: 18px; } .home-brochure .home-brochure-link { justify-self: start; } }
+/* Pills sit at the start of their column (never centred or stretched), with even space above. */
+.site-shell .home-discovery :is(.text-link, .feature-band .button) { width: fit-content; max-width: max-content; flex: none; justify-self: start; align-self: flex-start; }
+.site-shell .home-discovery .material-copy .text-link { margin-top: 28px; }
+.site-shell .home-discovery :is(.home-about-copy, .home-awards) .text-link { margin-top: 24px; }
+.site-shell .home-discovery .feature-band .button { margin-top: 0; }
+/* Where the pill shares a row with other content, it sits level with it. */
+.site-shell .home-discovery :is(.home-brochure, .material-foot, .section-head, .home-certifications) > .text-link { align-self: center; margin-top: 0; }
+.site-shell .home-discovery .home-brochure > .text-link { justify-self: end; }
+@media (max-width: 760px) { .site-shell .home-discovery .home-brochure > .text-link { justify-self: start; } }
+@media (max-width: 760px) {
+  /* Phones: every pill starts at the left edge, like the text above it. */
+  .site-shell .home-discovery :is(.material-foot, .home-certifications, .section-head) > .text-link { justify-self: start; align-self: flex-start; margin-left: 0; margin-right: auto; margin-top: 16px; }
+}
+/* An empty text block in the Certified by row took a slot and pushed the pill right on phones. */
+.home-certifications > .home-prose:empty { display: none; }
+
+/* Certified by: label and title, the sliding certifications ticker from the Infrastructure page, then the Infrastructure pill */
+.site-shell .home-certified { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr) auto; gap: 40px; align-items: center; padding-block: 48px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); flex-wrap: nowrap; }
+.site-shell .home-certified-head .eyebrow { margin: 0; color: var(--brand-red); }
+.site-shell .home-certified-head h2 { margin: 8px 0 0; font-family: var(--font-heading); font-size: clamp(28px, 2.6vw, 38px); font-weight: 400; line-height: 1; text-transform: uppercase; color: var(--brand-navy); }
+@media (max-width: 1000px) {
+  .site-shell .home-certified { grid-template-columns: 1fr auto; }
+}
+@media (max-width: 760px) {
+  .site-shell .home-certified { grid-template-columns: 1fr; gap: 20px; padding-block: 36px; }
+}
+
+/* Industries we serve: hover an industry to see one of CityBond's own projects in that sector */
+.site-shell .home-industries { align-items: center; }
+.home-industry-list > a, .home-industry-list > div { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 34px; align-items: center; gap: 14px; padding-block: 16px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; outline: none; }
+.home-industry-list > :last-child { border-bottom: 1px solid var(--line); }
+.home-industry-list > :is(a, div)::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--brand-red); transition: width .45s ease; }
+.home-industry-list > .is-active::before { width: 100%; }
+.home-industry-list > :is(a, div) > span { font-family: var(--font-heading); font-size: 20px; line-height: 1; color: #b4b3c6; transition: color .3s; }
+.home-industry-list strong { font-family: var(--font-heading); font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; line-height: 1; text-transform: uppercase; color: var(--brand-navy); transition: color .3s, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.home-industry-list small { font-size: 13px; color: var(--muted); opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s; }
+.home-industry-list i { position: relative; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; transition: background .3s, border-color .3s; }
+.home-industry-list i::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-top: 1.8px solid var(--brand-navy); border-right: 1.8px solid var(--brand-navy); transform: translate(-70%, -50%) rotate(45deg); transition: border-color .3s; }
+.home-industry-list > .is-active > span { color: var(--brand-red); }
+.home-industry-list > .is-active strong { color: var(--brand-red); transform: translateX(4px); }
+.home-industry-list > .is-active small { opacity: 1; transform: none; }
+.home-industry-list > .is-active i { border-color: var(--brand-red); background: var(--brand-red); }
+.home-industry-list > .is-active i::before { border-color: #fff; }
+.home-industry-list > :is(a, div):focus-visible { outline: 2px solid var(--brand-red); outline-offset: 4px; }
+.site-shell .home-industry-image { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 20px; background: #e9e7f1; box-shadow: 0 30px 60px -44px rgb(32 30 87 / .7); }
+.site-shell .home-industry-image > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .7s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.site-shell .home-industry-image > img.is-active { opacity: 1; transform: none; }
+.home-industry-caption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; padding: 60px 20px 18px; background: linear-gradient(180deg, transparent, rgb(20 18 60 / .75)); font-size: 14px; color: #fff; }
+.home-industry-caption span { padding: 4px 12px; border-radius: 999px; background: var(--brand-red); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { .site-shell .home-industry-image > img { transition: none; transform: none; } }
+@media (max-width: 900px) {
+  .site-shell .home-industry-image { aspect-ratio: 4 / 3; }
+  .home-industry-list > a, .home-industry-list > div { grid-template-columns: 30px minmax(0, 1fr) 30px; }
+  .home-industry-list small { display: none; }
+  .home-industry-list i { width: 30px; height: 30px; }
+}
+
+/* Industries: lighter rows (clean sans names, small red numbers, the arrow only on the active row) and a shorter photo. */
+.home-industry-list > a, .home-industry-list > div { grid-template-columns: 34px minmax(0, 1fr) auto 28px; gap: 12px; padding-block: 14px; }
+.home-industry-list > :is(a, div) > span { font-family: var(--font-heading); font-size: 16px; color: var(--brand-red); opacity: .55; }
+.home-industry-list strong { font-family: var(--font-sans); font-size: 18px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.home-industry-list i { width: 28px; height: 28px; opacity: 0; transition: opacity .3s, background .3s, border-color .3s; }
+.home-industry-list > .is-active > span { opacity: 1; }
+.home-industry-list > .is-active i, .home-industry-list > :is(a, div):hover i { opacity: 1; }
+.site-shell .home-industry-image { aspect-ratio: 5 / 4; align-self: center; }
+@media (max-width: 900px) {
+  .home-industry-list > a, .home-industry-list > div { grid-template-columns: 30px minmax(0, 1fr) 26px; }
+  .home-industry-list strong { font-size: 16px; }
+  .site-shell .home-industry-image { aspect-ratio: 16 / 10; }
+}
+/* Industries: a static list (no hover state), one fixed photo. */
+.home-industry-list > div { grid-template-columns: 34px minmax(0, 1fr); }
+.home-industry-list > div::before { display: none; }
+.site-shell .home-industry-list > div > span:first-child { font-family: var(--font-heading); font-size: 18px; line-height: 1; color: var(--brand-red); opacity: 1; }
+/* Approved by leading brands: the shared sliding logo rows (Clientele) instead of the static grid. */
+.site-shell .home-brands > div.home-logo-ticker:last-child { display: grid; grid-template-columns: none; justify-content: stretch; gap: 4px; margin-top: 24px; flex-wrap: nowrap; }
+.site-shell .home-brands .home-logo-ticker li > img { max-width: 100%; max-height: 76px; mix-blend-mode: multiply; }
+
+/* "The right product for you": the photo as a rounded card like the rest of the site. */
+.site-shell .home-discovery .feature-band .feature-image { overflow: hidden; border-radius: 20px; box-shadow: 0 30px 60px -44px rgb(32 30 87 / .7); }
+.site-shell .home-discovery .feature-band .feature-image { align-self: center; height: auto; min-height: 0; }
+.site-shell .home-discovery .feature-band .feature-image > img { position: static; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+
+/* Success stories: the shared story layout (Careers, Become a dealer), with the brand-capital heading. */
+.site-shell .home-stories.about-stories { padding-block: 56px 48px; border-top: 1px solid var(--line); }
+.site-shell .home-stories h2 { margin: 0; font-family: var(--font-heading); font-size: clamp(32px, 3.4vw, 44px); font-weight: 400; line-height: 1; text-transform: uppercase; color: var(--brand-navy); }
+
+/* Brochure and Awards as photo-and-text features (from the earlier home redesign) */
+.site-shell .home-feature { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; margin-block: 0; padding-block: 56px; border-block: 0; border-top: 1px solid var(--line); }
+.site-shell .home-feature.is-flipped { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.home-feature-copy .eyebrow { margin: 0 0 10px; color: var(--brand-red); }
+.site-shell .home-feature h2 { margin: 0; font-family: var(--font-heading); font-weight: 400; text-transform: uppercase; color: var(--brand-navy); font-size: clamp(34px, 3.4vw, 50px); }
+.site-shell .home-feature .home-prose p { max-width: 52ch; margin-top: 14px; font-size: 16px; line-height: 1.7; color: #4a4958; }
+.site-shell .home-feature .home-brochure-cta { display: inline-flex; margin: 24px 0 0; text-decoration: none; white-space: nowrap; }
+.site-shell .home-feature .home-brochure-cta:hover { background: var(--brand-navy); color: #fff; }
+.site-shell .home-feature .home-brochure-cta:hover .card-arrow { background: #fff; color: var(--brand-red); transform: rotate(45deg); }
+.home-feature-photo { display: block; overflow: hidden; border-radius: 20px; background: #f1f0f6; box-shadow: 0 30px 60px -44px rgb(32 30 87 / .6); }
+.home-feature-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.home-feature:hover .home-feature-photo img { transform: scale(1.03); }
+.home-brochure-cover img { aspect-ratio: 16 / 10; }
+@media (max-width: 900px) {
+  .site-shell .home-feature, .site-shell .home-feature.is-flipped { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
+  .home-feature.is-flipped .home-feature-photo { order: 2; }
+}
+
+/* Ideas worth exploring: same open cards as projects, a red type label and two-line descriptions */
+.site-shell .home-ideas { border-top: 1px solid var(--line); }
+.home-ideas-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 28px; }
+.site-shell .home-ideas-head h2 { margin: 0 0 10px; font-family: var(--font-heading); font-weight: 400; font-size: clamp(38px, 4.2vw, 64px); line-height: 1; text-transform: uppercase; color: var(--brand-navy); }
+.site-shell .home-ideas-head p { margin: 0; font-size: 17px; line-height: 1.6; color: #4a4958; }
+.home-ideas-all { margin: 8px 0 0; flex: none; text-decoration: none; }
+.site-shell .home-ideas a.company-leader-more:hover { background: var(--brand-navy); color: #fff; }
+.site-shell .home-ideas a.company-leader-more:hover .card-arrow { background: #fff; color: var(--brand-red); transform: rotate(45deg); }
+.home-ideas-grid { margin-top: 0; }
+.home-idea .projects-card-photo { aspect-ratio: 3 / 2; }
+.home-idea-type { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-red); }
+.home-idea .projects-card-text strong { font-size: 24px; line-height: 1.05; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.home-idea .projects-card-text small { margin-top: 8px; font-size: 14px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 600px) {
+  .home-ideas-head { flex-direction: column; gap: 16px; }
+  .home-ideas-all { margin: 0; }
+}
+
+/* About CityBond: the photo as a rounded card like the rest of the site; the numbers as an open strip. */
+.site-shell .home-about-image { border-radius: 20px; box-shadow: 0 30px 60px -44px rgb(32 30 87 / .7); align-self: center; }
+.site-shell .home-about .home-stats { margin-top: 12px; background: none; }
+.site-shell .home-about .home-stats > div { justify-content: center; }
+.site-shell .home-about .home-stats strong { color: var(--brand-navy); }
+@media (max-width: 900px) { .site-shell .home-about-image { border-radius: 16px; } }
+@media (max-width: 760px) {
+  .site-shell .home-about .home-stats > div { justify-content: flex-start; gap: 18px; padding: 18px 0; }
+  .site-shell .home-about .home-stats strong { min-width: 84px; }
+}
+
+
+/* Why CityBond: navy band, heading row, three tall glass cards with big outline numbers; a giant outline word behind */
+.site-shell .home-why2 { position: relative; overflow: hidden; padding-block: clamp(72px, 10vh, 120px); background: radial-gradient(120% 80% at 85% 0%, #2d2a7a 0%, var(--brand-navy) 55%) ; color: #fff; border: 0; }
+.home-why2::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(to right, rgb(255 255 255 / .045) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / .045) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); pointer-events: none; }
+.home-why2-word { position: absolute; left: 50%; bottom: -0.18em; transform: translateX(-50%); font-family: var(--font-heading); font-size: clamp(160px, 22vw, 360px); line-height: 1; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / .07); pointer-events: none; }
+.home-why2 > .wrap { position: relative; }
+.home-why2-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: end; margin-bottom: clamp(36px, 6vh, 56px); }
+.home-why2-head .eyebrow { margin: 0 0 12px; color: #ff7a75; }
+.site-shell .home-why2 h2 { margin: 0; font-family: var(--font-heading); font-size: clamp(44px, 5vw, 76px); font-weight: 400; line-height: .92; text-transform: uppercase; color: #fff; }
+.site-shell .home-why2 .home-prose p { max-width: 52ch; margin: 0; font-size: 17px; line-height: 1.7; color: #c9c8de; }
+.home-why2-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.home-why2-cards li { position: relative; display: flex; flex-direction: column; min-height: 300px; padding: 32px 30px 30px; overflow: hidden; border-radius: 22px; background: linear-gradient(160deg, rgb(255 255 255 / .09), rgb(255 255 255 / .02)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); transition: transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .4s, background .4s; }
+.home-why2-cards li::after { content: ""; position: absolute; left: 30px; right: 30px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--brand-red); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.home-why2-cards li:hover { transform: translateY(-6px); background: linear-gradient(160deg, rgb(255 255 255 / .13), rgb(255 255 255 / .04)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18), 0 30px 60px -40px rgb(0 0 0 / .7); }
+.home-why2-cards li:hover::after { transform: scaleX(1); }
+.home-why2-num { position: absolute; right: 22px; top: 6px; font-family: var(--font-heading); font-size: 120px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / .16); transition: -webkit-text-stroke-color .4s; }
+.home-why2-cards li:hover .home-why2-num { -webkit-text-stroke-color: rgb(255 122 117 / .55); }
+.home-why2-icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: var(--brand-red); color: #fff; box-shadow: 0 16px 30px -14px rgb(218 31 28 / .8); }
+.home-why2-icon svg { width: 28px; height: 28px; }
+.site-shell .home-why2-cards h3 { margin: auto 0 0; padding-top: 48px; font-family: var(--font-heading); font-size: clamp(30px, 2.6vw, 40px); font-weight: 400; line-height: 1; text-transform: uppercase; color: #fff; }
+.site-shell .home-why2-cards p { margin: 12px 0 0; font-size: 15px; line-height: 1.65; color: #c9c8de; }
+@media (max-width: 900px) {
+  .home-why2-head { grid-template-columns: 1fr; gap: 16px; }
+  .home-why2-cards { grid-template-columns: 1fr; gap: 14px; }
+  .home-why2-cards li { min-height: 0; padding: 24px 22px; }
+  .home-why2-num { font-size: 84px; }
+  .site-shell .home-why2-cards h3 { padding-top: 28px; }
+}
+
+/* Certified by: the Infrastructure page's sliding ticker inside the row */
+.site-shell .home-certified .home-certified-ticker { min-width: 0; margin-top: 0; }
+@media (max-width: 1000px) { .site-shell .home-certified .home-certified-ticker { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 760px) { .site-shell .home-certified .home-certified-ticker { grid-row: auto; } }

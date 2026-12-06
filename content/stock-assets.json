@@ -565,6 +565,54 @@
       "license": "Unsplash License",
       "licenseUrl": "https://unsplash.com/license",
       "usage": "Stock photography for a page hero or card. Not a CityBond project, factory, or product installation."
+    },
+    {
+      "id": "industry-mall",
+      "path": "/stock/industry-mall.webp",
+      "source": "https://unsplash.com/photos/O37Ab5ftD08",
+      "download": "https://images.unsplash.com/photo-1559329187-324b79e997b0?auto=format&fit=max&w=2000&q=86",
+      "photographer": "K8",
+      "description": "Shopping mall entrance with a curved glass canopy and steel trees.",
+      "alt": "Shopping mall entrance with a curved glass canopy and steel trees",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the home page scroll slideshows. Not a CityBond project."
+    },
+    {
+      "id": "range-wood-facade",
+      "path": "/stock/range-wood-facade.webp",
+      "source": "https://unsplash.com/photos/_HiafQB2eeE",
+      "download": "https://images.unsplash.com/photo-1790214120456-b29088d82600?auto=format&fit=max&w=2000&q=86",
+      "photographer": "nad Assa",
+      "description": "Modern building with a wooden slat facade.",
+      "alt": "Modern building with a wooden slat facade",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the home page scroll slideshows. Not a CityBond project."
+    },
+    {
+      "id": "industry-corporate",
+      "path": "/stock/industry-corporate.webp",
+      "source": "https://unsplash.com/photos/hN3t9Wj-bNs",
+      "download": "https://images.unsplash.com/photo-1501324682324-0d8d7c4b9706?auto=format&fit=max&w=2000&q=86",
+      "photographer": "JESHOOTS.COM",
+      "description": "Glass curtain-wall office tower seen from below.",
+      "alt": "Glass curtain-wall office tower seen from below",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the home page scroll slideshows. Not a CityBond project."
+    },
+    {
+      "id": "industry-mnc",
+      "path": "/stock/industry-mnc.webp",
+      "source": "https://unsplash.com/photos/mcxbFXsghnE",
+      "download": "https://images.unsplash.com/photo-1762758731221-044c22e651e0?auto=format&fit=max&w=2000&q=86",
+      "photographer": "Allen Y",
+      "description": "Dark glass corporate towers against a clear blue sky.",
+      "alt": "Dark glass corporate towers against a clear blue sky",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the home page scroll slideshows. Not a CityBond project."
     }
   ]
 }
