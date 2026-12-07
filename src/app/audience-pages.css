@@ -1,0 +1,156 @@
+/* "For" pages (architect, dealer, signage, brand manager, contractor, homeowner), built from the home page's pieces. */
+.aud-page { --aud-space: clamp(64px, 8vw, 112px); }
+.aud-page .eyebrow { color: var(--brand-red); }
+.site-shell .aud-page h2 { font-family: var(--font-heading); font-weight: 400; text-transform: uppercase; color: var(--brand-navy); }
+
+/* Shared pills: navy outline with the red arrow circle; filled navy for the main action */
+.site-shell .aud-page .aud-pill { margin-top: 0; width: fit-content; background: transparent; }
+.site-shell .aud-page .aud-pill:hover { background: var(--brand-navy); color: #fff; }
+.site-shell .aud-page :is(.aud-pill, .aud-hero-cta):hover .card-arrow { background: #fff; color: var(--brand-red); transform: rotate(45deg); }
+.aud-hero-cta { display: inline-flex; align-items: center; gap: 14px; padding: 6px 6px 6px 22px; border-radius: 999px; background: var(--brand-navy); color: #fff; font-size: 15px; font-weight: 600; letter-spacing: .02em; text-decoration: none; transition: background .3s ease, box-shadow .3s ease; }
+.site-shell .aud-page .aud-hero-cta:hover { color: #fff; background: #2d2a7a; box-shadow: 0 16px 30px -18px rgb(32 30 87 / .8); }
+.aud-page .card-arrow { transition: transform .35s ease, background .3s ease, color .3s ease; }
+.aud-hero-cta .card-arrow { position: static; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-red); color: #fff; }
+
+/* Hero: the shared about-hero from the dealer / soffit / product pages; only the page's own spacing below */
+.site-shell .aud-top + .aud-editorial > :first-child > :is(section, .home-projects) { padding-top: clamp(48px, 6vw, 80px); }
+
+/* Section rhythm */
+.aud-editorial > * + * { margin-top: 0; }
+.site-shell .aud-page .aud-section { padding-block: var(--aud-space) 0; }
+.aud-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: clamp(28px, 4vw, 44px); }
+.site-shell .aud-head h2 { margin: 10px 0 0; font-size: clamp(38px, 4.2vw, 64px); line-height: 1; }
+.aud-head p:not(.eyebrow) { max-width: 54ch; margin: 14px 0 0; font-size: 17px; line-height: 1.7; color: var(--brand-grey); }
+.aud-head .eyebrow { margin: 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+
+/* Projects: the home page's overlay cards and head */
+.site-shell .aud-page .aud-projects { padding-top: var(--aud-space); }
+
+/* Material library: three open cards */
+.aud-library-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+.aud-product .projects-card-photo { aspect-ratio: 4 / 3; border-radius: 16px; }
+.aud-product .projects-card-text { gap: 2px; }
+.aud-product .projects-card-text small { order: -1; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-red); }
+.site-shell .aud-product .projects-card-text strong { font-family: var(--font-heading); font-weight: 400; font-size: 26px; letter-spacing: .01em; text-transform: uppercase; }
+.aud-product-finishes { display: flex; gap: 5px; margin-top: 6px; }
+.aud-product-finishes i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+
+/* Ranges: the home page's scroll show */
+.site-shell .aud-page .aud-ranges { padding-block: var(--aud-space) 0; background: none; }
+.site-shell .aud-page .aud-ranges > .range-show { margin-top: 0; }
+
+/* Technical: heading row, then five open columns between hairlines */
+.aud-tech .aud-head { align-items: flex-end; }
+@media (max-width: 760px) { .aud-tech .aud-head { align-items: flex-start; } }
+.aud-tech .aud-head > p { max-width: 46ch; margin: 0; font-size: 16px; line-height: 1.7; color: var(--brand-grey); }
+.aud-tech-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.aud-tech-cards li + li { border-left: 1px solid var(--line); }
+.aud-tech-cards a { position: relative; display: grid; gap: 6px; height: 100%; padding: 26px 24px 28px; color: var(--brand-navy); text-decoration: none; }
+.aud-tech-cards a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--brand-red); transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
+.aud-tech-cards a:hover::after { transform: scaleX(1); }
+.aud-tech-cards small { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-red); }
+.site-shell .aud-tech-cards strong { margin-top: 14px; font-family: var(--font-heading); font-weight: 400; font-size: clamp(36px, 3.2vw, 48px); line-height: 1; text-transform: uppercase; transition: transform .35s ease; }
+.aud-tech-cards a:hover strong { transform: translateX(6px); }
+.aud-tech-cards a > span:not(.card-arrow) { font-size: 14px; color: var(--muted); }
+.aud-tech-cards .card-arrow { position: absolute; top: 24px; right: 22px; display: grid; place-items: center; width: 22px; height: 22px; background: none; color: var(--brand-navy); }
+.site-shell .aud-tech-cards a:hover { color: var(--brand-navy); }
+.aud-tech-cards a:hover .card-arrow { color: var(--brand-red); transform: rotate(45deg); }
+.site-shell .aud-page .audience-section:has(.aud-tech) + .audience-section { padding-top: var(--aud-space); }
+
+/* Feature (Metacity, product finder) */
+.aud-feature { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.aud-feature.is-flipped .aud-feature-photo { order: 2; }
+.aud-feature-photo { border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px -44px rgb(32 30 87 / .7); }
+.aud-feature-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .8s ease; }
+.aud-feature:hover .aud-feature-photo img { transform: scale(1.04); }
+.aud-feature-copy .eyebrow { margin: 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+.site-shell .aud-feature-copy h2 { margin: 10px 0 0; font-size: clamp(38px, 4.2vw, 64px); line-height: 1; }
+.aud-feature-copy > p:not(.eyebrow) { margin: 18px 0 28px; font-size: 17px; line-height: 1.7; color: var(--brand-grey); }
+
+/* Brands, why, about, stories: home pieces, spaced for this page */
+.site-shell .aud-page .aud-brands { padding-top: var(--aud-space); }
+.site-shell .aud-page .aud-brands h2 { margin: 0 0 28px; font-size: clamp(32px, 3vw, 46px); text-align: center; }
+.site-shell .aud-page .aud-why { margin-top: var(--aud-space); }
+.site-shell .aud-page .home-about.aud-section { padding-bottom: 0; }
+.site-shell .aud-page .aud-stories { margin-top: var(--aud-space); }
+
+/* Dealer enquiry */
+.aud-enquiry .enquiry-form { padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: 0 30px 60px -50px rgb(32 30 87 / .6); }
+
+/* Call-back band */
+.aud-callback { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin-top: var(--aud-space); padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: #f6f5fa; }
+.site-shell .aud-callback h2 { margin: 0; font-size: clamp(32px, 3.4vw, 52px); line-height: 1; }
+.aud-callback p { max-width: 56ch; margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: var(--brand-grey); }
+.aud-callback .aud-hero-cta { flex: none; }
+
+/* Choose your perspective: the other audiences as photo cards */
+.aud-roles { padding-block: var(--aud-space) 0; }
+.aud-roles-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.aud-role { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; color: #fff; text-decoration: none; isolation: isolate; transition: transform .45s ease, box-shadow .45s ease; }
+.aud-role img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; z-index: -2; }
+.aud-role::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(32 30 87 / 0) 35%, rgb(32 30 87 / .88) 100%); transition: background .4s ease; }
+.aud-role:hover img { transform: scale(1.05); }
+.aud-role-text { position: absolute; left: 18px; right: 18px; bottom: 18px; display: grid; gap: 4px; }
+.site-shell .aud-role strong { font-family: var(--font-heading); font-weight: 400; font-size: clamp(22px, 1.8vw, 28px); line-height: 1; text-transform: uppercase; }
+.aud-role small { font-size: 13px; line-height: 1.4; color: rgb(255 255 255 / .8); }
+.aud-role .card-arrow { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .92); color: var(--brand-navy); transition: background .3s ease, color .3s ease; }
+.aud-role-text strong { position: relative; width: fit-content; padding-bottom: 6px; }
+.aud-role-text strong::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--brand-red); transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
+/* Hover, as on the project cards: gentle zoom, a slight lift, the red line under the name and the red arrow circle */
+.site-shell .aud-page .aud-role:hover { color: #fff; transform: translateY(-4px); box-shadow: 0 28px 50px -32px rgb(32 30 87 / .8); }
+.aud-role:hover .aud-role-text strong::after { transform: scaleX(1); }
+.site-shell .aud-page .aud-role:hover .card-arrow { background: var(--brand-red); color: #fff; transform: none; }
+.site-shell .aud-page + .contact-band, .aud-page > .contact-band { margin-top: var(--aud-space); }
+
+@media (max-width: 1100px) {
+  .aud-tech-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .aud-tech-cards li:nth-child(3n + 1) { border-left: 0; }
+  .aud-tech-cards li:nth-child(n + 4) { border-top: 1px solid var(--line); }
+  .aud-roles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .aud-feature { grid-template-columns: 1fr; gap: 20px; }
+  .aud-feature.is-flipped .aud-feature-photo { order: 0; }
+  .aud-callback { flex-direction: column; align-items: flex-start; gap: 24px; }
+}
+@media (max-width: 760px) {
+  .aud-page { --aud-space: 56px; }
+  .aud-tech-cards { grid-template-columns: 1fr; }
+  .aud-tech-cards li { border-left: 0 !important; border-top: 0 !important; }
+  .aud-tech-cards li + li { border-top: 1px solid var(--line) !important; }
+  .aud-tech-cards a { grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 2px 14px; padding: 16px 36px 16px 0; }
+  .site-shell .aud-tech-cards strong { grid-column: 1; grid-row: 1 / 3; align-self: center; margin-top: 0; font-size: 32px; }
+  .aud-tech-cards a > :is(small, span:not(.card-arrow)) { grid-column: 2; }
+  .aud-tech-cards .card-arrow { top: 50%; right: 4px; margin-top: -11px; }
+  .aud-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .aud-library-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: calc(var(--gutter, 20px) * -1); padding-inline: var(--gutter, 20px); scrollbar-width: none; }
+  .aud-library-grid > * { flex: 0 0 70%; scroll-snap-align: start; }
+  .aud-roles-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none; }
+  .aud-roles-grid > * { flex: 0 0 62%; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aud-role img { transition: none; }
+}
+.site-shell .aud-page .aud-why h2 { color: #fff; }
+
+/* Product banner (Metacity on the signage page): a wide photo with the copy over a navy fade */
+.aud-banner { position: relative; display: flex; align-items: flex-end; min-height: clamp(380px, 52vh, 520px); border-radius: 24px; overflow: hidden; isolation: isolate; color: #fff; text-decoration: none; }
+.aud-banner img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+.aud-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(20 18 64 / .88) 0%, rgb(20 18 64 / .55) 45%, rgb(20 18 64 / 0) 75%); }
+.aud-banner:hover img { transform: scale(1.04); }
+.aud-banner-copy { display: grid; gap: 14px; max-width: 520px; padding: clamp(28px, 4vw, 56px); }
+.site-shell .aud-banner .eyebrow { margin: 0; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #fff; }
+.aud-banner .eyebrow::before { content: ""; display: inline-block; width: 28px; height: 1px; margin-right: 12px; vertical-align: middle; background: var(--brand-red); }
+.site-shell .aud-banner strong { font-family: var(--font-heading); font-weight: 400; font-size: clamp(40px, 4.4vw, 68px); line-height: .95; text-transform: uppercase; }
+.aud-banner-text { font-size: 17px; line-height: 1.65; color: rgb(255 255 255 / .82); }
+.aud-banner-cta { display: inline-flex; align-items: center; gap: 14px; width: fit-content; margin-top: 8px; padding: 5px 5px 5px 20px; border-radius: 999px; background: #fff; color: var(--brand-navy); font-size: 14px; font-weight: 600; letter-spacing: .02em; transition: background .3s ease, color .3s ease; }
+.aud-banner-cta .card-arrow { position: static; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand-red); color: #fff; }
+.site-shell .aud-page .aud-banner:hover { color: #fff; }
+.aud-banner:hover .aud-banner-cta { background: var(--brand-red); color: #fff; }
+.aud-banner:hover .aud-banner-cta .card-arrow { background: #fff; color: var(--brand-red); transform: rotate(45deg); }
+@media (max-width: 760px) {
+  .aud-banner { min-height: 440px; border-radius: 18px; }
+  .aud-banner::before { background: linear-gradient(0deg, rgb(20 18 64 / .92) 0%, rgb(20 18 64 / .5) 55%, rgb(20 18 64 / .1) 100%); }
+  .aud-banner-text { font-size: 15px; }
+}
+.site-shell .aud-page .home-about-copy .aud-pill { margin-top: 28px; }

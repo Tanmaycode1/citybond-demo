@@ -901,120 +901,241 @@ function Testimonials() {
     </section>
   ) : null;
 }
-function AudienceCopy({ part }: { part: "intro" | "benefits" | "stories" | "callback" }) {
+/** The audience page's original copy (the architect page has one), split into its intro, benefits, stories and call-back. */
+function useAudienceCopy() {
   const original = useOriginalPage();
-  if (!original) return null;
-  const groups: typeof original.blocks[] = [];
-  original.blocks.forEach(block => {
-    if (!groups.length || (block.type === "heading" && block.level <= 5)) groups.push([]);
-    groups[groups.length - 1].push(block);
-  });
-  return <div className="wrap audience-original">
-    {groups.filter(blocks => {
-      const id = blocks[0].id;
-      return part === "benefits" ? id === "original-0002" : part === "stories" ? id === "original-0022" : part === "callback" ? id === "original-0027" : !["original-0002", "original-0022", "original-0027"].includes(id);
-    }).map(blocks => {
-      const numberedStart = blocks.findIndex(block => /^\d{2}$/.test(block.text));
-      const heading = blocks[0];
-      const stories = heading.text === "Success Stories";
-      const callback = heading.text === "Request a Call-back";
-      const benefits: typeof blocks[] = [];
-      if (numberedStart >= 0) blocks.slice(numberedStart).forEach(block => {
-        if (!benefits.length || /^\d{2}$/.test(block.text)) benefits.push([]);
-        benefits[benefits.length - 1].push(block);
-      });
-      return <section className={`audience-copy-section${callback ? " audience-callback" : ""}`} key={heading.id}>
-        <div className="original-copy"><OriginalBlocks blocks={numberedStart >= 0 ? blocks.slice(0, numberedStart) : stories ? blocks.slice(0, 1) : blocks} title={original.title} /></div>
-        {benefits.length > 0 && <div className="audience-benefits">{benefits.map(items => <article key={items[0].id}>
-          <span className="eyebrow">{items[0].text}</span>
-          <OriginalBlocks blocks={items.slice(1)} title={original.title} />
-        </article>)}</div>}
-        {stories && <div className="audience-stories">{blocks.slice(1).filter((_, i) => i % 2 === 0).map((block, i) =>
-          <TestimonialCard key={block.id} quote={block.text} name={blocks[i * 2 + 2]?.text || ""} image={original.media.find(m => m.at === block.id && m.layout === "avatar")?.images[0]?.image} />
-        )}</div>}
-        {callback && <Button href="/contact">{heading.text}</Button>}
-      </section>;
-    })}
-  </div>;
+  const blocks = original?.route.startsWith("for/") ? original.blocks : [];
+  const at = (id: string) => blocks.findIndex(block => block.id === id);
+  const part = (from: string, to?: string) => at(from) < 0 ? [] : blocks.slice(at(from), to && at(to) >= 0 ? at(to) : undefined);
+  const intro = blocks.slice(0, at("original-0002") >= 0 ? at("original-0002") : blocks.length);
+  const why = part("original-0002", "original-0022");
+  const stories = part("original-0022", "original-0027");
+  const callback = part("original-0027");
+  const benefits: { title: string; text: string }[] = [];
+  why.forEach((block, i) => { if (/^\d{2}$/.test(block.text)) benefits.push({ title: why[i + 1]?.text || "", text: why[i + 2]?.text || "" }); });
+  return {
+    intro: intro.filter(block => block.type === "paragraph").map(block => block.text),
+    why: why.length ? { title: why[0].text, lead: why[1]?.text || "" } : undefined,
+    benefits,
+    stories: stories.length ? { title: stories[0].text, items: Array.from({ length: Math.floor((stories.length - 1) / 2) }, (_, i) => ({ quote: stories[i * 2 + 1].text, who: stories[i * 2 + 2].text })) } : undefined,
+    callback: callback.length ? { title: callback[0].text, text: callback[1]?.text || "" } : undefined,
+  };
 }
+const Pill = ({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) =>
+  <Link className={`company-leader-more aud-pill ${className}`} href={href}>{children}<span className="card-arrow"><CardArrow /></span></Link>;
+/** "A palette of possibilities": three collections as open cards, with a View all pill to the full range. */
 function AudienceProducts() {
   const c = useContent();
-  const categories = [...new Set(c.products.map(product => product.category))];
-  const [selected, setSelected] = useState("");
-  const category = categories.includes(selected) ? selected : categories[0];
-  const products = c.products.filter(product => product.category === category);
-  return <section className="wrap section audience-products palette-surface">
-    <SurfaceWaves />
-    <SectionHead eyebrow={c.ui.materialLibrary} title={c.home.productsTitle} description={c.home.productsDescription} href="/products" />
-    <div className="palette-filters" role="group" aria-label={c.ui.materialLibrary}>
-      {categories.map(item => <button key={item} type="button" aria-pressed={category === item} onClick={() => setSelected(item)}>{item}<span>{c.products.filter(product => product.category === item).length}</span></button>)}
+  return <section className="wrap aud-section aud-library">
+    <div className="aud-head">
+      <div><p className="eyebrow">{c.ui.materialLibrary}</p><h2>{c.home.productsTitle}</h2><p>{c.home.productsDescription}</p></div>
+      <Pill href="/products">{c.ui.viewAll}</Pill>
     </div>
-    <div className={`palette-gallery${products.length === 1 ? " palette-gallery-single" : ""}`} key={category}>
-      {products.map(product => <Link className="palette-card" key={product.slug} href={`/products/${product.slug}`}>
-        <div className="palette-card-image"><Photo src={product.image} alt={product.imageAlt} />
-          <span className="palette-card-action" aria-hidden="true"><Arrow /></span>
-        </div>
-        <div className="palette-card-copy"><p>{product.collection}</p><h3>{product.name}</h3>
-          <div className="palette-card-finishes" aria-hidden="true">{product.finishes.slice(0, 5).map(finish => <span key={finish.name} style={{background:finish.hex}} />)}</div>
-        </div>
+    <div className="aud-library-grid">
+      {c.products.slice(0, 3).map(product => <Link className="projects-card aud-product" key={product.slug} href={`/products/${product.slug}`}>
+        <span className="projects-card-photo"><img src={product.image} alt={product.imageAlt} loading="lazy" /><span className="card-arrow"><CardArrow /></span></span>
+        <span className="projects-card-text"><small>{product.collection}</small><strong>{product.name}</strong>
+          <span className="aud-product-finishes" aria-hidden="true">{product.finishes.slice(0, 6).map(finish => <i key={finish.name} style={{ background: finish.hex }} />)}</span>
+        </span>
       </Link>)}
     </div>
   </section>;
 }
+/** Technical specifications: heading row, then the thickness and core options as five compact cards. */
 function AudienceTechnical() {
   const c = useContent();
   const links = c.site.nav.flatMap(item => item.children || []).filter(item => ["Thickness", "Core options"].includes(item.group));
-  return <section className="wrap section audience-technical"><SectionHead title={c.ui.technicalSpecifications} description={c.ui.technicalDescription} />
-    <div>{links.map(link => <Link className="text-link" key={link.href} href={link.href}>{link.label}<Arrow /></Link>)}</div>
+  // The short value on each card: "3 mm" from "3 mm ACP sheets", "FR" from "Fire retardant ACP", "LDPE" from "LDPE panels".
+  const short = (label: string) => label.match(/^\d+\s*mm/i)?.[0] || (() => {
+    const words = label.split(/\s+/).filter(w => !/^(acp|panels?|sheets?)$/i.test(w));
+    return words.length === 1 ? words[0] : words.map(w => w[0]).join("");
+  })();
+  return <section className="wrap aud-section aud-tech">
+    <div className="aud-head">
+      <div><p className="eyebrow">{c.ui.audienceTechEyebrow}</p><h2>{c.ui.technicalSpecifications}</h2></div>
+      <p>{c.ui.technicalDescription}</p>
+    </div>
+    <ul className="aud-tech-cards">{links.map(link => <li key={link.href}><Link href={link.href}>
+      <small>{link.group}</small><strong>{short(link.label)}</strong><span>{link.label}</span>
+      <span className="card-arrow"><CardArrow /></span>
+    </Link></li>)}</ul>
   </section>;
 }
+/** One product as a wide photo banner with the copy over a navy fade (signage page: Metacity louvres). */
 function AudienceProductFeature({ slug }: { slug: string }) {
   const c = useContent();
   const product = c.products.find(product => product.slug === slug);
   if (!product) return null;
-  return <section className="feature-band"><div className="wrap feature-inner">
-    <div className="feature-image"><Photo src={product.image} alt={product.imageAlt} /></div>
-    <div className="feature-copy"><p className="eyebrow">{product.category}</p><h2>{product.name}</h2><p>{product.description}</p><Button href={`/products/${product.slug}`}>{c.ui.explore}</Button></div>
-  </div></section>;
+  return <section className="wrap aud-section">
+    <Link className="aud-banner" href={`/products/${product.slug}`}>
+      <img src={product.image} alt="" loading="lazy" />
+      <span className="aud-banner-copy">
+        <span className="eyebrow">{product.category}</span>
+        <strong>{product.name}</strong>
+        <span className="aud-banner-text">{product.description || c.ui[`audienceFeature-${product.slug}`]}</span>
+        <span className="aud-banner-cta">{c.ui.explore}<span className="card-arrow"><CardArrow /></span></span>
+      </span>
+    </Link>
+  </section>;
+}
+function AudienceFinder() {
+  const c = useContent();
+  const page = c.pages.find(p => p.slug === "product-finder");
+  if (!page) return null;
+  return <section className="wrap aud-section aud-feature is-flipped">
+    <div className="aud-feature-photo"><img src={page.image} alt={page.imageAlt} loading="lazy" /></div>
+    <div className="aud-feature-copy"><p className="eyebrow">{page.eyebrow}</p><h2>{c.ui["product-finder"] || page.title}</h2><p>{c.ui["product-finderDescription"] || page.description}</p><Pill href="/product-finder">{c.ui["product-finderCta"] || page.cta.label}</Pill></div>
+  </section>;
+}
+function AudienceBrands() {
+  const c = useContent();
+  if (!c.brands.length) return null;
+  const half = Math.ceil(c.brands.length / 2);
+  return <section className="home-brands wrap aud-section aud-brands">
+    <h2>{c.ui.partners.replace(/\.$/, "")}</h2>
+    {/* The same sliding logo rows as the home and Clientele pages. */}
+    <div className="about-ticker about-logo-ticker home-logo-ticker">
+      {[c.brands.slice(0, half), c.brands.slice(half)].filter(row => row.length).map((row, r) => <div className={`about-ticker-track${r ? " is-reverse" : ""}`} key={r}>
+        {[0, 1].map(copy => <ul key={copy} aria-hidden={copy ? true : undefined}>
+          {row.map(b => <li key={b.name}>{b.image ? <img src={b.image} alt={copy ? "" : b.imageAlt || b.name} /> : <span>{b.name}</span>}</li>)}
+        </ul>)}
+      </div>)}
+    </div>
+  </section>;
+}
+function AudienceAbout() {
+  const c = useContent();
+  const copy = useAudienceCopy();
+  const icons = [
+    <svg key="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="8" r="4.5" /><circle cx="16" cy="8" r="4.5" /><circle cx="12" cy="15" r="4.5" /></svg>,
+    <svg key="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12" /><path d="M9 21v-6h6v6" /></svg>,
+    <svg key="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="8" /></svg>,
+    <svg key="d" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="18" rx="1" /><rect x="14" y="3" width="7" height="10" rx="1" /><path d="M14 17h7M14 21h7" /></svg>,
+    <svg key="e" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z" /><path d="m8.5 12 2.5 2.5 4.5-5" /></svg>,
+    <svg key="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 14a8 8 0 0 1 16 0" /><rect x="2" y="14" width="4" height="6" rx="1" /><rect x="18" y="14" width="4" height="6" rx="1" /></svg>,
+  ];
+  return <>
+    {copy.why && copy.benefits.length > 0 && <section className="home-why2 aud-why">
+      <span className="home-why2-word" aria-hidden="true">CityBond</span>
+      <div className="wrap">
+        <div className="home-why2-head reveal">
+          <div><p className="eyebrow">{c.ui.homeBenefitEyebrow}</p><h2>{copy.why.title}</h2></div>
+          <div className="home-prose"><p>{copy.why.lead}</p></div>
+        </div>
+        <ol className="home-why2-cards">
+          {copy.benefits.map((b, i) => <li className="reveal" key={b.title} style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
+            <span className="home-why2-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span className="home-why2-icon" aria-hidden="true">{icons[i % icons.length]}</span>
+            <h3>{b.title}</h3><p>{b.text}</p>
+          </li>)}
+        </ol>
+      </div>
+    </section>}
+    <section className="home-about wrap aud-section">
+      <div className="home-about-image reveal"><img src={c.home.aboutImage} alt={c.home.aboutImageAlt} loading="lazy" /></div>
+      <div className="home-about-copy reveal">
+        <p className="eyebrow">{c.site.tagline}</p>
+        <h2>{c.home.aboutTitle}</h2>
+        <div className="home-prose"><p>{c.home.aboutDescription}</p></div>
+        <Pill href="/about">{c.ui.learn}</Pill>
+      </div>
+    </section>
+  </>;
+}
+function AudienceStories() {
+  const c = useContent();
+  const copy = useAudienceCopy();
+  // The page's own stories first, then the shared testimonials, in the same open layout as the home page.
+  const people = [
+    ...(copy.stories?.items || []).map(s => {
+      // "Name Role, Company": the name ends where the role (Director, Co-founder, …) begins.
+      const m = s.who.match(/^(.+?)\s+((?:Director|Co-founder|Founder|CEO|Partner)\b.*)$/) || s.who.match(/^([^,]+),\s*(.*)$/);
+      const name = (m?.[1] || s.who).trim();
+      const first = name.split(/\s+/)[0]?.toLowerCase();
+      return { quote: s.quote, name, detail: (m?.[2] || "").trim(), image: c.testimonials.find(t => t.name.toLowerCase().startsWith(first))?.image };
+    }),
+    ...c.testimonials.map(t => ({ quote: t.quote, name: t.name, detail: t.company.startsWith(`${t.name}, `) ? t.company.slice(t.name.length + 2) : "", image: t.image })),
+  ].filter((p, i, all) => p.quote && all.findIndex(q => q.quote === p.quote) === i);
+  if (!people.length) return null;
+  return <section className="home-stories wrap about-stories no-photo careers-stories dealer-stories aud-stories">
+    <div>
+      <h2>{copy.stories?.title || c.ui.audienceStoriesTitle}</h2>
+      <div className="careers-story-grid">
+        {people.map(p => <figure key={p.quote}>
+          <span aria-hidden="true">“</span>
+          <blockquote>{p.quote}</blockquote>
+          <figcaption>{p.image && <img src={p.image} alt="" loading="lazy" />}<span><strong>{p.name}</strong>{p.detail}</span></figcaption>
+        </figure>)}
+      </div>
+    </div>
+  </section>;
 }
 function AudiencePage({ role }: { role: SiteContent["roles"][number] }) {
   const c = useContent();
   const original = useOriginalPage();
+  const copy = useAudienceCopy();
   const sections = {
-    projects: <ProjectSection linkBelow categories={role.projectCategories} />,
+    projects: <section className="home-projects aud-projects">
+      <div className="wrap home-section-heading home-projects-head reveal">
+        <div><h2>{c.home.projectsTitle}</h2><p className="home-projects-lead">{c.home.projectsDescription}</p></div>
+        <Pill href="/projects" className="home-projects-all">{c.ui.projectAll}</Pill>
+      </div>
+      <ProjectSection hideHeading categories={role.projectCategories} />
+    </section>,
     products: <AudienceProducts />,
-    about: <><AudienceCopy part="benefits" /><AboutSection /></>,
+    about: <AudienceAbout />,
     visualiser: <section className="journey-visualizer"><WallVisualizer content={c} /></section>,
     network: <Network embedded />,
-    resources: <ResourcesSection linkBelow />,
-    contact: <ContactSection />,
-    collections: <ProductSection linkBelow />,
+    resources: <ResourcesSection />,
+    contact: null,
+    collections: <section className="home-collections aud-ranges"><HomeRangeShow /></section>,
     technical: <AudienceTechnical />,
-    brands: <Brands />,
-    testimonials: <><AudienceCopy part="stories" /><Testimonials /></>,
-    quiz: <FeatureSection type="product-finder" />,
+    brands: <AudienceBrands />,
+    testimonials: <AudienceStories />,
+    quiz: <AudienceFinder />,
     metacity: <AudienceProductFeature slug="metacity" />,
-    "dealer-enquiry": <section className="wrap section audience-enquiry planning-page"><h2>{c.pages.find(page => page.slug === "become-a-dealer")?.title}</h2><EnquiryForm c={c} type="dealer" /></section>,
+    "dealer-enquiry": <section className="wrap aud-section aud-enquiry">
+      <div className="aud-head"><div><p className="eyebrow">{role.label}</p><h2>{c.pages.find(page => page.slug === "become-a-dealer")?.title}</h2></div></div>
+      <EnquiryForm c={c} type="dealer" />
+    </section>,
   };
-  return <div className="audience-page">
-    <section className="wrap audience-hero">
-      <div>
-        <p className="eyebrow">{role.label}</p>
-        <h1>{original?.title || <>{role.title}<span>{role.accent}</span></>}</h1>
-        <p className="audience-description">{original?.description || role.description}</p>
-        <div className="audience-actions"><Button href={role.cta.href}>{role.cta.label}</Button>{role.secondaryCta && <Link className="text-link" href={role.secondaryCta.href}>{role.secondaryCta.label}<Arrow /></Link>}</div>
-      </div>
-      <Photo src={role.image} alt={role.imageAlt} eager />
-    </section>
-    <AudienceCopy part="intro" />
-    {role.sections.filter(section => section !== "contact").map((section, i) => <div className="audience-section" data-journey-section={section} key={`${section}-${i}`}>{sections[section]}</div>)}
-    {!role.sections.includes("brands") && <Brands />}
-    {!role.sections.includes("testimonials") && <><AudienceCopy part="stories" /><Testimonials /></>}
-    <AudienceCopy part="callback" />
-    <nav className="wrap audience-options" id="audience-options" aria-label={c.ui.chooseRole}>
-      <h2>{c.ui.chooseRole}</h2>
-      <div>{c.roles.map(item => <Link key={item.id} href={`/for/${item.id}`} aria-current={item.id === role.id ? "page" : undefined}>{item.label}<Arrow /></Link>)}</div>
-    </nav>
+  const others = c.roles.filter(item => item.id !== role.id);
+  return <div className="aud-page">
+    {/* The same hero as the Become a dealer, Soffit and product pages: copy and pills on the left, the rounded photo on
+        the right, then the stats row. */}
+    <div className="company-page about-page aud-top">
+      <section className="wrap about-hero">
+        <div>
+          <p className="eyebrow">{role.label}</p>
+          <h1>{original?.title || <>{role.title} {role.accent}</>}</h1>
+          <p className="about-intro">{original?.description || role.description}</p>
+          {copy.intro.length > 0 && <div className="about-hero-lead"><ClampedText paras={copy.intro} limit={260} /></div>}
+          <div className="product-hero-actions">
+            <Link className="company-leader-more product-cta" href={role.cta.href}>{role.cta.label}<span className="card-arrow"><CardArrow /></span></Link>
+            {role.secondaryCta && <Link className="product-text-link" href={role.secondaryCta.href}>{role.secondaryCta.label}<span aria-hidden="true">→</span></Link>}
+          </div>
+        </div>
+        <Photo src={role.image} alt={role.imageAlt} eager />
+      </section>
+      <dl className="wrap soffit-facts dealer-facts">{c.home.stats.map(stat => <div key={stat.label}><dt>{stat.value}</dt><dd>{stat.label}</dd></div>)}</dl>
+    </div>
+    <div className="home-editorial aud-editorial">
+      {role.sections.map((section, i) => sections[section] && <div className="audience-section" data-journey-section={section} key={`${section}-${i}`}>{sections[section]}</div>)}
+      {!role.sections.includes("brands") && <AudienceBrands />}
+      {!role.sections.includes("testimonials") && <AudienceStories />}
+      {copy.callback && <section className="wrap aud-callback reveal">
+        <div><h2>{copy.callback.title}</h2><p>{copy.callback.text}</p></div>
+        <Link className="aud-hero-cta" href="/contact">{copy.callback.title}<span className="card-arrow"><CardArrow /></span></Link>
+      </section>}
+      <nav className="wrap aud-roles" id="audience-options" aria-label={c.ui.chooseRole}>
+        <div className="aud-head"><div><p className="eyebrow">{c.ui.audienceRolesEyebrow}</p><h2>{c.ui.chooseRole}</h2></div></div>
+        <div className="aud-roles-grid">{others.map(item => <Link key={item.id} href={`/for/${item.id}`} className="aud-role">
+          <img src={item.image} alt="" loading="lazy" />
+          <span className="aud-role-text"><strong>{item.label}</strong><small>{item.hint}</small></span>
+          <span className="card-arrow"><CardArrow /></span>
+        </Link>)}</div>
+      </nav>
+    </div>
     <ContactSection />
   </div>;
 }

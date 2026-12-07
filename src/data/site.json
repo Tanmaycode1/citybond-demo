@@ -27810,7 +27810,11 @@
     "careerSubmit": "Send application",
     "careerEmailLabel": "Or email your CV to",
     "applicationPhoto_exterior-facade": "/stock/exterior-beige.webp",
-    "applicationPhotoAlt_exterior-facade": "Beige modern building with long horizontal bands"
+    "applicationPhotoAlt_exterior-facade": "Beige modern building with long horizontal bands",
+    "audienceTechEyebrow": "Specify with confidence",
+    "audienceStoriesTitle": "Success stories",
+    "audienceRolesEyebrow": "See CityBond from another side",
+    "audienceFeature-metacity": "Linear louvres for shopfronts, signage backdrops and screens, in colours and metallics that carry a brand from street to skyline."
   },
   "blog": {
     "title": "Blogs & Updates",
