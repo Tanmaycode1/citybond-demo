@@ -154,3 +154,6 @@
   .aud-banner-text { font-size: 15px; }
 }
 .site-shell .aud-page .home-about-copy .aud-pill { margin-top: 28px; }
+
+/* Network (dealer, contractor, homeowner pages): the Our Network page's map, city card and cities list under a heading */
+.site-shell .aud-page .audience-section > .aud-network.aud-network { padding-top: 0; }

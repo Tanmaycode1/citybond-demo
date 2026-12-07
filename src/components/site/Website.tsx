@@ -1085,7 +1085,13 @@ function AudiencePage({ role }: { role: SiteContent["roles"][number] }) {
     products: <AudienceProducts />,
     about: <AudienceAbout />,
     visualiser: <section className="journey-visualizer"><WallVisualizer content={c} /></section>,
-    network: <Network embedded />,
+    network: <section className="network-page aud-network">
+      <div className="wrap aud-section"><div className="aud-head">
+        <div><p className="eyebrow">{c.ui.audienceNetworkEyebrow}</p><h2>{c.pages.find(p => p.slug === "network")?.title}</h2></div>
+        <Pill href="/network">{c.ui.audienceNetworkCta}</Pill>
+      </div></div>
+      <NetworkMapSection />
+    </section>,
     resources: <ResourcesSection />,
     contact: null,
     collections: <section className="home-collections aud-ranges"><HomeRangeShow /></section>,
@@ -1945,24 +1951,11 @@ function CitiesWeServe({ title, onSelect, className = "" }: { title?: string; on
     })}</ul>
   </section>;
 }
-/** The Our Network page: stats first, then the map with a city card, then every city in one grid. */
-function NetworkEditorial() {
+/** The network map with its city card (Previous / Next) and every city with its state icon underneath. Used on the
+ * Our Network page and the audience pages. */
+function NetworkMapSection({ story, id }: { story?: string; id?: string }) {
   const c = useContent();
   const u = c.ui;
-  const original = useOriginalPage();
-  const page = c.pages.find((p) => p.slug === "network")!;
-  const blocks = original?.blocks || [];
-  const presenceIndex = blocks.findIndex(block => block.text === "Our Presence");
-  const introduction = blocks.slice(0, presenceIndex >= 0 ? presenceIndex : undefined);
-  const opening = introduction.find(block => block.type === "heading");
-  const statistics = introduction.flatMap(block => {
-    const match = block.type === "paragraph" && block.text.trim().match(/^(\d[\d,.]*)\s*(\+?)\s+(.+)$/);
-    return match ? [{ id: block.id, value: match[1], plus: match[2], label: match[3] }] : [];
-  });
-  const copy = introduction.filter(block => block.type === "paragraph" && !statistics.some(stat => stat.id === block.id)).map(block => block.text);
-  // "Putting our name on the map. One panel at a time." → second sentence in red; first sentence of the intro as the lead.
-  const headline = (opening?.text || page.title).match(/^(.+?[.!?])\s+(.+)$/)?.slice(1) || [opening?.text || page.title];
-  const summary = copy[0]?.match(/^.+?[.!?](?=\s|$)/)?.[0] || copy[0];
   const cityLinks = c.site.nav.flatMap(item => item.children || []);
   const cityHref = (city: string) => cityLinks.find(item => item.label.toLowerCase() === city.toLowerCase() || item.href.replace(/^\/+|\/+$/g, "").toLowerCase() === city.toLowerCase())?.href;
   const [selected, setSelected] = useState(c.offices[0]?.city || "");
@@ -1994,22 +1987,8 @@ function NetworkEditorial() {
     return () => observer.disconnect();
   }, []);
   return (
-    <div className="network-page network-editorial">
-      <section className="wrap nwe-hero">
-        <div className="nwe-hero-copy">
-          <p className="eyebrow">{page.title}</p>
-          <h1>{headline[0]}{headline[1] && <> <span>{headline[1]}</span></>}</h1>
-          {summary && <p className="nwe-lead">{summary}</p>}
-          <a className="nwe-hero-button" href="#network-map">{u.networkFindDealer}<Arrow /></a>
-        </div>
-        {u.networkHeroImage && <div className="nwe-hero-media"><Photo src={u.networkHeroImage} alt={u.networkHeroImageAlt || ""} eager /></div>}
-      </section>
-      {statistics.length > 0 && <section className="nwe-stats-strip">
-        <dl className="wrap nwe-stats">{statistics.map(stat => <div key={stat.id}>
-          <dd>{stat.value}{stat.plus && <span>+</span>}</dd><dt>{stat.label}</dt>
-        </div>)}</dl>
-      </section>}
-      <section className="nwe-map-band" id="network-map">
+    <>
+      <section className="nwe-map-band" id={id}>
         <div className="wrap nwe-map-layout">
           <div ref={mapRef} className={`network-map nwe-map${mapLive ? " is-live" : ""}`}>
             <svg viewBox="0 0 100 100" aria-hidden="true"><path d={networkBoundary.path} pathLength={1} /></svg>
@@ -2020,7 +1999,7 @@ function NetworkEditorial() {
             ))}
           </div>
           <div className="nwe-side">
-            {copy[1] && <p className="nwe-story">{copy[1]}</p>}
+            {story && <p className="nwe-story">{story}</p>}
             {current && <div className="nwe-card" aria-live="polite">
               <div className="nwe-card-nav">
                 <button type="button" aria-label={u.networkPrevCity} onClick={() => step(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>
@@ -2042,6 +2021,44 @@ function NetworkEditorial() {
         </div>
       </section>
       <CitiesWeServe onSelect={choose} />
+    </>
+  );
+}
+/** The Our Network page: stats first, then the map with a city card, then every city in one grid. */
+function NetworkEditorial() {
+  const c = useContent();
+  const u = c.ui;
+  const original = useOriginalPage();
+  const page = c.pages.find((p) => p.slug === "network")!;
+  const blocks = original?.blocks || [];
+  const presenceIndex = blocks.findIndex(block => block.text === "Our Presence");
+  const introduction = blocks.slice(0, presenceIndex >= 0 ? presenceIndex : undefined);
+  const opening = introduction.find(block => block.type === "heading");
+  const statistics = introduction.flatMap(block => {
+    const match = block.type === "paragraph" && block.text.trim().match(/^(\d[\d,.]*)\s*(\+?)\s+(.+)$/);
+    return match ? [{ id: block.id, value: match[1], plus: match[2], label: match[3] }] : [];
+  });
+  const copy = introduction.filter(block => block.type === "paragraph" && !statistics.some(stat => stat.id === block.id)).map(block => block.text);
+  // "Putting our name on the map. One panel at a time." → second sentence in red; first sentence of the intro as the lead.
+  const headline = (opening?.text || page.title).match(/^(.+?[.!?])\s+(.+)$/)?.slice(1) || [opening?.text || page.title];
+  const summary = copy[0]?.match(/^.+?[.!?](?=\s|$)/)?.[0] || copy[0];
+  return (
+    <div className="network-page network-editorial">
+      <section className="wrap nwe-hero">
+        <div className="nwe-hero-copy">
+          <p className="eyebrow">{page.title}</p>
+          <h1>{headline[0]}{headline[1] && <> <span>{headline[1]}</span></>}</h1>
+          {summary && <p className="nwe-lead">{summary}</p>}
+          <a className="nwe-hero-button" href="#network-map">{u.networkFindDealer}<Arrow /></a>
+        </div>
+        {u.networkHeroImage && <div className="nwe-hero-media"><Photo src={u.networkHeroImage} alt={u.networkHeroImageAlt || ""} eager /></div>}
+      </section>
+      {statistics.length > 0 && <section className="nwe-stats-strip">
+        <dl className="wrap nwe-stats">{statistics.map(stat => <div key={stat.id}>
+          <dd>{stat.value}{stat.plus && <span>+</span>}</dd><dt>{stat.label}</dt>
+        </div>)}</dl>
+      </section>}
+      <NetworkMapSection story={copy[1]} id="network-map" />
       <ContactSection />
     </div>
   );
