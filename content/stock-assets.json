@@ -1,5 +1,5 @@
 {
-  "licenseChecked": "2026-10-16",
+  "licenseChecked": "2026-12-11",
   "note": "Stock placeholders only. Keep editorial project facts separate from these inspiration images.",
   "assets": [
     {
@@ -613,6 +613,90 @@
       "license": "Unsplash License",
       "licenseUrl": "https://unsplash.com/license",
       "usage": "Stock photography for the home page scroll slideshows. Not a CityBond project."
+    },
+    {
+      "id": "role-architect-louvre-facade",
+      "path": "/stock/role-architect-louvre-facade.webp",
+      "source": "https://unsplash.com/photos/3cl6impBd_8",
+      "download": "https://images.unsplash.com/photo-1615406020658-6c4b805f1f30?auto=format&fit=max&w=2000&q=86",
+      "photographer": "Amir Hosseini",
+      "description": "Building facade with warm vertical louvres against a blue sky.",
+      "alt": "Building facade with warm vertical louvres against a blue sky",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the Architect audience page and home hero preview. Not a CityBond project."
+    },
+    {
+      "id": "role-dealer-materials-store",
+      "path": "/stock/role-dealer-materials-store.webp",
+      "source": "https://unsplash.com/photos/9eiVJ7fU4y0",
+      "download": "https://images.unsplash.com/photo-1785246853142-35a68ee49a10?auto=format&fit=max&w=2000&q=86",
+      "photographer": "Adhitya Sibikumar",
+      "description": "Busy building-materials storefront stacked with paint cans.",
+      "alt": "Busy building-materials storefront stacked with paint cans",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the Dealer / distributor audience page and home hero preview. Not a CityBond project."
+    },
+    {
+      "id": "role-signage-night-sign",
+      "path": "/stock/role-signage-night-sign.webp",
+      "source": "https://unsplash.com/photos/XXGMfoJfGnk",
+      "download": "https://images.unsplash.com/photo-1704823821923-e72c36f6310b?auto=format&fit=max&w=2000&q=86",
+      "photographer": "Simon Ray",
+      "description": "Illuminated shop sign glowing on a facade at night.",
+      "alt": "Illuminated shop sign glowing on a facade at night",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the Signage converter audience page and home hero preview. Not a CityBond project."
+    },
+    {
+      "id": "role-brand-glass-storefront",
+      "path": "/stock/role-brand-glass-storefront.webp",
+      "source": "https://unsplash.com/photos/lmMlK5d84sw",
+      "download": "https://images.unsplash.com/photo-1637666495020-0740caec198a?auto=format&fit=max&w=2000&q=86",
+      "photographer": "Craig Lovelidge",
+      "description": "Glass-fronted retail building lit up at dusk.",
+      "alt": "Glass-fronted retail building lit up at dusk",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the Brand manager audience page and home hero preview. Not a CityBond project."
+    },
+    {
+      "id": "role-contractor-construction",
+      "path": "/stock/role-contractor-construction.webp",
+      "source": "https://unsplash.com/photos/3GdHDDtHJ-4",
+      "download": "https://images.unsplash.com/photo-1741916540995-f9ea8ba16253?auto=format&fit=max&w=2000&q=86",
+      "photographer": "Salvador Rios",
+      "description": "Multi-storey building under construction with a tower crane.",
+      "alt": "Multi-storey building under construction with a tower crane",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the Contractor audience page and home hero preview. Not a CityBond project."
+    },
+    {
+      "id": "role-homeowner-dusk-house",
+      "path": "/stock/role-homeowner-dusk-house.webp",
+      "source": "https://unsplash.com/photos/4vioYQ9Nn9Y",
+      "download": "https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=max&w=2000&q=86",
+      "photographer": "Arthur BAUDRY",
+      "description": "Modern house exterior glowing with warm lights at dusk.",
+      "alt": "Modern house exterior glowing with warm lights at dusk",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the Homeowner audience page and home hero preview. Not a CityBond project."
+    },
+    {
+      "id": "scroll-panel-facade",
+      "path": "/stock/scroll-panel-facade.webp",
+      "source": "https://unsplash.com/photos/CqIXtyyrNVg",
+      "download": "https://images.unsplash.com/photo-1524347056892-b804ce62bf38?auto=format&fit=max&w=2000&q=86",
+      "photographer": "Bernard Hermant",
+      "description": "Facade of white and orange panels in a repeating rhythm.",
+      "alt": "Facade of white and orange panels in a repeating rhythm",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "usage": "Stock photography for the Home page scroll story. Not a CityBond project."
     }
   ]
 }

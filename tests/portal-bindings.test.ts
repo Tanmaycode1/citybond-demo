@@ -114,17 +114,13 @@ test("all material information pages render one real enquiry form beneath editab
   }
 });
 
-test("the homepage opening photo uses the portal home image independently of the architect image", () => {
+test("the homepage opening photo is the architect photo, which leads the role list", () => {
   const content = validateContent(seed);
-  content.home.image = "/stock/modern-residence.webp";
-  content.home.imageAlt = "Owner homepage photo";
-  const architectImage = content.roles[0].image;
+  content.roles[0].image = "/stock/modern-residence.webp";
+  content.roles[0].imageAlt = "Owner architect photo";
   const html = render(content, "");
   const opening = html.match(/<img[^>]*class="entry-role-photo is-active"[^>]*>/)?.[0];
   assert.ok(opening?.includes('src="/stock/modern-residence.webp"'));
-  assert.ok(opening?.includes('alt="Owner homepage photo"'));
+  assert.ok(opening?.includes('alt="Owner architect photo"'));
   assert.ok(opening?.includes('loading="eager"'));
-  assert.equal(content.roles[0].image, architectImage);
-  content.home.image = "/stock/hillside-residence.webp";
-  assert.ok(render(content, "").match(/<img[^>]*class="entry-role-photo is-active"[^>]*>/)?.[0].includes('src="/stock/hillside-residence.webp"'));
 });

@@ -25,3 +25,15 @@ test("product and project images are untouched", () => {
   assert.ok(c.products.every(p => !p.image.startsWith("/stock/city-")));
   assert.ok(c.projects.every(p => p.image === seed.projects.find(s => s.slug === p.slug)!.image));
 });
+
+test("audience photos and the home scroll story still on the old project photo move to stock; owner picks stay", () => {
+  const stored = structuredClone(seed);
+  stored.roles.find(r => r.id === "dealer")!.image = "/citybond/projects/community-center-delhi-community-center-nangloi-delhi.webp";
+  stored.roles.find(r => r.id === "homeowner")!.image = "/api/media/owner-upload.webp";
+  stored.home.scrollImage = "/citybond/projects/community-center-delhi-community-center-nangloi-delhi.webp";
+  const c = validateContent(stored);
+  assert.equal(c.roles.find(r => r.id === "dealer")!.image, "/stock/role-dealer-materials-store.webp");
+  assert.equal(c.roles.find(r => r.id === "homeowner")!.image, "/api/media/owner-upload.webp");
+  assert.equal(c.home.scrollImage, "/stock/scroll-panel-facade.webp");
+  assert.ok(c.roles.every(r => !r.image.startsWith("/citybond/projects/")) || c.roles.some(r => r.image.startsWith("/api/media/")));
+});

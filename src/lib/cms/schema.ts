@@ -551,6 +551,19 @@ export function validateContent(input: unknown) {
     raw = { ...raw, pages: swap(raw.pages, pageStock), resources: swap(raw.resources, resourceStock) };
     const home = raw.home && typeof raw.home === "object" ? raw.home as { aboutImage?: string } : undefined;
     if (home?.aboutImage === "/assets/images/homepage/home-citybond.jpg") raw = { ...raw, home: { ...home, aboutImage: "/stock/hillside-residence.webp", aboutImageAlt: "Modern white residence on a rocky hillside" } };
+    // The six audience photos (For pages and the home hero previews) and the home scroll story move to stock too,
+    // again only while they are still the old CityBond project photo.
+    const roleStock: Record<string, [string, string, string]> = {
+      "architect": ["/citybond/projects/residential-appt-dji-20260915145727-0084-d.webp", "/stock/role-architect-louvre-facade.webp", "Building facade with warm vertical louvres against a blue sky"],
+      "dealer": ["/citybond/projects/community-center-delhi-community-center-nangloi-delhi.webp", "/stock/role-dealer-materials-store.webp", "Busy building-materials storefront stacked with paint cans"],
+      "signage": ["/citybond/projects/brand-projects-bike-expert-2.webp", "/stock/role-signage-night-sign.webp", "Illuminated shop sign glowing on a facade at night"],
+      "brand-manager": ["/citybond/projects/brand-projects-corporate-v-mart.webp", "/stock/role-brand-glass-storefront.webp", "Glass-fronted retail building lit up at dusk"],
+      "contractor": ["/citybond/projects/commercial-bangalore-25000-sqft-project-fortune-sakura-in-electronic-bangalore-2.webp", "/stock/role-contractor-construction.webp", "Multi-storey building under construction with a tower crane"],
+      "homeowner": ["/citybond/projects/residential-greater-noida-raj-9407-hdr-1.webp", "/stock/role-homeowner-dusk-house.webp", "Modern house exterior glowing with warm lights at dusk"],
+    };
+    if (Array.isArray(raw.roles)) raw = { ...raw, roles: (raw.roles as { id?: string; image?: string }[]).map(role => { const entry = role.id ? roleStock[role.id] : undefined; return entry && role.image === entry[0] ? { ...role, image: entry[1], imageAlt: entry[2] } : role; }) };
+    const homeNow = raw.home && typeof raw.home === "object" ? raw.home as { scrollImage?: string } : undefined;
+    if (homeNow?.scrollImage === "/citybond/projects/community-center-delhi-community-center-nangloi-delhi.webp") raw = { ...raw, home: { ...homeNow, scrollImage: "/stock/scroll-panel-facade.webp", scrollImageAlt: "Facade of white and orange panels in a repeating rhythm" } };
   }
   // Job openings arrived with the Careers tab; stored content without them starts from the current openings.
   if (!Array.isArray(raw.jobs)) raw = { ...raw, jobs: seed.jobs };
