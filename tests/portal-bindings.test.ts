@@ -113,3 +113,18 @@ test("all material information pages render one real enquiry form beneath editab
     assert.ok(html.includes('Owner-added material information'), route);
   }
 });
+
+test("the homepage opening photo uses the portal home image independently of the architect image", () => {
+  const content = validateContent(seed);
+  content.home.image = "/stock/modern-residence.webp";
+  content.home.imageAlt = "Owner homepage photo";
+  const architectImage = content.roles[0].image;
+  const html = render(content, "");
+  const opening = html.match(/<img[^>]*class="entry-role-photo is-active"[^>]*>/)?.[0];
+  assert.ok(opening?.includes('src="/stock/modern-residence.webp"'));
+  assert.ok(opening?.includes('alt="Owner homepage photo"'));
+  assert.ok(opening?.includes('loading="eager"'));
+  assert.equal(content.roles[0].image, architectImage);
+  content.home.image = "/stock/hillside-residence.webp";
+  assert.ok(render(content, "").match(/<img[^>]*class="entry-role-photo is-active"[^>]*>/)?.[0].includes('src="/stock/hillside-residence.webp"'));
+});

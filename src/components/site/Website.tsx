@@ -313,6 +313,7 @@ function Hero({ role, exploreHome = false, onExplore }: { role?: SiteContent["ro
   const c = useContent();
   const original = useOriginalPage();
   const [active, setActive] = useState(c.roles[0].id);
+  const activePhoto = role?.image || (active === c.roles[0].id ? c.home.image : c.roles.find(r => r.id === active)?.image) || c.home.image;
   return (
     <section
       className={`entry ${role ? "role-entry" : ""} ${original?.route === "" ? "editorial-entry" : ""}`}
@@ -383,7 +384,7 @@ function Hero({ role, exploreHome = false, onExplore }: { role?: SiteContent["ro
         </div>
       </div>
       <div className="entry-visual">
-        {/* Home: every audience has its own photo; the one being hovered (or focused) fades in. */}
+        {/* The opening photo is editable in Homepage design; other audience previews fade in on hover or focus. */}
         {role ? <Photo
           src={role.image || c.home.image}
           alt={role.imageAlt || c.home.imageAlt}
@@ -391,8 +392,8 @@ function Hero({ role, exploreHome = false, onExplore }: { role?: SiteContent["ro
         /> : c.roles.map((r, i) => <img
           key={r.id}
           className={`entry-role-photo${active === r.id ? " is-active" : ""}`}
-          src={r.image || c.home.image}
-          alt={active === r.id ? r.imageAlt || c.home.imageAlt : ""}
+          src={i === 0 ? c.home.image : r.image || c.home.image}
+          alt={active === r.id ? (i === 0 ? c.home.imageAlt : r.imageAlt || c.home.imageAlt) : ""}
           aria-hidden={active === r.id ? undefined : true}
           loading={i ? "lazy" : "eager"}
         />)}
@@ -414,9 +415,9 @@ function Hero({ role, exploreHome = false, onExplore }: { role?: SiteContent["ro
             }}
           />
         </div>
-        {photoCaption(role?.image || c.roles.find(r => r.id === active)?.image || c.home.image, c.ui) && (
+        {photoCaption(activePhoto, c.ui) && (
           <div className="entry-image-foot">
-            <span>{photoCaption(role?.image || c.roles.find(r => r.id === active)?.image || c.home.image, c.ui)}</span>
+            <span>{photoCaption(activePhoto, c.ui)}</span>
           </div>
         )}
       </div>
