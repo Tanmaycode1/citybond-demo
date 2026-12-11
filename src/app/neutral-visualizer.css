@@ -42,3 +42,6 @@
 .nv-collection select:focus{outline:none;border-color:var(--nv-ink);box-shadow:0 0 0 3px #201e5714}
 /* Soft fade at the bottom of the finish list so it reads as scrollable */
 .nv-panel-body{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent);padding-bottom:30px}
+
+/* Fill the opening sample frame; preserve the full image and mask coordinates after selection. */
+.nv-preview-sample>img{object-fit:cover;object-position:center}

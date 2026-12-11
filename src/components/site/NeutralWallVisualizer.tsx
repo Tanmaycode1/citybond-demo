@@ -134,7 +134,7 @@ export function NeutralWallVisualizer({content:c,heading=true}:{content:SiteCont
   <ol className="nv-steps" aria-label="Preview steps">{[u.visualizerPhotoStep,u.visualizerDetailsStep,u.visualizerResultStep].map((label,i)=><li key={i} aria-current={(step==="photo"?0:step==="form"?1:2)===i?"step":undefined}><span>0{i+1}</span>{label}</li>)}</ol>
   <div className="nv-workspace">
    <div className="nv-preview-column">
-    <div className={`nv-stage nv-preview${photo&&step!=="result"?" nv-preview-blurred":""}${step==="form"||step==="waiting"?" nv-preview-processing":""}`} style={{aspectRatio:photoRatio}} aria-busy={step==="form"||step==="waiting"}>
+    <div className={`nv-stage nv-preview${!photo?" nv-preview-sample":""}${photo&&step!=="result"?" nv-preview-blurred":""}${step==="form"||step==="waiting"?" nv-preview-processing":""}`} style={{aspectRatio:photoRatio}} aria-busy={step==="form"||step==="waiting"}>
      <img src={bundle?.original||photo||u.visualizerSampleImage} alt={photo?u.uploadPreview:u.visualizerPhotoStep}/>
      {bundle&&<canvas ref={canvas} aria-label="Interactive exterior material preview" style={{clipPath:`inset(0 0 0 ${split}%)`}}/>}
      {step==="result"&&editing&&<canvas className="nv-coverage-canvas" ref={maskCanvas} aria-label={u.visualizerCoverageCanvas} onPointerDown={e=>paint(e,true)} onPointerMove={e=>paint(e)} onPointerUp={endStroke} onPointerCancel={endStroke} onLostPointerCapture={endStroke}/>}
