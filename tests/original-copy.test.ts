@@ -6,6 +6,8 @@ import { validateContent } from "../src/lib/cms/schema";
 import { importOriginalCopy, importedHref } from "../src/lib/cms/original-copy";
 import { originalBlockSchema } from "../src/lib/cms/original-copy-schema";
 import { canonicalPath, resolveRoute } from "../src/lib/routes";
+import { SHADE_SPELLINGS } from "../src/lib/cms/catalogue-update";
+import { fixFigures } from "../src/lib/cms/client-review";
 const c = validateContent(seed);
 test("all captured original source pages preserve extracted main-content text", () => {
   assert.equal(captured.records.length, 70);
@@ -21,8 +23,9 @@ const corrections: Record<string, string> = {
   "Long-term Savings on Maintenance and Requires Minimal Upkeep: We follow": "Inline process check: We follow",
   "Available in a Range of Colors & Finishes with Sleek & Modern Designs: Before being dispatched": "Final inspection before dispatch: Before being dispatched",
 };
+// The client's current figures (73+ cities, 52,000+ projects, 38+ tests…) replace the captured ones.
 const corrected = (value: unknown) => typeof value !== "string" ? value
-  : Object.entries(corrections).reduce((text, [from, to]) => text.startsWith(from) ? to + text.slice(from.length) : text, value);
+  : Object.entries(corrections).reduce((text, [from, to]) => text.startsWith(from) ? to + text.slice(from.length) : text, fixFigures(value));
 test("import maps all original addresses to 62 editable records and preserves wording", () => {
   const result = importOriginalCopy(c);
   assert.equal(result.pages, 62);
@@ -33,12 +36,15 @@ test("import maps all original addresses to 62 editable records and preserves wo
     if (r.exactPath !== canonicalPath(route!)) continue;
     assert.equal(p.title, r.hero.title);
     assert.equal(p.description, r.hero.description);
-    assert.equal(p.blocks.length, r.blocks.length);
-    for (let i = 0; i < p.blocks.length; i++) {
+    // Shades added from the 2026 catalogues and their spellings are the only changes to the captured lists.
+    const blocks = p.blocks.filter(b => !b.id.startsWith("catalogue-"));
+    const spelt = (items: string[]) => items.map(item => { const fix = SHADE_SPELLINGS.find(s => route === `products/${s.product}` && item.endsWith(s.from)); return fix ? item.replace(fix.from, fix.to) : item; });
+    assert.equal(blocks.length, r.blocks.length);
+    for (let i = 0; i < blocks.length; i++) {
       for (const key of ["text", "items", "rows"] as const)
         assert.deepEqual(
-          p.blocks[i][key],
-          key === "text" ? corrected(r.blocks[i][key]) : r.blocks[i][key],
+          blocks[i][key],
+          key === "text" ? corrected(r.blocks[i][key]) : key === "items" ? spelt(r.blocks[i][key]).map(fixFigures) : r.blocks[i][key].map(row => row.map(fixFigures)),
           r.exactPath + " " + key,
         );
     }

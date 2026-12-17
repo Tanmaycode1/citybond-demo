@@ -19,7 +19,7 @@ try{
  const page=await context.newPage();qaPage=page;page.setDefaultTimeout(20000);page.on('pageerror',e=>report.errors.push(e.message));
  await page.goto(base+'/studio-7c9e');await page.getByLabel('Owner password').fill(password);await page.getByRole('button',{name:'Enter the studio'}).click();await expect(page.locator('.collection-editor')).toBeVisible();
  await page.screenshot({path:out+'/01-portal-pages.png',fullPage:true});assert.equal(await page.locator('.portal-sidebar button').count(),7);pass('Compact portal login and six primary areas');
- await page.locator('.portal-sidebar').getByRole('button',{name:'Products',exact:true}).click();await page.getByRole('button',{name:'Add product',exact:true}).click();
+ await page.locator('.portal-sidebar').getByRole('button',{name:'Products',exact:true}).click();await page.getByRole('button',{name:'Add product',exact:true}).click();await page.getByRole('button',{name:'Live',exact:true}).click();
  const detail=page.locator('.collection-detail');await detail.getByLabel('Slug',{exact:true}).fill('qa-custom-panel');await detail.getByLabel('Name',{exact:true}).fill('QA Custom Panel');await detail.getByLabel('Description',{exact:true}).fill('A new product added using the content portal.');
  await page.getByRole("tab",{name:"Images & details",exact:true}).click();
  const imageField=detail.locator('.image-field').first();await imageField.getByRole('button',{name:'Upload image'}).click();await imageField.locator('input[type=file]').setInputFiles('public/citybond/wooden-swatch.webp');await expect(imageField.getByRole('button',{name:'Upload image'})).toBeEnabled();

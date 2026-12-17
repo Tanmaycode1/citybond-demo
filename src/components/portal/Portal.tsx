@@ -20,8 +20,38 @@ type State = {
   publishedAt: string | null;
   storageReady: boolean;
   publishedProductSlugs: string[];
+  corePageSlugs?: string[];
 };
-const EditorContext = createContext<{content:SiteContent|null;dirty:boolean;publishedProductSlugs:string[];createMenuCategory:(slug:string,name:string)=>void}>({content:null,dirty:false,publishedProductSlugs:[],createMenuCategory:()=>{}});
+const EditorContext = createContext<{content:SiteContent|null;dirty:boolean;publishedProductSlugs:string[];corePageSlugs:string[];createMenuCategory:(slug:string,name:string)=>void}>({content:null,dirty:false,publishedProductSlugs:[],corePageSlugs:[],createMenuCategory:()=>{}});
+/** Collections whose items are public pages with their own Live / Hidden switch. */
+const LIVE_TYPES: Record<string, string> = { pages: "", products: "products/", projects: "projects/", resources: "resources/" };
+const isHidden = (item: Value) => !!item && typeof item === "object" && !Array.isArray(item) && item.live === false;
+/** Live / Hidden switch for one page: hidden pages stay editable here but are left off the public website. */
+function PageVisibility({ path, item, onChange }: { path: string; item: Record<string, Value>; onChange: (live: boolean) => void }) {
+  const editor = useContext(EditorContext);
+  const live = item.live !== false;
+  const core = path === "pages" && editor.corePageSlugs.includes(String(item.slug));
+  const address = canonicalPath(LIVE_TYPES[path] + String(item.slug));
+  // Products know what is on the published site; only then can "View live page" open a real page.
+  const publishedLive = live && path === "products" && editor.publishedProductSlugs.includes(String(item.slug));
+  return <div className="page-visibility product-publication" data-live={live}>
+    <div>
+      <strong>{live ? "Live on the website" : "Hidden from the website"}</strong>
+      <span className="visibility-switch" role="group" aria-label="Page visibility">
+        <button type="button" aria-pressed={live} disabled={core} onClick={() => onChange(true)}>Live</button>
+        <button type="button" aria-pressed={!live} disabled={core} onClick={() => onChange(false)}>Hidden</button>
+      </span>
+      <code>{address}</code>
+      <a href={`${address}?preview=1`} target="_blank" rel="noreferrer" aria-disabled={editor.dirty} onClick={e => { if (editor.dirty) e.preventDefault(); }}>Preview page</a>
+      {publishedLive && <a href={address} target="_blank" rel="noreferrer">View live page</a>}
+    </div>
+    <small>{editor.dirty ? "Save your draft to preview your latest changes. " : ""}{core
+      ? "Core pages are linked from across the website, so they always stay live."
+      : live
+        ? "Visitors can open this page once you publish. Choose Hidden to keep it on the backend until launch. Publish changes to update the page, catalogue and menus together."
+        : "Only you can see this page, using Preview. It is left out of menus, listings, search and the sitemap, and its address shows Page not found. Choose Live and publish when it is time to launch."}</small>
+  </div>;
+}
 type Enquiry = {
   id: string;
   name: string;
@@ -92,8 +122,17 @@ function emptyTemplate(path: string, value: Value): Value {
       headerRows: 0,
       href: "",
     };
+  // Page sections of catalogue ranges (ACP Louvers, Tarash): a new row starts empty in the section's own shape.
+  if (path.startsWith("products.")) {
+    const parent = path.split(".").slice(-2)[0];
+    const group = { title: "New group", text: "", href: "", items: [] };
+    const productRows: Record<string, Value> = { facts: { value: "", label: "" }, story: { title: "New section", text: "", image: "", imageAlt: "" }, details: { label: "", value: "" }, steps: { title: "New step", text: "" }, related: "" };
+    const sectionRows: Record<string, Value> = { features: { title: "New feature", text: "" }, designs: { code: "", name: "New design", text: "", image: "", imageAlt: "", facadeImage: "", facadeImageAlt: "", drawing: "", details: [] }, gallery: { image: "", imageAlt: "", label: "" }, uses: group, availability: group, systems: group };
+    if (key in productRows) return productRows[key];
+    if (key === "items") return sectionRows[parent] ?? "";
+  }
   const templates: Record<string, Value> = {
-    products: { slug: "new-product-" + Date.now().toString(36), name: "Untitled product", category: "ACP", menuCategory: "ACP", collection: "ACP Series", description: "", image: "", imageAlt: "", body: [""], applications: [], segments: ["residential", "commercial"], specs: [], finishes: [], source: "" },
+    products: { slug: "new-product-" + Date.now().toString(36), name: "Untitled product", category: "ACP", menuCategory: "ACP", collection: "ACP Series", description: "", image: "", imageAlt: "", body: [""], applications: [], segments: ["residential", "commercial"], specs: [], finishes: [], source: "", live: true },
     blogs: {
       kind: "article", sourceId: 0, categories: [], tags: [], storyPages: [], metaTitle: "", metaDescription: "", modifiedAt: "", source: "", contentHtml: "<p>Write your article here.</p>",
       slug: "new-article-" + Date.now().toString(36),
@@ -294,6 +333,7 @@ function Field({
         {Object.entries(value).sort(([a],[b]) => visibleKeys ? visibleKeys.indexOf(a)-visibleKeys.indexOf(b) : 0)
           .filter(([k]) => {
             if (visibleKeys && !visibleKeys.includes(k)) return false;
+            if (k === "live" && /^(?:pages|products|projects|resources)\.\d+$/.test(path)) return false;
             if (path.startsWith("blogs.") && ["body", "example"].includes(k) && "contentHtml" in value && value.contentHtml) return false;
             if (!/^originalPages\.\d+\.blocks\.\d+$/.test(path)) return true;
             const fields: Record<string, string[]> = {
@@ -346,7 +386,7 @@ function Field({
     String(value).length > 160 ||
     String(value).includes("\n");
   const options =
-    key === "kind" && path.startsWith("blogs.") ? ["article", "story"] : key === "place" && path.startsWith("originalPages.") ? ["before", "after"] : key === "layout" && path.startsWith("originalPages.") ? [...MEDIA_LAYOUTS] : key === "type" && path.startsWith("originalPages.")
+    key === "kind" && path.startsWith("blogs.") ? ["article", "story"] : key === "drawing" && path.startsWith("products.") ? ["", "rib", "pyramid", "fin"] : key === "place" && path.startsWith("originalPages.") ? ["before", "after"] : key === "layout" && path.startsWith("originalPages.") ? [...MEDIA_LAYOUTS] : key === "type" && path.startsWith("originalPages.")
       ? ["heading", "paragraph", "list", "table", "link"]
       : key === "status" && path.startsWith("blogs.")
         ? ["draft", "published"]
@@ -372,7 +412,7 @@ function Field({
           onChange={(e) => onChange(e.target.value)}
         >
           {options.map((o) => (
-            <option key={o}>{o}</option>
+            <option key={o} value={o}>{o || "None"}</option>
           ))}
         </select>
       ) : multiline ? (
@@ -451,6 +491,9 @@ function RecordEditor({value,path,onChange}:{value:Value;path:string;onChange:(v
     jobs: {Role:["title","status","summary","responsibilities","requirements"],Details:["location","experience","openings","employment","department","slug","postedAt"]},
     originalPages: {Content:["title","description","blocks"],Images:["media"],SEO:["metaTitle","metaDescription"],Source:["route","sourceUrl","importedAt"]},
   };
+  // Ranges with their own catalogue page also get their page sections (only when the product has them).
+  const pageSections=["tagline","facts","story","features","designs","specs","availability","systems","uses","gallery","visualiser","related","cta"];
+  if (type === "products" && pageSections.some(k=>k !== "specs" && k in record)) config.products["Page sections"]=pageSections;
   const tabs=config[type];
   return <>{tabs && <div className="record-tabs" role="tablist" aria-label="Editing options">{Object.keys(tabs).map(name=><button type="button" role="tab" aria-selected={section===name} key={name} onClick={()=>setSection(name)}>{name}</button>)}</div>}<Field value={value} path={path} onChange={onChange} visibleKeys={tabs?.[section]} /></>;
 }
@@ -460,16 +503,16 @@ function CollectionEditor({value,path,onChange}: {value: Value[]; path: string; 
   const [search,setSearch] = useState("");
   const item = value[selected];
   const protectedItem = !!(item && typeof item === "object" && !Array.isArray(item) && (item.source || path === "originalPages" || path === "seoPages"));
-  const entries = value.map((v,index) => { const r = v as Record<string,Value>; return {index,name:String(r.name || r.title || r.city || r.label || r.route || `Item ${index+1}`),subtitle:String(path === "jobs" ? [r.location, r.status === "closed" ? "Closed" : "Open"].filter(Boolean).join(" · ") : r.slug || r.route || r.path || r.role || ""),kind:String(r.kind || "")}; }).filter(r => `${r.name} ${r.subtitle} ${r.kind}`.toLowerCase().includes(search.toLowerCase()));
+  const entries = value.map((v,index) => { const r = v as Record<string,Value>; return {index,hidden:path in LIVE_TYPES && isHidden(v),name:String(r.name || r.title || r.city || r.label || r.route || `Item ${index+1}`),subtitle:String(path === "jobs" ? [r.location, r.status === "closed" ? "Closed" : "Open"].filter(Boolean).join(" · ") : r.slug || r.route || r.path || r.role || ""),kind:String(r.kind || "")}; }).filter(r => `${r.name} ${r.subtitle} ${r.kind}`.toLowerCase().includes(search.toLowerCase()));
   return <section className="collection-editor">
     <div className="collection-list">
       <div className="collection-tools"><input aria-label={`Search ${label(path)}`} placeholder="Search…" value={search} onChange={e=>setSearch(e.target.value)} />
-      {path !== "originalPages" && <button type="button" onClick={()=>{onChange([...value,emptyTemplate(path,value)]);setSelected(value.length);setSearch("");}}>Add {path === "blogs" ? "article" : path === "products" ? "product" : path === "jobs" ? "job" : "item"}</button>}</div>
+      {path !== "originalPages" && <button type="button" onClick={()=>{const fresh=emptyTemplate(path,value);onChange([...value,path in LIVE_TYPES && fresh && typeof fresh === "object" && !Array.isArray(fresh)?{...fresh,live:false}:fresh]);setSelected(value.length);setSearch("");}}>Add {path === "blogs" ? "article" : path === "products" ? "product" : path === "jobs" ? "job" : "item"}</button>}</div>
       <small className="collection-count">{entries.length} {label(path).toLowerCase()}</small>
-      <div className="collection-rows">{entries.map(r=><button type="button" key={r.index} aria-pressed={selected===r.index} onClick={()=>setSelected(r.index)}><strong>{r.name}</strong><small>{path === "originalPages" ? canonicalPath(r.subtitle) : r.subtitle}{r.kind === "story" ? " · Web story" : ""}</small></button>)}</div>
+      <div className="collection-rows">{entries.map(r=><button type="button" key={r.index} aria-pressed={selected===r.index} onClick={()=>setSelected(r.index)}><strong>{r.name}{path in LIVE_TYPES && <span className={`live-badge${r.hidden?" is-hidden":""}`}>{r.hidden?"Hidden":"Live"}</span>}</strong><small>{path === "originalPages" ? canonicalPath(r.subtitle) : r.subtitle}{r.kind === "story" ? " · Web story" : ""}</small></button>)}</div>
     </div>
     <div className="collection-detail">
-      {path === "products" && item && <div className="product-publication"><div><strong>{editor.publishedProductSlugs.includes(String((item as Record<string,Value>).slug))?"Published product":"Draft only"}</strong><code>{productPath({slug:String((item as Record<string,Value>).slug)})}</code></div><div><a href={`${productPath({slug:String((item as Record<string,Value>).slug)})}?preview=1`} target="_blank" rel="noreferrer" aria-disabled={editor.dirty} onClick={e=>{if(editor.dirty)e.preventDefault();}}>Preview product</a>{editor.publishedProductSlugs.includes(String((item as Record<string,Value>).slug))&&<a href={productPath({slug:String((item as Record<string,Value>).slug)})} target="_blank" rel="noreferrer">View live product</a>}</div><small>{editor.dirty?"Save your draft to preview this product. ":"Preview includes saved draft changes. "}Publish changes to update its public page, catalogue and menu together.</small></div>}
+      {path in LIVE_TYPES && item && typeof item === "object" && !Array.isArray(item) && <PageVisibility path={path} item={item} onChange={live=>onChange(value.map((old,i)=>i===selected?{...(old as Record<string,Value>),live}:old))} />}
       {item ? <><div className="collection-detail-heading"><span>{label(path)} / Edit</span>{!protectedItem && <button type="button" className="danger" onClick={()=>{if(confirm("Remove this item from the draft?")){onChange(value.filter((_,i)=>i!==selected));setSelected(Math.max(0,selected-1));}}}>Remove</button>}</div><RecordEditor key={`${path}-${selected}`} path={`${path}.${selected}`} value={item} onChange={v=>onChange(value.map((old,i)=>i===selected?v:old))} /></> : <p>Select an item or add your first one.</p>}
     </div>
   </section>;
@@ -609,7 +652,7 @@ export function Portal({ authenticated }: { authenticated: boolean }) {
       </main>
     );
   return (
-    <EditorContext.Provider value={{content:state?.content||null,dirty,publishedProductSlugs:state?.publishedProductSlugs||[],createMenuCategory}}>
+    <EditorContext.Provider value={{content:state?.content||null,dirty,publishedProductSlugs:state?.publishedProductSlugs||[],corePageSlugs:state?.corePageSlugs||[],createMenuCategory}}>
     <div className="portal">
       <header className="portal-header">
         <Link href="/" className="portal-brand">
@@ -727,6 +770,7 @@ export function Portal({ authenticated }: { authenticated: boolean }) {
             </small>
           </div>
         )}
+        {(tab === "pages" || tab === "products" || tab === "projects" || tab === "resources") && <p className="portal-help">Each page can be Live or Hidden. Hidden pages stay here and in Preview, but visitors cannot open them and they are left out of menus, listings and the sitemap until you choose Live and publish.</p>}
         {tab === "jobs" && <p className="portal-help">Add, edit or close the roles on the Careers page. Set a role to closed to hide it without deleting it; publish to update the live page.</p>}
         {tab === "blogs" && <p className="portal-help">Create an article or web story. Save to preview; set its status to Published before publishing. Existing URL slugs must stay unchanged.</p>}
         {tab === "originalPages" && state && <details className="portal-help import-tools"><summary>About the original website content</summary><p>Edit source wording and SEO here. Page images and the homepage design are available from the Editing menu. Importing resets this text to the captured source.</p><button disabled={busy || dirty} onClick={() => {

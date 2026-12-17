@@ -4,6 +4,11 @@ import seed from "@/data/site.json";
 import { cleanArticleHtml } from "./rich-text";
 import { originalPageSchema } from "./original-copy-schema";
 import { roleSections } from "../role-sections";
+import { renameUrbanLouvers } from "./urban-louvers";
+import { applyCatalogueUpdate } from "./catalogue-update";
+import { applyClientReview } from "./client-review";
+/** Live pages are public; hidden ones stay in the portal (and draft preview) until the owner switches them on. */
+const live = z.boolean().default(true);
 const text = z.string().max(12000);
 const short = z.string().max(300);
 const slug = z
@@ -69,6 +74,10 @@ export const blogSchema = z.object({
   example: z.boolean(),
   body: z.array(block).max(200).default([]),
 });
+/** A titled list of items on a product page (features, designs, applications…). */
+const productSection = <T extends z.ZodType>(item: T) => z.object({ title: short, text: text.default(""), items: z.array(item).max(60) });
+/** A titled group with an optional link and a list of short entries (application groups, series, systems). */
+const productGroup = z.object({ title: short, text: text.default(""), href: safeUrl.default(""), items: z.array(short).max(40).default([]) });
 export const productSchema = z.object({
   slug,
   name: short,
@@ -92,6 +101,26 @@ export const productSchema = z.object({
     )
     .max(60),
   source: safeUrl,
+  live,
+  // Optional page sections for ranges with their own catalogue page (ACP Louvers, Tarash 3D Panels). Each section
+  // shows only when it is filled in, so existing products render exactly as before.
+  tagline: short.optional(),
+  facts: z.array(stat).max(6).optional(),
+  story: z.array(block).max(6).optional(),
+  features: productSection(z.object({ title: short, text })).optional(),
+  designs: productSection(z.object({
+    code: short, name: short, text, image, imageAlt: short,
+    facadeImage: image.default(""), facadeImageAlt: short.default(""),
+    drawing: z.enum(["", "rib", "pyramid", "fin"]).default(""),
+    details: z.array(z.object({ label: short, value: short })).max(12).default([]),
+  })).optional(),
+  uses: productSection(productGroup).optional(),
+  gallery: productSection(z.object({ image, imageAlt: short, label: short.default("") })).optional(),
+  visualiser: z.object({ title: short, text, image, imageAlt: short, steps: z.array(z.object({ title: short, text })).max(8).default([]), note: short.default("") }).optional(),
+  availability: productSection(productGroup).optional(),
+  systems: productSection(productGroup).optional(),
+  related: z.array(slug).max(8).optional(),
+  cta: z.object({ title: short, text }).optional(),
 });
 export const pageSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/),
@@ -105,6 +134,7 @@ export const pageSchema = z.object({
   blocks: z.array(block).max(30),
   cta: link,
   source: safeUrl,
+  live,
 });
 /** A job opening on the Careers page, edited from the portal's Careers tab. */
 export const jobSchema = z.object({
@@ -127,6 +157,8 @@ export const contentSchema = z.object({
   sourceRevision: z.literal(1).default(1),
   routeRevision: z.literal(2).default(2),
   navRevision: z.literal(4).default(4),
+  productRevision: z.literal(2).default(2),
+  reviewRevision: z.literal(1).default(1),
   copyRevision: z.literal(1).default(1),
   mediaRevision: z.literal(1).default(1),
   productMenuCategories: z.array(short.trim().min(1)).max(80).default([]),
@@ -226,6 +258,7 @@ export const contentSchema = z.object({
         imageAlt: short,
         products: z.array(slug).max(20),
         source: safeUrl,
+        live,
       }),
     )
     .max(100),
@@ -242,6 +275,7 @@ export const contentSchema = z.object({
         body: z.array(text).max(30),
         href: safeUrl,
         source: safeUrl,
+        live,
       }),
     )
     .max(100),
@@ -565,6 +599,12 @@ export function validateContent(input: unknown) {
     const homeNow = raw.home && typeof raw.home === "object" ? raw.home as { scrollImage?: string } : undefined;
     if (homeNow?.scrollImage === "/citybond/projects/community-center-delhi-community-center-nangloi-delhi.webp") raw = { ...raw, home: { ...homeNow, scrollImage: "/stock/scroll-panel-facade.webp", scrollImageAlt: "Facade of white and orange panels in a repeating rhythm" } };
   }
+  // The 3D panels series became the Urban Louvers Series at /urban-louvers-series (once; owner wording is kept).
+  if (raw.productRevision !== 1 && raw.productRevision !== 2) raw = { ...renameUrbanLouvers(raw), productRevision: 1 };
+  // The December 2026 catalogues: ACP Louvers and Tarash 3D Panels, new shade codes and catalogue spellings (once).
+  if (raw.productRevision !== 2) raw = { ...applyCatalogueUpdate(raw), productRevision: 2 };
+  // The December 2026 client review: one set of figures everywhere and CityBond's own photos and logos (once).
+  if (raw.reviewRevision !== 1) raw = { ...applyClientReview(raw), reviewRevision: 1 };
   // Job openings arrived with the Careers tab; stored content without them starts from the current openings.
   if (!Array.isArray(raw.jobs)) raw = { ...raw, jobs: seed.jobs };
   const c = contentSchema.parse({
@@ -601,6 +641,10 @@ export function validateContent(input: unknown) {
   for (const slug of requiredPages)
     if (!c.pages.some((p) => p.slug === slug))
       throw new Error(`Required page missing: ${slug}`);
+  // Core pages are linked from across the site, so only pages created in the portal can be hidden.
+  for (const p of c.pages)
+    if (!p.live && requiredPages.includes(p.slug))
+      throw new Error(`Core page cannot be hidden: ${p.slug}`);
   for (const product of seed.products.filter(p => p.source))
     if (!c.products.some(p => p.slug === product.slug)) throw new Error(`Required product URL missing: ${product.slug}`);
   for (const post of seed.blogs.filter(p => !p.example && p.source))

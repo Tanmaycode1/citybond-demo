@@ -1,8 +1,9 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getEditorState, getPublicContent } from "@/lib/cms/content";
 import { isEditor } from "@/lib/cms/auth";
-import { resolveRoute, canonicalPath } from "@/lib/routes";
+import { resolveRoute, canonicalPath, movedTarget } from "@/lib/routes";
+import { publicContent } from "@/lib/cms/visibility";
 import { resolveBlog, blogPagePath, blogPath } from "@/lib/blog";
 import { Website } from "@/components/site/Website";
 import { catalogueEntries } from "@/lib/product-filters";
@@ -20,13 +21,21 @@ async function pageData({ params, searchParams }: Props) {
   const stored = preview
     ? (await getEditorState()).content
     : await getPublicContent();
-  // Draft posts must not be serialized into the public React payload.
+  // Draft posts and hidden (not live) pages must not be serialized into the public React payload.
   const c = preview
     ? stored
     : {
-        ...stored,
+        ...publicContent(stored),
         blogs: stored.blogs.filter((p) => p.status === "published"),
       };
+  // Renamed addresses (e.g. /3d-panels-series → /urban-louvers-series) redirect permanently, keeping the query.
+  const moved = movedTarget(raw, c);
+  if (moved) {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(q))
+      for (const v of Array.isArray(value) ? value : value === undefined ? [] : [value]) query.append(key, v);
+    permanentRedirect(moved + (query.size ? "?" + query : ""));
+  }
   const route = resolveRoute(raw, c);
   // Resource "articles" are summaries of full blog articles: show the full article in the article template.
   const resourceArticle = route?.startsWith("resources/") && c.resources.find(r => "resources/" + r.slug === route)?.type === "article"

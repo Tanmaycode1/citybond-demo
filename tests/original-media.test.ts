@@ -18,7 +18,7 @@ test("restored images point at real files beside real text blocks", () => {
     }
   const awards = c.originalPages.find(p => p.route === "awards")!;
   assert.equal(awards.media.filter(m => m.layout === "captioned").length, 9);
-  assert.equal(c.originalPages.find(p => p.route === "about/infrastructure")!.media.find(m => m.layout === "logos")!.images.length, 5);
+  assert.equal(c.originalPages.find(p => p.route === "about/infrastructure")!.media.find(m => m.layout === "logos")!.images.length, 6); // the BIS mark and five testing bodies
 });
 
 test("stored pages without images get them once; owner changes are kept", () => {

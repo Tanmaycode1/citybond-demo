@@ -542,3 +542,13 @@
 
 .inbox-export { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 4px 0 16px; }
 .inbox-export small { flex-basis: 100%; color: #6b6a80; }
+
+/* Live / Hidden switch for pages, products, projects and resources. */
+.page-visibility[data-live=false]{background:#fbf7ee;border-color:#eadfc4}
+.visibility-switch{display:inline-flex;border:1px solid #dedee8;border-radius:6px;overflow:hidden;background:#fff}
+.portal .visibility-switch button{border:0;border-radius:0;padding:6px 14px;font-size:13px;background:#fff;color:#5d6070}
+.portal .visibility-switch button+button{border-left:1px solid #dedee8}
+.portal .visibility-switch button[aria-pressed=true]{background:#eeedf7;color:#282350;font-weight:500}
+.portal .visibility-switch button:disabled{cursor:not-allowed;opacity:.6}
+.live-badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:500;vertical-align:1px;background:#e8f4ec;color:#2d6a43}
+.live-badge.is-hidden{background:#f6ecd5;color:#7a5a12}

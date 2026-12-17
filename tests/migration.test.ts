@@ -13,11 +13,11 @@ test('every successful source address, including all taxonomy URLs, resolves',()
   assert.ok(urls.length>=292);
   for(const url of urls){const u=new URL(url);const path=u.pathname.replace(/^\/+|\/+$/g,'');assert.ok(resolveRoute(path,c)!==null || resolveBlog(path,c,Object.fromEntries(u.searchParams)),url);}
 });
-test('73 full articles, 29 editable stories and 130 source finishes replace placeholders',()=>{
+test('73 full articles, 29 editable stories and 138 source finishes replace placeholders',()=>{
   assert.equal(c.blogs.filter(p=>p.kind==='article').length,73);assert.equal(c.blogs.filter(p=>p.kind==='story').length,29);
   assert.ok(c.blogs.every(p=>!p.example && p.status==='published'));
   for(const p of c.blogs){assert.ok(p.metaTitle);assert.ok(p.source);assert.ok(p.kind==='story' ? p.storyPages.length>0 : p.contentHtml.length>100);assert.ok(sitemapPaths(c).includes(blogPath(p.slug,p.kind)));}
-  assert.equal(c.products.reduce((sum,p)=>sum+p.finishes.length,0),130);
+  assert.equal(c.products.reduce((sum,p)=>sum+p.finishes.length,0),138);
 });
 test('all migrated images are present at their original public address',()=>{
   const assets=JSON.parse(readFileSync('content/migration-assets.json','utf8')) as {path:string}[];

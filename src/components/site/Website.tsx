@@ -1363,6 +1363,7 @@ function MetacityDetail({ product }: { product: Product }) {
         </div>
       </div>
     </section>
+    <RelatedRanges slugs={product.related} />
     <ContactSection />
   </div>;
 }
@@ -1486,6 +1487,241 @@ function SoffitDetail({ product }: { product: Product }) {
     <ContactSection />
   </div>;
 }
+/** Ranges linked from a product page ("Related ranges"), in the numbered hairline list of the applications. */
+function RelatedRanges({ slugs }: { slugs?: string[] }) {
+  const c = useContent();
+  const ranges = (slugs || []).map(slug => c.products.find(p => p.slug === slug)).filter((p): p is Product => !!p);
+  if (!ranges.length) return null;
+  return <section className="wrap product-block product-applications product-related">
+    <h2>{c.ui.relatedRanges || "Related ranges"}</h2>
+    <ol>{ranges.map((p, i) => <li key={p.slug}><Link href={canonicalPath(`products/${p.slug}`)}><span>{String(i + 1).padStart(2, "0")}</span><strong>{p.name}</strong><span className="card-arrow"><CardArrow /></span></Link></li>)}</ol>
+  </section>;
+}
+/** A louver profile in section, drawn to scale from its published dimensions (thin navy lines, red dimensions). */
+function ProfileDrawing({ kind, details, title }: { kind: "rib" | "pyramid" | "fin"; details: { label: string; value: string }[]; title: string }) {
+  const num = (re: RegExp, fallback: number) => { const d = details.find(x => re.test(x.label)); const m = d?.value.match(/\d+(?:\.\d+)?/); return m ? Number(m[0]) : fallback; };
+  const dim = (x1: number, y1: number, x2: number, y2: number, label: string, side: "above" | "below" | "right" = "above") => {
+    const vertical = x1 === x2;
+    const tx = vertical ? x1 + 4 : (x1 + x2) / 2, ty = vertical ? (y1 + y2) / 2 : side === "below" ? y1 + 3 : y1 - 3;
+    return <g className="profile-dim" key={`${x1}-${y1}-${label}`}>
+      <path d={`M${x1} ${y1}L${x2} ${y2}`} />
+      <path d={vertical ? `M${x1 - 2} ${y1}h4M${x2 - 2} ${y2}h4` : `M${x1} ${y1 - 2}v4M${x2} ${y2 - 2}v4`} />
+      <text x={tx} y={ty} textAnchor={vertical ? "start" : "middle"} dominantBaseline={vertical ? "central" : side === "below" ? "hanging" : "auto"}>{label}</text>
+    </g>;
+  };
+  let body: ReactNode, w: number, h: number;
+  if (kind === "fin") {
+    const [a, b] = (details.find(x => /section/i.test(x.label))?.value.match(/\d+/g) || ["75", "38"]).map(Number);
+    w = a + 48; h = b + 38;
+    body = <>
+      <rect className="profile-line" x={14} y={14} width={a} height={b} rx={1.5} />
+      <rect className="profile-line profile-inner" x={17} y={17} width={a - 6} height={b - 6} rx={1} />
+      {dim(14, b + 22, 14 + a, b + 22, `${a}`, "below")}
+      {dim(a + 22, 14, a + 22, 14 + b, `${b}`)}
+    </>;
+  } else if (kind === "pyramid") {
+    const side = num(/side/i, 30), gap = num(/gap|flat/i, 30), peak = num(/peak|height/i, 25);
+    const base = Math.round(2 * Math.sqrt(Math.max(side * side - peak * peak, 1)) * 10) / 10;
+    const y0 = 14 + peak, x0 = 10, n = 2;
+    let d = `M${x0} ${y0}h${gap / 2}`;
+    for (let i = 0; i < n; i++) d += `l${base / 2} ${-peak}l${base / 2} ${peak}h${i === n - 1 ? gap / 2 : gap}`;
+    const total = n * base + n * gap;
+    w = total + 42; h = peak + 38;
+    const p1 = x0 + gap / 2;
+    body = <>
+      <path className="profile-line" d={d} />
+      <path className="profile-line profile-inner" d={`M${x0} ${y0 + 4}H${x0 + total}`} />
+      {dim(p1 + base + 0.5, y0 + 12, p1 + base + gap - 0.5, y0 + 12, `${gap}`, "below")}
+      {dim(x0 + total + 8, y0 - peak, x0 + total + 8, y0, `${peak}`)}
+      <text className="profile-dim-text" x={p1 + base / 4 - 3} y={y0 - peak / 2 - 2} textAnchor="end">{side}</text>
+    </>;
+  } else {
+    const rib = num(/rib/i, 32), gap = num(/gap/i, 24), depth = num(/depth/i, 30), n = 2, x0 = 10, y0 = 14;
+    const lip = 6, valley = 6;
+    let d = `M${x0} ${y0 + depth}v${-lip}`;
+    for (let i = 0; i < n; i++) d += `H${x0 + i * (rib + gap) + 4}V${y0}h${rib}V${y0 + depth - valley}h${gap - 4}`;
+    d += `V${y0 + depth}`;
+    const total = n * (rib + gap);
+    w = total + 40; h = depth + 38;
+    const inner = Array.from({ length: n }, (_, i) => `M${x0 + i * (rib + gap) + 7} ${y0 + depth - valley}V${y0 + 3}h${rib - 6}V${y0 + depth - valley}`).join("");
+    body = <>
+      <path className="profile-line" d={d} />
+      <path className="profile-line profile-inner" d={inner} />
+      <path className="profile-line" d={`M${x0} ${y0 + depth}H${x0 + total}`} />
+      {dim(x0 + 4, y0 - 5, x0 + 4 + rib, y0 - 5, `${rib}`)}
+      {dim(x0 + 4 + rib, y0 + depth + 8, x0 + rib + gap + 4, y0 + depth + 8, `${gap}`, "below")}
+      {dim(x0 + total + 8, y0, x0 + total + 8, y0 + depth, `${depth}`)}
+    </>;
+  }
+  return <svg className="profile-drawing" viewBox={`0 0 ${w} ${h}`} style={{ "--profile-text": `${Math.max(6, w / 22)}px` } as CSSProperties} role="img" aria-label={`${title} section drawing, dimensions in millimetres`}>{body}</svg>;
+}
+/** Ranges with their own catalogue (ACP Louvers, Tarash 3D Panels): every section comes from the product's
+ *  editable fields in the portal and shows only when filled in. Built from the existing product-page parts. */
+function CatalogueDetail({ p }: { p: Product }) {
+  const c = useContent();
+  const u = c.ui;
+  const [design, setDesign] = useState(0);
+  const sampleHref = `/samples?product=${encodeURIComponent(p.slug)}`, supportHref = `/contact?product=${encodeURIComponent(p.slug)}`;
+  const check = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>;
+  const paras = (text = "") => text.split(/\n{2,}/).filter(Boolean).map(t => <p key={t}>{t}</p>);
+  const head = (s: { title: string; text?: string }) => <div className="product-block-head"><h2>{s.title}</h2>{s.text && <p>{s.text}</p>}</div>;
+  const designs = p.designs?.items || [];
+  const drawn = designs.some(d => d.drawing);
+  const current = designs[design];
+  const cols = (n: number) => ({ "--cols": n % 3 === 0 || n > 4 ? 3 : Math.min(n, 4) } as CSSProperties);
+  return <div className="product-template product-page soffit-page metacity-page catalogue-page">
+    <section className="wrap about-hero product-hero">
+      <div>
+        <p className="eyebrow"><Link href="/products">{u.productsCrumb}</Link> / {p.category} / {p.collection}</p>
+        <h1>{p.name}</h1>
+        {p.tagline && <p className="catalogue-tagline">{p.tagline}</p>}
+        <p className="about-intro">{p.description}</p>
+        <div className="product-hero-actions">
+          <Link className="company-leader-more product-cta" href={sampleHref}>{u.sample}<span className="card-arrow"><CardArrow /></span></Link>
+          <Link className="product-text-link" href={supportHref}>{u.technical}<span aria-hidden="true">→</span></Link>
+        </div>
+      </div>
+      <Photo src={p.image} alt={p.imageAlt} eager />
+    </section>
+    {!!p.facts?.length && <dl className="wrap soffit-facts">{p.facts.map(f => <div key={f.label}><dt>{f.value}</dt><dd>{f.label}</dd></div>)}</dl>}
+
+    {p.story?.map(s => s.image
+      ? <section className="wrap product-block metacity-sample catalogue-story" key={s.title}>
+        <div className="metacity-sample-photo"><img src={s.image} alt={s.imageAlt} loading="lazy" /></div>
+        <div><h2>{s.title}</h2>{paras(s.text)}</div>
+      </section>
+      : <section className="wrap product-block soffit-split catalogue-story" key={s.title}>
+        <div><h2>{s.title}</h2></div>
+        <div className="catalogue-copy">{paras(s.text)}</div>
+      </section>)}
+
+    {!!p.features?.items.length && <section className="wrap product-block">
+      {head(p.features)}
+      <ul className="soffit-features catalogue-grid" style={cols(p.features.items.length)}>{p.features.items.map(x => <li key={x.title}><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul>
+    </section>}
+
+    {p.designs && designs.length > 0 && (drawn
+      ? <>
+        <section className="wrap product-block" id="product-profiles">
+          {head(p.designs)}
+          <div className="metacity-profiles catalogue-profiles">
+            {designs.map((d, i) => <article key={d.name}>
+              <div className="metacity-profile-photo"><Photo src={d.image} alt={d.imageAlt} /></div>
+              <div className="metacity-profile-text">
+                <span className="metacity-profile-number">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{d.name}</h3>
+                  {d.text && <p>{d.text}</p>}
+                  {d.code && <ul><li>{d.code}</li></ul>}
+                </div>
+              </div>
+            </article>)}
+          </div>
+        </section>
+        <section className="wrap product-block" id="product-specs">
+          <div className="product-block-head"><h2>{u.productSpecs}</h2><p>Profile sections in millimetres.</p></div>
+          <div className="catalogue-drawings">
+            {designs.map(d => <figure key={d.name}>
+              {d.drawing && <ProfileDrawing kind={d.drawing} details={d.details} title={d.name} />}
+              <figcaption><h3>{d.name}</h3>
+                <dl className="spec-pairs">{d.details.map(x => <div key={x.label}><dt>{x.label}</dt><dd>{x.value}</dd></div>)}</dl>
+              </figcaption>
+            </figure>)}
+          </div>
+          {p.specs.length > 0 && <div className="spec-card catalogue-spec-notes"><dl className="spec-pairs catalogue-spec-pairs">{p.specs.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl></div>}
+        </section>
+      </>
+      : <section className="wrap product-block" id="product-designs">
+        {head(p.designs)}
+        <div className="finish-explorer catalogue-designs">
+          <figure className="finish-preview">
+            {current?.image ? <img key={current.image} src={current.image} alt={current.imageAlt} /> : <span />}
+            <figcaption>{current?.code && <span>{current.code}</span>}<strong>{current?.name}</strong></figcaption>
+            {current && current.details.length > 0 && <dl className="spec-pairs">{current.details.map(x => <div key={x.label}><dt>{x.label}</dt><dd>{x.value}</dd></div>)}</dl>}
+          </figure>
+          <div>
+            <div className="finish-grid soffit-finish-grid" role="radiogroup" aria-label={p.designs.title}>
+              {designs.map((d, i) => <button type="button" role="radio" aria-checked={design === i} key={d.code || d.name} onClick={() => setDesign(i)} title={`${d.code} ${d.name}`}>
+                <span className="finish-thumb">{d.image ? <img src={d.image} alt="" loading="lazy" /> : <span />}</span>
+                <small>{d.code}</small>
+                <strong>{d.name}</strong>
+              </button>)}
+            </div>
+            {current?.facadeImage && <figure className="catalogue-render">
+              <img key={current.facadeImage} src={current.facadeImage} alt={current.facadeImageAlt} loading="lazy" />
+              <figcaption>{current.code} {current.name} on a facade · illustrative render</figcaption>
+            </figure>}
+          </div>
+        </div>
+      </section>)}
+
+    {!drawn && p.specs.length > 0 && <section className="wrap product-block product-specs-block" id="product-specs">
+      <h2>{u.productSpecs}</h2>
+      <div className="spec-card"><dl className="spec-pairs catalogue-spec-pairs">{p.specs.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl></div>
+    </section>}
+
+    {!!p.availability?.items.length && <section className="wrap product-block" id="product-colours">
+      {head(p.availability)}
+      <ol className="catalogue-series">{p.availability.items.map(s => <li key={s.title}>
+        {s.href ? <Link href={s.href}><strong>{s.title}</strong><span className="card-arrow"><CardArrow /></span></Link> : <div><strong>{s.title}</strong></div>}
+        <p>{s.items.map((x, i) => <span key={x}>{i > 0 && " · "}<span className="catalogue-code">{x}</span></span>)}</p>
+      </li>)}</ol>
+    </section>}
+
+    {!!p.systems?.items.length && <section className="wrap product-block">
+      {head(p.systems)}
+      <div className="catalogue-systems">{p.systems.items.map(s => <div key={s.title}>
+        <h3>{s.title}</h3>
+        {s.text && <p>{s.text}</p>}
+        {s.items.length > 0 && <ul className="soffit-ticks">{s.items.map(x => <li key={x}><span>{check}</span>{x}</li>)}</ul>}
+      </div>)}</div>
+    </section>}
+
+    {!!p.uses?.items.length && <section className="wrap product-block" id="product-applications">
+      {head(p.uses)}
+      <ol className="soffit-columns catalogue-grid catalogue-uses" style={cols(p.uses.items.length)}>{p.uses.items.map((g, i) => <li key={g.title}>
+        <span>{String(i + 1).padStart(2, "0")}</span>
+        <h3>{g.href ? <Link href={g.href}>{g.title}</Link> : g.title}</h3>
+        {g.text && <p>{g.text}</p>}
+        {g.items.length > 0 && <ul>{g.items.map(x => <li key={x}>{x}</li>)}</ul>}
+      </li>)}</ol>
+    </section>}
+
+    {!!p.gallery?.items.length && <section className="wrap product-block" id="product-gallery">
+      {head(p.gallery)}
+      <div className="catalogue-gallery">{p.gallery.items.map(g => <figure key={g.image}>
+        <img src={g.image} alt={g.imageAlt} loading="lazy" />
+        {g.label && <figcaption>{g.label}</figcaption>}
+      </figure>)}</div>
+    </section>}
+
+    {p.visualiser && <section className="wrap product-block" id="third-eye-view">
+      {head(p.visualiser)}
+      <div className="metacity-sample catalogue-visualiser">
+        <div className="metacity-sample-photo"><Photo src={p.visualiser.image} alt={p.visualiser.imageAlt} /></div>
+        <div>
+          {p.visualiser.steps.length > 0 && <ol className="catalogue-steps">{p.visualiser.steps.map((s, i) => <li key={s.title}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>}
+          {p.visualiser.note && <p className="catalogue-note" role="note">{p.visualiser.note}</p>}
+          <div className="product-hero-actions">
+            <Link className="company-leader-more product-cta" href="/third-eye-view">Third Eye View<span className="card-arrow"><CardArrow /></span></Link>
+            <Link className="product-text-link" href="/visualizer">{u.visualizerPromoCta || "Try the visualizer"}<span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+      </div>
+    </section>}
+
+    <RelatedRanges slugs={p.related} />
+
+    <section className="wrap product-block soffit-cta">
+      <div><h2>{p.cta?.title || u.sample}</h2>{p.cta?.text && <p>{p.cta.text}</p>}</div>
+      <div className="product-hero-actions">
+        <Link className="company-leader-more product-cta" href={sampleHref}>{u.sample}<span className="card-arrow"><CardArrow /></span></Link>
+        <Link className="product-text-link" href={supportHref}>{u.technical}<span aria-hidden="true">→</span></Link>
+      </div>
+    </section>
+    <ContactSection />
+  </div>;
+}
 function ProductDetail({ p }: { p: Product }) {
   const c = useContent();
   const u = c.ui;
@@ -1570,6 +1806,7 @@ function ProductDetail({ p }: { p: Product }) {
         <ol>{p.applications.map((a, i) => { const href = APPLICATION_LINKS[a.trim().toLowerCase()]; const inner = <><span>{String(i + 1).padStart(2, "0")}</span><strong>{a}</strong>{href && <span className="card-arrow"><CardArrow /></span>}</>;
           return <li key={a}>{href ? <Link href={href}>{inner}</Link> : <div>{inner}</div>}</li>; })}</ol>
       </section>}
+      <RelatedRanges slugs={p.related} />
       <ContactSection />
     </div>
   );
@@ -2302,11 +2539,12 @@ function StatementCard({ label, text, icon }: { label: string; text: string; ico
   </article>;
 }
 /** The buying-guide book: pages behind a hinged cover, which opens a little when the book is hovered. */
-function GuideBook({ children }: { children: ReactNode }) {
+/** A book drawn in CSS, or the guide's real cover when one is set (portal: aboutGuideCoverImage). */
+function GuideBook({ children, cover }: { children: ReactNode; cover?: string }) {
   return <div className="about-guide-cover" aria-hidden="true">
-    <div className="about-guide-volume">
+    <div className={`about-guide-volume${cover ? " has-photo" : ""}`}>
       <div className="about-guide-pages" />
-      <div className="about-guide-book">{children}</div>
+      <div className={`about-guide-book${cover ? " has-photo" : ""}`}>{cover ? <img className="about-guide-photo" src={cover} alt="" /> : children}</div>
     </div>
     <div className="about-guide-shadow" />
   </div>;
@@ -2380,7 +2618,7 @@ function AboutPage({ page }: { page: ContentPage }) {
           const authorPhoto = author && u.aboutGuideAuthorImage;
           const paras = g.blocks.filter(b => b !== byline);
           return <section className="wrap about-guide" key={g.heading!.id}>
-            <GuideBook>
+            <GuideBook cover={u.aboutGuideCoverImage}>
               <img src={c.site.footerLogo || c.site.logo} alt="" />
               <span>{u.aboutGuideCoverLabel}</span>
               <strong>{g.heading!.text}</strong>
@@ -2602,6 +2840,9 @@ function LeaderPage({ page }: { page: ContentPage }) {
   const areas = split?.[2];
   const photo = page.image;
   const social = original?.blocks.find(b => b.type === "link" && /^https?:/.test(b.href || ""));
+  // LinkedIn: the address set in the portal's UI text (leaderLinkedInUrl_<page>), else a link on the imported page.
+  const ownLink = u[`leaderLinkedInUrl_${page.slug}`]?.trim();
+  const linkedIn = (ownLink && /^https:\/\/[^\s]+$/.test(ownLink) ? ownLink : "") || social?.href;
   // The story arrives as one long paragraph: split it into short ones of about two sentences
   // (not after "Mr." or initials like "D.V.").
   const story = (original?.blocks.filter(b => b.type === "paragraph").map(b => b.text).join(" ") || "")
@@ -2625,7 +2866,7 @@ function LeaderPage({ page }: { page: ContentPage }) {
         <p className="leader-role">{role}</p>
         {areas && <ul className="leader-areas">{areas.split(/\s*(?:,|\band\b)\s*/).filter(Boolean).map(a => <li key={a}>{a}</li>)}</ul>}
         {person?.description && <p className="leader-lead">{person.description}</p>}
-        {social?.href && <a className="leader-social" href={social.href} target="_blank" rel="noopener noreferrer">
+        {linkedIn && <a className="leader-social" href={linkedIn} target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z" /></svg>
           {u.leaderLinkedIn}
         </a>}
@@ -3424,7 +3665,8 @@ export function Website({
         ? <MetacityDetail product={c.products.find(product => product.slug === "metacity")!} />
         : route === "products/soffit-panels"
         ? <SoffitDetail product={c.products.find(product => product.slug === "soffit-panels")!} />
-        : <ProductDetail p={c.products.find(product => product.slug === route.split("/")[1])!} />
+        : (() => { const product = c.products.find(product => product.slug === route.split("/")[1])!;
+            return product.designs || product.story ? <CatalogueDetail p={product} /> : <ProductDetail p={product} />; })()
     );
   else if (route === "projects") body = <Projects />;
   else if (route.startsWith("projects/"))

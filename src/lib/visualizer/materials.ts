@@ -18,8 +18,8 @@ const LOOKS: Record<string, Look> = {
   "gloss-series": { gloss: 0.9 },
   "sparkle-series": { texture: "/citybond/sparkle-swatch.webp", sparkle: 1, gloss: 0.5 },
   "mirror-series": { mirror: 0.7, gloss: 0.8 },
-  // Fluted 3D panel with a stone print. The ribs are drawn by the shader.
-  "3d-panels-series": { texture: "/citybond/marble-swatch.webp", relief: 1, gloss: 0.1, finish: "Fluted stone", color: "#d1c9ae" },
+  // Urban Louvers: fluted panel with a stone print. The ribs are drawn by the shader.
+  "urban-louvers-series": { texture: "/citybond/marble-swatch.webp", relief: 1, gloss: 0.1, finish: "Fluted stone", color: "#d1c9ae" },
 };
 
 const rgb = (hex: string): [number, number, number] => {

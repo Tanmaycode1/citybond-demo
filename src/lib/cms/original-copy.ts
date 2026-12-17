@@ -2,6 +2,9 @@ import captured from "../../../content/original-copy.json";
 import { originalPageSchema } from "./original-copy-schema";
 import { validateContent, type SiteContent } from "./schema";
 import { canonicalPath, resolveRoute } from "../routes";
+import { NEW_ROUTE, renameSeriesPage } from "./urban-louvers";
+import { fixFigures } from "./client-review";
+import { applyCatalogueShades } from "./catalogue-update";
 
 export function importedHref(
   href: string,
@@ -37,7 +40,7 @@ export function importOriginalCopy(content: SiteContent) {
       selected.set(route, record);
   }
   const pages = [...selected].map(([route, record]) =>
-    originalPageSchema.parse({
+    (route === NEW_ROUTE ? renameSeriesPage : <T,>(page: T) => page)(originalPageSchema.parse({
       route,
       title: record.hero.title,
       description: record.hero.description,
@@ -49,10 +52,14 @@ export function importOriginalCopy(content: SiteContent) {
       media: next.originalPages.find((p) => p.route === route)?.media ?? [],
       blocks: record.blocks.map((b) => ({
         ...b,
+        // The captured copy predates the client's current figures (see client-review.ts).
+        text: fixFigures(b.text),
+        items: b.items.map(fixFigures),
+        rows: b.rows.map((row) => row.map(fixFigures)),
         href:
           b.type === "link" ? importedHref(b.href, record.sourceUrl, next) : "",
       })),
-    }),
+    })),
   );
   next.originalPages = [
     ...next.originalPages.filter((p) => !selected.has(p.route)),
@@ -79,7 +86,8 @@ export function importOriginalCopy(content: SiteContent) {
     }
   }
   return {
-    content: validateContent(next),
+    // The captured source predates the latest catalogues: their shade lists and spellings are kept.
+    content: validateContent(applyCatalogueShades(next as unknown as Record<string, unknown>)),
     pages: pages.length,
     sourceUrls: captured.records.length,
   };

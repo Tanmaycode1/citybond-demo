@@ -6,7 +6,7 @@ export type FastMaterial = { id: string; name: string; finish: string; texture: 
 
 /** CMS finish images are product swatches, unlike the lifestyle product hero. */
 export function fastMaterials(products: { slug: string; name: string; finishes: { name: string; image: string; hex: string }[] }[]): FastMaterial[] {
-  return products.filter(p => !/mirror|3d-panel/.test(p.slug)).flatMap(p => p.finishes.map((f, i) => ({
+  return products.filter(p => !/mirror|3d-panel|urban-louvers/.test(p.slug)).flatMap(p => p.finishes.map((f, i) => ({
     id: `${p.slug}:${i}`, name: p.name, finish: f.name, texture: f.image, hex: f.hex,
   })));
 }

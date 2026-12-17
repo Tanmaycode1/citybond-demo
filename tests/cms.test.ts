@@ -43,11 +43,11 @@ test("official seed validates, every image exists and editorial links resolve", 
   const { access } = await import("node:fs/promises");
   async function visit(v: unknown) {
     if (typeof v === "string") {
-      if (/^\/(citybond|images|stock|assets|blog\/wp-content|soffit-panels\/assets)\//.test(v))
+      if (/^\/(citybond|images|stock|assets|visualizer|blog\/wp-content|soffit-panels\/assets)\//.test(v))
         await access(path.join(process.cwd(), "public", decodeURIComponent(v)));
       if (
         v.startsWith("/") &&
-        !/^\/(citybond|images|stock|assets|blog\/wp-content|soffit-panels\/assets)\//.test(v) &&
+        !/^\/(citybond|images|stock|assets|visualizer|blog\/wp-content|soffit-panels\/assets)\//.test(v) &&
         !v.includes("?") &&
         !v.includes("#")
       )

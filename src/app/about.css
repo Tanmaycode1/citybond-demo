@@ -294,3 +294,19 @@
   .application-story { grid-template-columns: 1fr; gap: 28px; padding-block: 40px; }
 }
 .site-shell .application-page .application-brands h2 { margin: 0; font-family: var(--font-heading); font-size: clamp(32px, 3.4vw, 44px); font-weight: 400; line-height: 1.02; letter-spacing: .01em; text-transform: uppercase; color: var(--brand-navy); }
+/* Client review (Dec 2026): the guide's real cover in place of the drawn one, and the whole "CityBond, Today"
+   collage shown (its distribution map was cropped by the 4:3 frame). */
+.about-guide-volume.has-photo { aspect-ratio: 1696 / 2617; }
+.about-guide-book.has-photo { padding: 0; background: #fff; }
+.about-guide-book.has-photo::after { content: none; }
+.about-guide-book img.about-guide-photo { width: 100%; height: 100%; margin: 0; object-fit: cover; border-radius: inherit; }
+.about-today > img { aspect-ratio: auto; height: auto; object-fit: contain; }
+/* Corporate (clientele): the client found the copy too small, so its hero and brand note read larger. */
+.site-shell .about-clientele .about-hero .about-intro { font-size: 20px; }
+.site-shell .about-clientele .about-hero .about-hero-lead { font-size: 17px; }
+.site-shell .about-page.about-clientele .about-clients-head p { font-size: 18px; }
+.site-shell .about-clientele .about-quotes blockquote, .site-shell .about-clientele .about-quotes p { font-size: 18px; }
+@media (max-width: 760px) {
+  .site-shell .about-clientele .about-hero .about-intro { font-size: 18px; }
+  .site-shell .about-clientele .about-hero .about-hero-lead, .site-shell .about-page.about-clientele .about-clients-head p { font-size: 16px; }
+}

@@ -26,7 +26,10 @@ export async function getEditorState() {
     publishedEtag: head?.etag ?? null,
     updatedAt: draft?.data.updatedAt ?? null,
     publishedAt: head?.data.updatedAt ?? null,
-    publishedProductSlugs: (await getPublicContent()).products.map(product => product.slug),
+    // Hidden (not live) products have no public page, so they are not listed as published.
+    publishedProductSlugs: (await getPublicContent()).products.filter(product => product.live).map(product => product.slug),
+    // Core pages are linked from across the site and always stay live.
+    corePageSlugs: seed.pages.map(page => page.slug),
   };
 }
 export async function saveDraft(input: unknown, expected: string | null) {
@@ -54,7 +57,7 @@ export async function publishDraft(
     { revision, updatedAt },
     publishedEtag,
   );
-  return { publishedEtag: etag, publishedAt: updatedAt, publishedProductSlugs: content.products.map(product => product.slug) };
+  return { publishedEtag: etag, publishedAt: updatedAt, publishedProductSlugs: content.products.filter(product => product.live).map(product => product.slug) };
 }
 export async function revisions() {
   return (await listObjects("revisions/"))

@@ -4,6 +4,7 @@ import { writeObject } from "@/lib/cms/storage";
 import { uploadFile } from "@/lib/cms/uploads";
 import { randomUUID } from "node:crypto";
 import { getPublicContent } from "@/lib/cms/content";
+import { publicContent } from "@/lib/cms/visibility";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   try {
@@ -24,7 +25,7 @@ export async function POST(request: Request) {
     }
     if (input.website) return Response.json({ ok: true });
     const data = enquirySchema.parse(input);
-    const content = await getPublicContent();
+    const content = publicContent(await getPublicContent());
     if (data.type !== "career" && !content.roles.some(role => role.label === data.role))
       return Response.json({ error: "Choose your role.", fields: { role: "Choose a role from the list." } }, { status: 400 });
     if (data.product && !content.products.some(product => product.slug === data.product))

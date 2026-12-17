@@ -1,5 +1,6 @@
 import { assertOrigin, allowAttempt, clientIp } from "@/lib/cms/auth";
 import { getPublicContent } from "@/lib/cms/content";
+import { publicContent } from "@/lib/cms/visibility";
 import { fastMaterials } from "@/lib/visualizer/fast-types";
 import { VisualizerError } from "@/lib/visualizer/fast-server";
 import { renderQuality } from "@/lib/visualizer/quality-server";
@@ -24,7 +25,7 @@ export async function POST(request: Request) {
     try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { return Response.json({ error: "Invalid request." }, { status: 400 }); }
     if (!body || typeof body.photo !== "string" || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(body.photo) || typeof body.materialId !== "string")
       return Response.json({ error: "Choose a photo and a finish." }, { status: 400 });
-    const material = fastMaterials((await getPublicContent()).products).find(m => m.id === body.materialId);
+    const material = fastMaterials(publicContent(await getPublicContent()).products).find(m => m.id === body.materialId);
     if (!material) return Response.json({ error: "This finish is no longer available. Please choose another." }, { status: 400 });
     const token = process.env.MODEL_API_KEY;
     if (!token) return Response.json({ error: "The rendering service has not been configured yet." }, { status: 503 });

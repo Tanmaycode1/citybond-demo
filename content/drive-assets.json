@@ -1,7 +1,8 @@
 {
   "sourceFolders": [
     "https://drive.google.com/drive/folders/1mcBauMm4jJVqqv5lMJi0oKAmVu2n1f54",
-    "https://drive.google.com/drive/folders/1-ImAZ6fMJ1atuXRlKMSBGw1pibhfnwI_"
+    "https://drive.google.com/drive/folders/1-ImAZ6fMJ1atuXRlKMSBGw1pibhfnwI_",
+    "https://drive.google.com/drive/folders/13M0MTZC0e2FUIfURtIR2vCPF2NOuHWsM"
   ],
   "note": "Client-supplied photos. Locations and finish names come from accompanying text when present. No product collection mapping inferred. One empty details file; the last residential folder contains hospital imagery and hospital metadata, so it is classified as a hospital.",
   "assets": [
@@ -569,6 +570,943 @@
         "projects.13.image"
       ],
       "alt": "Bharam Shakti Hospital in New Delhi with ivory and brown facade panels"
+    },
+    {
+      "index": 44,
+      "path": "/assets/images/client/about/award-make-in-india-2023.webp",
+      "sourceUrl": "https://drive.google.com/file/d/18-WsurTJmJU8129-FOrFkLxxUaX9BKIM/view",
+      "sourceName": "Make In India Icon Award-2b.jpg",
+      "folder": "CityBond assets/Awards",
+      "originalWidth": 1077,
+      "originalHeight": 627,
+      "width": 1200,
+      "height": 900,
+      "bytes": 95618,
+      "sha256": "2014a93d6ab82e040ddaff2eab2a61a4672fb2477bccb29b94b5be2831abae2d",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "originalPages.5.media.7.images.0.image"
+      ],
+      "alt": "Team CityBond receiving the Make in India Icons Award 2023"
+    },
+    {
+      "index": 45,
+      "path": "/assets/images/client/about/foundation-2015.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1aNB2sCPbgnhWSpiHofXiID8v6zBLFo6U/view",
+      "sourceName": "CityBond Foundation.jpeg",
+      "folder": "CityBond assets/Journey",
+      "originalWidth": 1600,
+      "originalHeight": 900,
+      "width": 1200,
+      "height": 900,
+      "bytes": 179708,
+      "sha256": "5c420df6fe05f2e8953da07ba33c2dfa390dfcb5748d5b32a15f4c76cbad577a",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "originalPages.5.media.3.images.0.image"
+      ],
+      "alt": "Foundation stone ceremony for the CityBond plant in Raipur, 2015"
+    },
+    {
+      "index": 46,
+      "path": "/assets/images/client/about/happy-acp-buying-guide-cover.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1ayalRvd6544L37wNAqBU72whgmS46JGf/view",
+      "sourceName": "Cover - Happy ACP Buying Guide_page-0001.jpg",
+      "folder": "CityBond assets",
+      "originalWidth": 1696,
+      "originalHeight": 2617,
+      "width": 800,
+      "height": 1234,
+      "bytes": 103138,
+      "sha256": "d52d92ae5314e66add7e4000a04385f859bac0b44ecc6743b0df98281d426bb9",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.aboutGuideCoverImage"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 47,
+      "path": "/assets/images/client/applications/brand-identity-hero.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1G7T8qbYziBdiX4XsyHVtg2Tbk5-iH6C8/view",
+      "sourceName": "Corporate - Indian Oil.jpg",
+      "folder": "CityBond assets/Projects/Brand Projects",
+      "originalWidth": 4048,
+      "originalHeight": 2816,
+      "width": 1800,
+      "height": 1252,
+      "bytes": 280858,
+      "sha256": "eb6de230eb095169d706ea7d6b6cb9ebb4b856cfe770a20e8f8e6c32008566a3",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "pages.24.image"
+      ],
+      "alt": "Indian Oil fuel station with its canopy finished in CityBond ACP"
+    },
+    {
+      "index": 48,
+      "path": "/assets/images/client/applications/brand-identity-story.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1qVnLgkraxmScBEI1R4loXSmFmMilfmLH/view",
+      "sourceName": "Corporate - Tata Motors.jpeg",
+      "folder": "CityBond assets/Projects/Brand Projects",
+      "originalWidth": 1600,
+      "originalHeight": 1200,
+      "width": 1600,
+      "height": 1200,
+      "bytes": 160994,
+      "sha256": "1c967e6008c63ba42c7471052f4e7f9ab87c0808c1c9f6ba9d012304665cf24f",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.applicationPhoto_brand-identity"
+      ],
+      "alt": "Tata Motors bus depot canopy finished in CityBond ACP"
+    },
+    {
+      "index": 49,
+      "path": "/assets/images/client/applications/exterior-facade-hero.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1x-gfgc8ioegzzyx3FPGK2jtgMyDi5Yab/view",
+      "sourceName": "Community Center - Delhi 12000 sqft.png",
+      "folder": "CityBond assets/Projects/Exterior Facade",
+      "originalWidth": 1448,
+      "originalHeight": 1086,
+      "width": 1448,
+      "height": 1086,
+      "bytes": 191296,
+      "sha256": "e495059f8c284dbcfafcab67fc025954d0df28f764b5b716ac2c0273e1b5be28",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "pages.28.image"
+      ],
+      "alt": "Community centre in Delhi with a grey and copper-toned CityBond ACP facade"
+    },
+    {
+      "index": 50,
+      "path": "/assets/images/client/applications/exterior-facade-story.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1TEpgT_oyUGSjyPDFKFId24zjHED8GvfA/view",
+      "sourceName": "Bloom Hospital - Chennai.png",
+      "folder": "CityBond assets/Projects/Exterior Facade",
+      "originalWidth": 1448,
+      "originalHeight": 1086,
+      "width": 1448,
+      "height": 1086,
+      "bytes": 141922,
+      "sha256": "b35aae952fef19848561974fdba9999e14792e71d2fcc2208f3f259c0826829a",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.applicationPhoto_exterior-facade"
+      ],
+      "alt": "Bloom Hospital in Chennai with a wood-finish and white CityBond ACP facade"
+    },
+    {
+      "index": 51,
+      "path": "/assets/images/client/applications/interior-design-hero.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1WzAinYiRKXQem8m9H5znmzq2IR671HLU/view",
+      "sourceName": "Kolkata-3 Saheb Poddar.jpeg",
+      "folder": "CityBond assets/Projects/Interior",
+      "originalWidth": 1040,
+      "originalHeight": 780,
+      "width": 1040,
+      "height": 780,
+      "bytes": 52644,
+      "sha256": "2c7b5c63802c5acec4077e837f17dc3c5187a56179fe67f3448d14350f90733d",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "pages.34.image"
+      ],
+      "alt": "Banquet hall in Kolkata with wood-finish CityBond panels on the walls"
+    },
+    {
+      "index": 52,
+      "path": "/assets/images/client/applications/interior-design-story.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1q9uDrUYNwxgXKFs_KfVG19StmiorEzx6/view",
+      "sourceName": "Interiors Delhi Bath Jacuzzi - 1.jpeg",
+      "folder": "CityBond assets/Projects/Interior",
+      "originalWidth": 4080,
+      "originalHeight": 3060,
+      "width": 1600,
+      "height": 1200,
+      "bytes": 57538,
+      "sha256": "722c62294b00e46ec11087d35e93184cd097cf4199a2d09e7f8630745c2e01dd",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.applicationPhoto_interior-design"
+      ],
+      "alt": "Bathroom in Delhi with a jacuzzi surround in wood-finish CityBond panels"
+    },
+    {
+      "index": 53,
+      "path": "/assets/images/client/catalogue/new-acp-catalogue.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1C-5Gi6WCvt0cb8_Wqv3jskg8Dlw0rIcI/view",
+      "sourceName": "New ACP Catalogue-citybond.png",
+      "folder": "CityBond assets",
+      "originalWidth": 1254,
+      "originalHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "bytes": 145432,
+      "sha256": "bd849600814f46d9e2fca6fe92a79ad066001f162debc2358fa9a59eb3d497ed",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "resources.1.image"
+      ],
+      "alt": "The new CityBond ACP catalogue, Building Reimagined"
+    },
+    {
+      "index": 54,
+      "path": "/assets/images/client/certifications/bis.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1AyTgFyxfsg68tT2iwLSdLZcqOkGq1wFD/view",
+      "sourceName": "BIS-LOGO.png",
+      "folder": "CityBond assets/Quality Certified By",
+      "originalWidth": 1026,
+      "originalHeight": 698,
+      "width": 377,
+      "height": 264,
+      "bytes": 8494,
+      "sha256": "b25c89825355136d655ccb9befeaca1eb2b69afd91c92cf138944e650a8f8fed",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "originalPages.28.media.0.images.0.image"
+      ],
+      "alt": "Bureau of Indian Standards (BIS)"
+    },
+    {
+      "index": 55,
+      "path": "/assets/images/client/certifications/iit-bombay.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1mnofURjfbPhlU29t7LGmQ65VbEKDX-MZ/view",
+      "sourceName": "IIT-Bombay.png",
+      "folder": "CityBond assets/Quality Certified By",
+      "originalWidth": 224,
+      "originalHeight": 225,
+      "width": 248,
+      "height": 249,
+      "bytes": 16750,
+      "sha256": "09bca4eec181ca5bb0586f70210b8eb8d84b2694499c4123276dbd65a87c0edc",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "originalPages.28.media.0.images.5.image"
+      ],
+      "alt": "IIT Bombay"
+    },
+    {
+      "index": 56,
+      "path": "/assets/images/client/certifications/iit-delhi.webp",
+      "sourceUrl": "https://drive.google.com/file/d/133bC75Iw6nJVYiwJeOUiXt7VbpOExqki/view",
+      "sourceName": "IIT-DElhi.jpg",
+      "folder": "CityBond assets/Quality Certified By",
+      "originalWidth": 450,
+      "originalHeight": 458,
+      "width": 264,
+      "height": 264,
+      "bytes": 23462,
+      "sha256": "14ebff60a801b48cfa82e1ad8485ee51807aac9938dceae77f7d1379d19f5167",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "originalPages.28.media.0.images.3.image"
+      ],
+      "alt": "IIT Delhi"
+    },
+    {
+      "index": 57,
+      "path": "/assets/images/client/certifications/indian-green-building-council.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1Egn80hBs6veed6qXEgiZZB4q3r4FtW9m/view",
+      "sourceName": "IGBC-Logo.jpg",
+      "folder": "CityBond assets/Quality Certified By",
+      "originalWidth": 600,
+      "originalHeight": 600,
+      "width": 186,
+      "height": 264,
+      "bytes": 7992,
+      "sha256": "1a8f80fa0e036af9ed37bf0a9f41f524eaf57e07ac668a7e627e4b48660dab77",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "originalPages.28.media.0.images.4.image"
+      ],
+      "alt": "Indian Green Building Council"
+    },
+    {
+      "index": 58,
+      "path": "/assets/images/client/certifications/shriram-institute.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1hhed_VVNQYln5_NoMgAKWljwMAQ_GZ2i/view",
+      "sourceName": "Shriram Institute.jpg",
+      "folder": "CityBond assets/Quality Certified By",
+      "originalWidth": 300,
+      "originalHeight": 300,
+      "width": 175,
+      "height": 264,
+      "bytes": 6078,
+      "sha256": "5236f9ae19b21ceb5634d67dcd8f5ac60dfef5b4822a28f66b40c7a940df06b8",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "originalPages.28.media.0.images.1.image"
+      ],
+      "alt": "Shriram Institute"
+    },
+    {
+      "index": 59,
+      "path": "/assets/images/client/certifications/ukas-quality-management.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1ZK-4CapZLZcCs8LSriOopqGT_MDslTqZ/view",
+      "sourceName": "ukas-quality-management-logo.png",
+      "folder": "CityBond assets/Quality Certified By",
+      "originalWidth": 1280,
+      "originalHeight": 1280,
+      "width": 215,
+      "height": 264,
+      "bytes": 7736,
+      "sha256": "691bf8fdc0fe0eb20f3168d3310e823c9785b806f151df4c08f12dc45dbcdf84",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "originalPages.28.media.0.images.2.image"
+      ],
+      "alt": "UKAS Quality Management"
+    },
+    {
+      "index": 60,
+      "path": "/assets/images/client/corporate/logos/amul.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1ZjnEnZocNn33U9AmEODfQXzfVCZEv0O_/view",
+      "sourceName": "Amul_official_logo.svg.png",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 1200,
+      "originalHeight": 747,
+      "width": 410,
+      "height": 264,
+      "bytes": 9444,
+      "sha256": "4af72399d31be73fb448b9502ab75853ec30b303ace98d9948909706a0eeeec0",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.4.image"
+      ],
+      "alt": "Amul logo"
+    },
+    {
+      "index": 61,
+      "path": "/assets/images/client/corporate/logos/burger-king.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1ApQQwIswdetQ2NZC8PHipZLWut4fPsUW/view",
+      "sourceName": "Burger King Logo.png",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 1500,
+      "originalHeight": 1500,
+      "width": 261,
+      "height": 264,
+      "bytes": 12678,
+      "sha256": "628750a16189887c238823a38227cd00652145ef1915b7dbab7ea27ea9ca27ea",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.11.image"
+      ],
+      "alt": "Burger King logo"
+    },
+    {
+      "index": 62,
+      "path": "/assets/images/client/corporate/logos/hpcl.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1nNyQBKXlJapv8oKbDI273AG8cGEGuZe_/view",
+      "sourceName": "HPCL.png",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 625,
+      "originalHeight": 625,
+      "width": 215,
+      "height": 264,
+      "bytes": 8926,
+      "sha256": "26a84d284cb643f4985afc6afdfc237f63392af7878dbf5e543ff945333a5e93",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.17.image"
+      ],
+      "alt": "HPCL logo"
+    },
+    {
+      "index": 63,
+      "path": "/assets/images/client/corporate/logos/itc.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1N7N0hM-eu5Al9URWih5FYfhMs0w5c5Qf/view",
+      "sourceName": "ITC - Logo.jpeg",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 2292,
+      "originalHeight": 2733,
+      "width": 226,
+      "height": 264,
+      "bytes": 7880,
+      "sha256": "625d03a64312053064b9179a850d73e485ca0694c08cc52c6079c9a7afc5ea31",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.1.image"
+      ],
+      "alt": "ITC logo"
+    },
+    {
+      "index": 64,
+      "path": "/assets/images/client/corporate/logos/luminous.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1adHafLX6_hz_ilBMzAZshNX_5gonYReI/view",
+      "sourceName": "Luminious.png",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 800,
+      "originalHeight": 401,
+      "width": 584,
+      "height": 145,
+      "bytes": 8096,
+      "sha256": "5f1e8c5c43811eaa179ded3e037f9a71b0d3bfaf74177d5507e4e31f3cd5d352",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.18.image"
+      ],
+      "alt": "Luminous logo"
+    },
+    {
+      "index": 65,
+      "path": "/assets/images/client/corporate/logos/military-services.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1eTbfJJ_631Gxb2RTgczzyrZJi3Rtqfj9/view",
+      "sourceName": "military services - logo.jpg",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 1080,
+      "originalHeight": 1048,
+      "width": 230,
+      "height": 264,
+      "bytes": 16890,
+      "sha256": "ceb98e2d42d8af7d7f52411f27bb709ad241a713b96aca7f9e73b5f39a3f6ff8",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.9.image"
+      ],
+      "alt": "Military Engineer Services logo"
+    },
+    {
+      "index": 66,
+      "path": "/assets/images/client/corporate/logos/punjab-national-bank.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1C4YCJkuG7F5SB0j5PY-PnwprVMZN1x1N/view",
+      "sourceName": "Punjab_National_Bank.svg.png",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 3840,
+      "originalHeight": 753,
+      "width": 584,
+      "height": 112,
+      "bytes": 8972,
+      "sha256": "7f983ca41504e3b3bd4f479aefd3e42c947ca075894cf695522e845ffdf84096",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.19.image"
+      ],
+      "alt": "Punjab National Bank logo"
+    },
+    {
+      "index": 67,
+      "path": "/assets/images/client/corporate/logos/samsung.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1PIgkr5Vi7mVE5jhLDrsfbFoLRzEYz9Eh/view",
+      "sourceName": "Samsung_Logo_2005.png",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 5000,
+      "originalHeight": 767,
+      "width": 584,
+      "height": 110,
+      "bytes": 8454,
+      "sha256": "1620ec172873a9c7b7fa3eb916d2c74252876afa8467b90eb56550f1c6c6d113",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.5.image"
+      ],
+      "alt": "Samsung logo"
+    },
+    {
+      "index": 68,
+      "path": "/assets/images/client/corporate/logos/sbi.webp",
+      "sourceUrl": "https://drive.google.com/file/d/109xTMPvBqJ7v1356hBb6SUjAo85lzLM-/view",
+      "sourceName": "SBI-Logo-2.jpg",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 1200,
+      "originalHeight": 675,
+      "width": 584,
+      "height": 217,
+      "bytes": 7870,
+      "sha256": "b7a3f033051938799a3c3637025d6ef11e0de1ed49dc2aca046c39d57471e692",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.14.image"
+      ],
+      "alt": "SBI logo"
+    },
+    {
+      "index": 69,
+      "path": "/assets/images/client/corporate/logos/shell.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1NuD4isAPDLkBbVPjC8l8vKYD9Alzqxdh/view",
+      "sourceName": "Shell.png",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 3104,
+      "originalHeight": 2329,
+      "width": 225,
+      "height": 264,
+      "bytes": 10518,
+      "sha256": "215ac9ecf54f99ace0e1206b243f9d9ba25f22ecdf70f8dc361ee29f9550960e",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.7.image"
+      ],
+      "alt": "Shell logo"
+    },
+    {
+      "index": 70,
+      "path": "/assets/images/client/corporate/logos/tata-motors.webp",
+      "sourceUrl": "https://drive.google.com/file/d/10heEM9BFB_333r7-KTtykpd5vuBKdLez/view",
+      "sourceName": "Tata Motors.png",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 3840,
+      "originalHeight": 2160,
+      "width": 298,
+      "height": 264,
+      "bytes": 6702,
+      "sha256": "a80f5164c1032e9b712650ce9ddb67c089d043ea33d85bbbc4cfb2898f2781af",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.3.image"
+      ],
+      "alt": "Tata Motors logo"
+    },
+    {
+      "index": 71,
+      "path": "/assets/images/client/corporate/logos/total-energies.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1xxLf2Cr5M1-oWI94GIIu2KMyGddpAFJF/view",
+      "sourceName": "Total energies.png",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 1280,
+      "originalHeight": 933,
+      "width": 354,
+      "height": 264,
+      "bytes": 10770,
+      "sha256": "9e6012f99e073198f88ac3fecb15029a57bbfb0c10a4109b7dd9439dd7525193",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.15.image"
+      ],
+      "alt": "TotalEnergies logo"
+    },
+    {
+      "index": 72,
+      "path": "/assets/images/client/corporate/logos/v-mart.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1anN39X7rjIjl_Hrg2rPJzVo9ZhJqxmFA/view",
+      "sourceName": "V Mart.jpg",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 1200,
+      "originalHeight": 1200,
+      "width": 264,
+      "height": 264,
+      "bytes": 6510,
+      "sha256": "f1226eac60f865ef7b3e7bd3c32535037601137786826461f6b82623f27d9faa",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.10.image"
+      ],
+      "alt": "V-Mart logo"
+    },
+    {
+      "index": 73,
+      "path": "/assets/images/client/corporate/logos/valvoline.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1DIaQyiJ-fHSYCZ_5ipltlcqcgnBXvV0P/view",
+      "sourceName": "valvoline-logo.png",
+      "folder": "CityBond assets/Clients Logos",
+      "originalWidth": 900,
+      "originalHeight": 500,
+      "width": 584,
+      "height": 113,
+      "bytes": 7354,
+      "sha256": "f76994173d3e4673028307df58fe5d799ebac2b53abb4cb40e47c2dca8aad271",
+      "review": "Visually reviewed; logo supplied by the client (client review, December 2026).",
+      "usage": [
+        "brands.12.image"
+      ],
+      "alt": "Valvoline logo"
+    },
+    {
+      "index": 74,
+      "path": "/assets/images/client/dealership/experience-centre.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1iSwatJITKAy5LGWcSZNqjuYqo5shLuUK/view",
+      "sourceName": "WhatsApp Image 2024-04-09 at 10.22.37 AM (2).jpeg",
+      "folder": "CityBond assets/Experience Center",
+      "originalWidth": 4160,
+      "originalHeight": 2774,
+      "width": 1600,
+      "height": 1067,
+      "bytes": 164726,
+      "sha256": "c66435fb7eda58124e224fabb649b2ba73251a140dae61033521c0eae4f40fae",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "pages.14.image"
+      ],
+      "alt": "CityBond experience centre with ACP shade displays and a reception desk"
+    },
+    {
+      "index": 75,
+      "path": "/assets/images/client/home/industry-commercial.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1QD3fKpex6UjRhPcT-bY5WwlKV3nj34SO/view",
+      "sourceName": "Hotel Goutham - Vijayawada - AP-1.jpg",
+      "folder": "CityBond assets/Projects/Exterior Facade",
+      "originalWidth": 6000,
+      "originalHeight": 4000,
+      "width": 1800,
+      "height": 1200,
+      "bytes": 150670,
+      "sha256": "c5bea1c14e385119c424eab97348139c00f9c1d6f4d517d56dc52636e3ea4aef",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.homeIndustryImage2"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 76,
+      "path": "/assets/images/client/home/industry-industrial.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1hLZ2YzuwbsjH9owRKjNuZ6JmNQncQEh5/view",
+      "sourceName": "Romsons, Gujarat, 80000 sqft.jpeg",
+      "folder": "CityBond assets/Projects/Exterior Facade",
+      "originalWidth": 1600,
+      "originalHeight": 719,
+      "width": 1600,
+      "height": 719,
+      "bytes": 82644,
+      "sha256": "594d2fb9efaf1ce96388399b4c590d05f7f7a97637a9f6b74d244769fa42a9fa",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.homeIndustryImage6"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 77,
+      "path": "/assets/images/client/home/industry-residential.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1EccrDaavw055JgVQcjMo6q7YxYSS_xc4/view",
+      "sourceName": "Residencial Project- Faridabad.png",
+      "folder": "CityBond assets/Projects/Exterior Facade",
+      "originalWidth": 1536,
+      "originalHeight": 1024,
+      "width": 1536,
+      "height": 1024,
+      "bytes": 221800,
+      "sha256": "63309d583d1e38fbd3b0ad533b255c7633a70e3bf2a9f2ac98c4ccd3cf16d14a",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.homeIndustryImage1"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 78,
+      "path": "/assets/images/client/home/industry-retail.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1PWswmju76mQIsI8FXP34sxd2NzFGEDpI/view",
+      "sourceName": "Hyderabad.jpg",
+      "folder": "CityBond assets/Projects/Exterior Facade",
+      "originalWidth": 1600,
+      "originalHeight": 720,
+      "width": 1600,
+      "height": 720,
+      "bytes": 98014,
+      "sha256": "06e15dd1807f73af78a86bc113bd219e7e10f47115f70c399e3929b1da7f35cf",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.homeIndustryImage5"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 79,
+      "path": "/assets/images/client/home/range-lamio.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1Z81cQZ-dayxP1Dgqcp7UX0mliHUoDEVC/view",
+      "sourceName": "5.jpg",
+      "folder": "CityBond assets/Building Images - 3D",
+      "originalWidth": 1920,
+      "originalHeight": 1136,
+      "width": 1800,
+      "height": 1065,
+      "bytes": 323590,
+      "sha256": "0eabdd0967b4edf23da2448decc121efeb4edbe503d9e6f9942fbf21fda3ab95",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.homeRangeImage2"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 80,
+      "path": "/assets/images/client/home/range-wooden.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1TcRYPaUNsMCBviQF2pAtl1mg75x-uL0R/view",
+      "sourceName": "8-9.jpg",
+      "folder": "CityBond assets/Building Images - 3D",
+      "originalWidth": 4608,
+      "originalHeight": 3072,
+      "width": 1800,
+      "height": 1200,
+      "bytes": 236666,
+      "sha256": "15a2b625b577772021cb08b0efea5f0676e37e33ce2036218febe7aec5bdcb9c",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.homeRangeImage1"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 81,
+      "path": "/assets/images/client/infrastructure/lab-boiling-water-test.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1FXmVenB6Rrv30_tlCJLNrcdDI0b26Bge/view",
+      "sourceName": "Boiling Water Test.JPG",
+      "folder": "CityBond assets/Laboratory",
+      "originalWidth": 6016,
+      "originalHeight": 4016,
+      "width": 1200,
+      "height": 801,
+      "bytes": 52334,
+      "sha256": "8d95df82196bb0d53804398077ddab9a26280a63f714f18eb9afac1c201e3cf9",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.infraLabPhoto4"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 82,
+      "path": "/assets/images/client/infrastructure/lab-cross-hatch-test.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1HqbvGfB5KR_huFCREiFDsjTSpLCemNCu/view",
+      "sourceName": "Cross Hatch Test.JPG",
+      "folder": "CityBond assets/Laboratory",
+      "originalWidth": 6016,
+      "originalHeight": 4016,
+      "width": 1200,
+      "height": 801,
+      "bytes": 57512,
+      "sha256": "de5ae24669535af7ff345453e2a90c083382d0081d86a5addddedba03986471c",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.infraLabPhoto5"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 83,
+      "path": "/assets/images/client/infrastructure/lab-deep-freezing-test.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1bavFz98sbQWDDuwvBDl_VRADHDnu9whJ/view",
+      "sourceName": "Deep Freezing Test.JPG",
+      "folder": "CityBond assets/Laboratory",
+      "originalWidth": 6016,
+      "originalHeight": 4016,
+      "width": 1200,
+      "height": 801,
+      "bytes": 71780,
+      "sha256": "3edaad0f0c54fb72f2d9366cd81f8e5128ba4ea98e8913f1c9b9197e14d40940",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.infraLabPhoto3"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 84,
+      "path": "/assets/images/client/infrastructure/lab-gloss-test.webp",
+      "sourceUrl": "https://drive.google.com/file/d/13pn1CvuMBRythZyWFMoXtWih5EC0vgvS/view",
+      "sourceName": "Gloss Test.JPG",
+      "folder": "CityBond assets/Laboratory",
+      "originalWidth": 6016,
+      "originalHeight": 4016,
+      "width": 1200,
+      "height": 801,
+      "bytes": 59300,
+      "sha256": "766b9ffa990d871981b3a2eecf77172216a1c0a75562a1225cac22e03d40e043",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.infraLabPhoto6"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 85,
+      "path": "/assets/images/client/infrastructure/lab-melt-flow-index-test.webp",
+      "sourceUrl": "https://drive.google.com/file/d/19LB0UeF9vd-pYE1w5TynX4cf_-M3HFLH/view",
+      "sourceName": "Melt Flow Index Test.JPG",
+      "folder": "CityBond assets/Laboratory",
+      "originalWidth": 4016,
+      "originalHeight": 6016,
+      "width": 1200,
+      "height": 800,
+      "bytes": 53352,
+      "sha256": "2f92d08d4aacc86bd18a1393b4d1fc1c31e1cd8392fab93d20359c55734cbcca",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.infraLabPhoto1"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 86,
+      "path": "/assets/images/client/infrastructure/lab-tensile-strength-test.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1ltXLnH-WuAz2lRHaPQhAaOWMz-IKIudv/view",
+      "sourceName": "Tensile Strength Test.JPG",
+      "folder": "CityBond assets/Laboratory",
+      "originalWidth": 6016,
+      "originalHeight": 4016,
+      "width": 1200,
+      "height": 801,
+      "bytes": 63664,
+      "sha256": "ccb90fa40b3b181266c4747915fea89bf6374b04fce14501d25d4dd96ebdb44f",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.infraLabPhoto2"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 87,
+      "path": "/assets/images/client/products/wooden-golden-campino.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1xqsJLP6nBkFl81auMTZk6yaHIkcODScq/view",
+      "sourceName": "CT 227 GOLDEN CAMPINO.png",
+      "folder": "(shared file)",
+      "originalWidth": 1080,
+      "originalHeight": 1080,
+      "width": 1080,
+      "height": 1080,
+      "bytes": 159774,
+      "sha256": "859f2233ceafe483b6a0a6b7b00b14cf6814e7b000e15dabc421fd5ceaf3e9ba",
+      "review": "Visually reviewed; client-supplied photograph (client review, December 2026).",
+      "usage": [
+        "ui.quizImage_warm",
+        "products.2.image"
+      ],
+      "alt": "Full name"
+    },
+    {
+      "index": 88,
+      "path": "/assets/images/client/shades/glossy-series/ct-129-glossy-ivory-white.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1E-shBjHQdN5W_OEjNLJSAIwxND6UFjk3/view",
+      "sourceName": "CT - 129 Glossy Ivory White.jpg",
+      "folder": "CityBond assets/SHADES/Glossy Series",
+      "originalWidth": 523,
+      "originalHeight": 440,
+      "width": 523,
+      "height": 440,
+      "bytes": 1912,
+      "sha256": "c94686132ff3c6b6dc1f1638bb9c7c847e69e7fc258d18589ac9420175b13054",
+      "review": "Visually reviewed; client-supplied shade swatch (client review, December 2026).",
+      "usage": [
+        "products.7.finishes.6.image"
+      ],
+      "alt": "CT-129 Glossy Ivory White"
+    },
+    {
+      "index": 89,
+      "path": "/assets/images/client/shades/metallic-series/ct-16-gate-grey.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1icg6_V1XzXdl1ufTnjyYpehl41nxpLSO/view",
+      "sourceName": "CT-16 Gate Grey.jpg",
+      "folder": "CityBond assets/SHADES/Metallic Series",
+      "originalWidth": 1011,
+      "originalHeight": 1169,
+      "width": 1011,
+      "height": 1169,
+      "bytes": 157472,
+      "sha256": "0ce9e352d7ead1dfd5babeaaf0d86c55c33d74696e886b2c17a1644231c8261f",
+      "review": "Visually reviewed; client-supplied shade swatch (client review, December 2026).",
+      "usage": [
+        "products.4.finishes.14.image"
+      ],
+      "alt": "Gate Grey"
+    },
+    {
+      "index": 90,
+      "path": "/assets/images/client/shades/metallic-series/ct-17-electrum-gold.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1ZuSuSBcXeVIaerBRYICDKd1S8ALA8_UD/view",
+      "sourceName": "CT-17 Electrum Gold.jpeg",
+      "folder": "CityBond assets/SHADES/Metallic Series",
+      "originalWidth": 1600,
+      "originalHeight": 1200,
+      "width": 1200,
+      "height": 900,
+      "bytes": 36030,
+      "sha256": "b07cd7eef123d64a6ff48a16c9546c84e490bce9c1c1ad8402a9b962daa539fb",
+      "review": "Visually reviewed; client-supplied shade swatch (client review, December 2026).",
+      "usage": [
+        "products.4.finishes.15.image"
+      ],
+      "alt": "Electrum Gold"
+    },
+    {
+      "index": 91,
+      "path": "/assets/images/client/shades/solid-series/ct-82-purple.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1tRvqwFP585rQJyN-U4sBfPfxVbD6uh3K/view",
+      "sourceName": "CT-82 Purple.jpg",
+      "folder": "CityBond assets/SHADES/Solid Series",
+      "originalWidth": 1544,
+      "originalHeight": 1263,
+      "width": 1200,
+      "height": 982,
+      "bytes": 6580,
+      "sha256": "92a21cc5f01817b5272f6ee9a95deba983a7737bd878dbb4d6d6a3a7985fd3ae",
+      "review": "Visually reviewed; client-supplied shade swatch (client review, December 2026).",
+      "usage": [
+        "products.6.finishes.23.image"
+      ],
+      "alt": "Purple"
+    },
+    {
+      "index": 92,
+      "path": "/assets/images/client/shades/solid-series/ct-88-king-red.webp",
+      "sourceUrl": "https://drive.google.com/file/d/11jT2mQEWkcF58giZAquEPFkv2loXTWRb/view",
+      "sourceName": "CT-88 King Red.jpg",
+      "folder": "CityBond assets/SHADES/Solid Series",
+      "originalWidth": 800,
+      "originalHeight": 800,
+      "width": 800,
+      "height": 800,
+      "bytes": 1226,
+      "sha256": "6d9fdc19858525fb616c8e27aed72c8acaca51c88b0f7e1e977e8e360287de39",
+      "review": "Visually reviewed; client-supplied shade swatch (client review, December 2026).",
+      "usage": [
+        "products.6.finishes.28.image"
+      ],
+      "alt": "King Red"
+    },
+    {
+      "index": 93,
+      "path": "/assets/images/client/shades/solid-series/ct-89-dark-grey.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1CueP2MYXzTKVEpfQRGtq1LjPa3jSe5J4/view",
+      "sourceName": "CT-89 Dark Grey.jpeg",
+      "folder": "CityBond assets/SHADES/Solid Series",
+      "originalWidth": 361,
+      "originalHeight": 341,
+      "width": 361,
+      "height": 341,
+      "bytes": 844,
+      "sha256": "e3a1e842460ab35c182993f1b729c9a9cb92d86604b6c15e649d6a78a49920ab",
+      "review": "Visually reviewed; client-supplied shade swatch (client review, December 2026).",
+      "usage": [
+        "products.6.finishes.29.image"
+      ],
+      "alt": "Dark Grey"
+    },
+    {
+      "index": 94,
+      "path": "/assets/images/client/shades/solid-series/ct-92-dholpur-beige.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1kIyZBqcFol9eVhHuvgvWEC2FVpTY5oYf/view",
+      "sourceName": "CT-92 Dholpur Beige.jpg",
+      "folder": "CityBond assets/SHADES/Solid Series",
+      "originalWidth": 952,
+      "originalHeight": 787,
+      "width": 952,
+      "height": 787,
+      "bytes": 3912,
+      "sha256": "9a0bc8a15118c89034baf0abb36bf00772e5869651f9367b07fb0d0a3edaad77",
+      "review": "Visually reviewed; client-supplied shade swatch (client review, December 2026).",
+      "usage": [
+        "products.6.finishes.30.image"
+      ],
+      "alt": "Dholpur Beige"
+    },
+    {
+      "index": 95,
+      "path": "/assets/images/client/shades/solid-series/ct-95-matt-black.webp",
+      "sourceUrl": "https://drive.google.com/file/d/17KIDBG002hW5k_Bz9ofnVbSApmr8NeUU/view",
+      "sourceName": "CT-95 Matt Black.jpg",
+      "folder": "CityBond assets/SHADES/Solid Series",
+      "originalWidth": 521,
+      "originalHeight": 438,
+      "width": 521,
+      "height": 438,
+      "bytes": 942,
+      "sha256": "34e4e57faa5477ba5df190a8af2e66f439c76a6b5d06bb9becb2533c206000c9",
+      "review": "Visually reviewed; client-supplied shade swatch (client review, December 2026).",
+      "usage": [
+        "products.6.finishes.31.image"
+      ],
+      "alt": "Matt Black"
     }
   ],
   "details": [

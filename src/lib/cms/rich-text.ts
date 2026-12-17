@@ -24,6 +24,8 @@ export function cleanArticleHtml(html: string): string {
           "/blog/3d-acp-sheet-exterior-india": "/blog/blog-3d-acp-sheet-exterior-india/",
           "/acp-sheet-design-catalogue-pdf-download": "/catalogue-download",
           "/hpl-acp-sheet-series": "/hpl-sheet",
+          // The 3D panels series is now the Urban Louvers Series at a new address.
+          "/3d-panels-series": "/urban-louvers-series",
           "/clients/Metacity/index.php": "/metacity/",
           "/blog/building-facade-trends-in-india-what-architects-are-choosing-in-2026": "/blog/modern-facade-design-resource-center/",
         };
