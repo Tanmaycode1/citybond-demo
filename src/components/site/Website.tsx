@@ -206,10 +206,27 @@ function Header() {
 }
 function Footer() {
   const c = useContent();
+  const u = c.ui;
   const groups = [...new Set(c.site.footerLinks.map(link => link.group || "Explore"))];
+  // Products column: the ranges named in the portal (footerProducts), in that order; hidden ranges drop out.
+  const ranges = (u.footerProducts || "").split("|").map(slug => c.products.find(p => p.slug === slug.trim())).filter(p => !!p);
+  const facts = (u.footerFacts || "").split("|").map(f => f.split("::").map(t => t.trim())).filter(f => f[0] && f[1]);
   return (
     <footer className="artistic-footer">
       <div className="wrap">
+      {/* Closing line and the three next steps, as outline pills. */}
+      <div className="footer-cta">
+        <div>
+          {u.footerEyebrow && <p className="footer-eyebrow">{u.footerEyebrow}</p>}
+          <h2>{u.footerTitle}{u.footerAccent && <><br /><em>{u.footerAccent}</em></>}</h2>
+        </div>
+        <div className="footer-cta-actions">
+          <Pill href="/contact" className="footer-pill is-primary">{u.footerCtaTalk}</Pill>
+          <Pill href="/samples" className="footer-pill">{u.footerCtaSamples}</Pill>
+          <Pill href="/network" className="footer-pill">{u.footerCtaDealer}</Pill>
+        </div>
+      </div>
+      {facts.length > 0 && <ul className="footer-facts">{facts.map(([value, label]) => <li key={label}><strong>{value}</strong><span>{label}</span></li>)}</ul>}
       <div className="footer-directory">
       <div className="footer-brand">
         <Link className="footer-wordmark" href="/" aria-label={c.site.name}>
@@ -221,33 +238,28 @@ function Footer() {
         <p>{c.site.footer}</p>
         {c.site.social.length > 0 && <div className="footer-social">{c.site.social.map(link => <a href={link.href} key={link.href}>{link.label}<Arrow /></a>)}</div>}
       </div>
-      <nav className="footer-navigation" aria-label={c.ui.footerNavigation}>
+      <nav className="footer-navigation" aria-label={u.footerNavigation}>
+        {ranges.length > 0 && <section>
+          <h3>{u.footerProductsTitle}</h3>
+          <ul>{ranges.map(p => <li key={p.slug}><Link href={`/products/${p.slug}`}>{p.name}</Link></li>)}
+            <li><Link href="/collections">{u.footerAllCollections}</Link></li></ul>
+        </section>}
         {groups.map(group => <section key={group}>
           <h3>{group}</h3>
           <ul>{c.site.footerLinks.filter(link => (link.group || "Explore") === group).map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>
         </section>)}
       </nav>
       <div className="footer-contact">
-        <h3>{c.ui.contact}</h3>
+        <h3>{u.contact}</h3>
         <a href={`mailto:${c.site.email}`}>{c.site.email}<Arrow /></a>
         <a href={`tel:${c.site.phone.replaceAll(" ", "")}`}>{c.site.phone}</a>
         <p>{c.site.address}</p>
       </div>
       </div>
-      <div className="footer-signature">
-        <svg className="footer-folds" viewBox="0 0 560 220" fill="none" aria-hidden="true" focusable="false">
-          <path d="M0 220 100 20 180 70 80 220Z" fill="#514d8a" />
-          <path d="m100 20 80 50 40 150H80Z" fill="#343064" />
-          <path d="M180 220 280 0 360 50 260 220Z" fill="#aaa7cd" />
-          <path d="m280 0 80 50 40 170H260Z" fill="#625d9d" />
-          <path d="M360 220 460 20 540 70 440 220Z" fill="#de201c" />
-          <path d="m460 20 80 50 20 150H440Z" fill="#971b27" />
-          <path d="m100 20 80 50M280 0l80 50m100-30 80 50" stroke="white" strokeOpacity=".35" />
-        </svg>
-      </div>
+      <div className="footer-mark" aria-hidden="true">{c.site.name}</div>
       <div className="footer-bottom">
         <span>
-          © {new Date().getFullYear()} {c.ui.copyright}
+          © {new Date().getFullYear()} {u.copyright}
         </span>
         <span>{c.site.tagline}</span>
       </div>
@@ -715,19 +727,27 @@ function ProjectSection({
             href={linkBelow ? undefined : "/projects"}
           />
         )}
-        {/* The latest three, as the same open cards as the Projects page. */}
-        <div className="projects-grid home-project-grid">
-          {c.projects.filter(p => !categories.length || categories.includes(p.category)).slice(0, 3).map((p, i) => <Link className="projects-card" href={`/projects/${p.slug}`} key={p.slug}>
-            <span className="projects-card-photo"><img src={p.image} alt={p.imageAlt} loading="lazy" /><span className="card-arrow"><CardArrow /></span>
-              <span className="home-project-overlay"><span className="home-project-num">{String(i + 1).padStart(2, "0")}</span><strong>{p.name}</strong><small>{projectMeta(p)}</small></span>
-            </span>
-            <span className="projects-card-text"><strong>{p.name}</strong><small>{projectMeta(p)}</small></span>
-          </Link>)}
-        </div>
+        {/* The latest six as a slow marquee (it pauses on hover or focus); the second copy only closes the loop. */}
+        <ProjectMarquee projects={c.projects.filter(p => !categories.length || categories.includes(p.category)).slice(0, 6)} />
         <div className="home-section-more"><Link className="company-leader-more" href="/projects">{c.ui.projectAll}<span className="card-arrow"><CardArrow /></span></Link></div>
       </div>
     </section>
   );
+}
+function ProjectMarquee({ projects }: { projects: SiteContent["projects"] }) {
+  const card = (p: SiteContent["projects"][number], i: number, copy: boolean) => <li key={p.slug}>
+    <Link className="projects-card" href={`/projects/${p.slug}`} tabIndex={copy ? -1 : undefined}>
+      <span className="projects-card-photo"><img src={p.image} alt={copy ? "" : p.imageAlt} loading="lazy" /><span className="card-arrow"><CardArrow /></span>
+        <span className="home-project-overlay"><span className="home-project-num">{String(i + 1).padStart(2, "0")}</span><strong>{p.name}</strong><small>{projectMeta(p)}</small></span>
+      </span>
+    </Link>
+  </li>;
+  return <div className="home-project-marquee">
+    <div className="home-project-track">
+      <ul>{projects.map((p, i) => card(p, i, false))}</ul>
+      {projects.length > 3 && <ul aria-hidden="true">{projects.map((p, i) => card(p, i, true))}</ul>}
+    </div>
+  </div>;
 }
 function ProjectCard({ p }: { p: SiteContent["projects"][number] }) {
   const c = useContent();
@@ -2126,13 +2146,13 @@ function numberedPoints(text: string) {
 function MagazineSections({ page }: { page: OriginalPage }) {
   const c = useContent();
   const phone = useNarrow("(max-width: 700px)");
-  const covers: { title: string; image: string; alt: string }[] = [];
+  const covers: { title: string; image: string; alt: string; href: string }[] = [];
   const points: ReturnType<typeof numberedPoints> = [];
   let issuesTitle = "", issuesText = "", expectTitle = "";
   for (const b of page.blocks) {
     if (b.text === "Buying Options") break; // the old site's sidebar headings follow; the request form replaces them
     const media = page.media.find(m => m.at === b.id)?.images[0];
-    if (b.type === "heading" && media) covers.push({ title: b.text, image: media.image, alt: media.imageAlt });
+    if (b.type === "heading" && media) covers.push({ title: b.text, image: media.image, alt: media.imageAlt, href: b.href || "" });
     else if (b.type === "heading") { if (!issuesTitle) issuesTitle = b.text; else expectTitle = b.text; }
     else if (/^\d+\.\s/.test(b.text)) points.push(...numberedPoints(b.text));
     else if (points.length) points[points.length - 1].extras.push(b.text); // "Homes: …" lines under "Benefits of ACP…"
@@ -2144,7 +2164,9 @@ function MagazineSections({ page }: { page: OriginalPage }) {
       {issuesText && <p className="magazine-sub">{issuesText}</p>}
       <ul className="magazine-covers">{covers.map(cover => <li key={cover.image}>
         <img src={cover.image} alt={cover.alt} loading="lazy" />
-        <div><strong>{cover.title}</strong><a href="#request">{c.ui.magazineRequestIssue}</a></div>
+        <div><strong>{cover.title}</strong>{cover.href
+          ? <a href={cover.href} target="_blank" rel="noopener noreferrer">{c.ui.magazineReadIssue}</a>
+          : <a href="#request">{c.ui.magazineRequestIssue}</a>}</div>
       </li>)}</ul>
     </div>
     <div className="magazine-points">

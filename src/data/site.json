@@ -3,7 +3,7 @@
   "routeRevision": 2,
   "navRevision": 4,
   "productRevision": 2,
-  "reviewRevision": 1,
+  "reviewRevision": 2,
   "originalPages": [
     {
       "route": "4mm-acp-sheet",
@@ -5619,6 +5619,28 @@
           "href": ""
         },
         {
+          "id": "review-magazine-2026-09",
+          "type": "heading",
+          "level": 4,
+          "text": "The Growth Magazine September 2026",
+          "ordered": false,
+          "items": [],
+          "rows": [],
+          "headerRows": 0,
+          "href": "https://drive.google.com/file/d/1rrDN2PKiC_e9gtBXos7VCi5zHwKwt2O9/view"
+        },
+        {
+          "id": "review-magazine-2025-10",
+          "type": "heading",
+          "level": 4,
+          "text": "The Growth Magazine Oct-Dec 2025",
+          "ordered": false,
+          "items": [],
+          "rows": [],
+          "headerRows": 0,
+          "href": "https://drive.google.com/file/d/1Eq_RpiqG-DlE1WFkw912JMGl5CCgCo9r/view"
+        },
+        {
           "id": "original-0003",
           "type": "heading",
           "level": 4,
@@ -5763,6 +5785,28 @@
         }
       ],
       "media": [
+        {
+          "at": "review-magazine-2026-09",
+          "place": "before",
+          "layout": "captioned",
+          "images": [
+            {
+              "image": "/assets/images/client/magazine/growth-magazine-sep-2026.webp",
+              "imageAlt": "The Growth Magazine September 2026 cover"
+            }
+          ]
+        },
+        {
+          "at": "review-magazine-2025-10",
+          "place": "before",
+          "layout": "captioned",
+          "images": [
+            {
+              "image": "/assets/images/client/magazine/growth-magazine-oct-dec-2025.webp",
+              "imageAlt": "The Growth Magazine October–December 2025 cover"
+            }
+          ]
+        },
         {
           "at": "original-0003",
           "place": "before",
@@ -21195,7 +21239,7 @@
               "Colour Code",
               "Colour Name",
               "Panel Length 2900 MM",
-              "Panel Length 960 MM",
+              "Panel Length 3960 MM",
               "J Trim Length 2900 MM",
               "H Trim Length 2900 MM",
               "Inner Corner 2900 MM",
@@ -21939,7 +21983,7 @@
           "id": "original-0111",
           "type": "paragraph",
           "level": 2,
-          "text": "Standard panel lengths are 2900 mm and 960 mm. Matching J-trims, H-trims, inner corners and outer corners are available in 2900 mm lengths across all seven colours, ensuring consistent finish detailing across every application.",
+          "text": "Standard panel lengths are 2900 mm and 3960 mm. Matching J-trims, H-trims, inner corners and outer corners are available in 2900 mm lengths across all seven colours, ensuring consistent finish detailing across every application.",
           "ordered": false,
           "items": [],
           "rows": [],
@@ -27700,6 +27744,16 @@
     "productsUsed": "Products used",
     "projectEnquiry": "Project enquiry",
     "footerNavigation": "Footer navigation",
+    "footerEyebrow": "Bonded by trust",
+    "footerTitle": "Let’s build something",
+    "footerAccent": "that lasts.",
+    "footerCtaTalk": "Let’s talk",
+    "footerCtaSamples": "Request samples",
+    "footerCtaDealer": "Find a dealer",
+    "footerFacts": "73+::Cities | 52,000+::Projects done | 30 Million+::Sq ft per year | 38+::In-house tests | 4,200+::Retail outlets",
+    "footerProductsTitle": "Products",
+    "footerProducts": "urban-louvers-series | acp-louvers | tarash-3d-panels | metacity | soffit-panels",
+    "footerAllCollections": "All collections",
     "visualizerEyebrow": "CityBond / Exterior visualizer",
     "visualizerTitle": "Your exterior. A new possibility.",
     "visualizerDescription": "Choose your finish, share your exterior and see your space take on a new character.",
@@ -27913,6 +27967,7 @@
     "networkPrevCity": "Previous city",
     "networkNextCity": "Next city",
     "magazineRequestIssue": "Request this issue",
+    "magazineReadIssue": "Read this issue",
     "resourcesMore": "More to explore",
     "resourcesAll": "All resources",
     "catalogueStatTestsValue": "38+",
@@ -34133,8 +34188,8 @@
     "scrollEyebrow": "01 / A different perspective",
     "scrollTitle": "More than a surface.",
     "scrollAccent": "A sense of place.",
-    "scrollImage": "/stock/scroll-panel-facade.webp",
-    "scrollImageAlt": "Facade of white and orange panels in a repeating rhythm",
+    "scrollImage": "/assets/images/client/home/sense-of-place.webp",
+    "scrollImageAlt": "Modern house in Noida with wood-finish and grey CityBond ACP balconies",
     "chapters": [
       {
         "title": "Start with a material.",
@@ -36566,7 +36621,7 @@
       "imageAlt": "CityBond Soffit Panels",
       "body": [
         "Seven finishes are listed, including Golden Oak, Nagpur Teak, Pure White, Rosewood, Slate Grey, Baltic Pine and Royal Teak.",
-        "Published panel lengths: 2,900 mm and 960 mm."
+        "Published panel lengths: 2,900 mm and 3,960 mm."
       ],
       "applications": [
         "Ceilings",
@@ -39068,8 +39123,8 @@
       "title": "Our Magazine",
       "type": "magazine",
       "description": "Are you planning to give your space a modern, world-class upgrade? Whether it's for your home or a commercial space such as offices, coworking areas, or large-scale commercial projects, choosing the right material is crucial. Our Quarterly Aluminium Composite Panels (ACP) Magazine is here to guide you through the process of making the best decisions for both interior and exterior designs.",
-      "image": "/stock/magazine-hero.webp",
-      "imageAlt": "Open architecture magazine beside succulents on a marble table",
+      "image": "/assets/images/client/magazine/growth-magazine-mockup.webp",
+      "imageAlt": "The Growth Magazine, October–December 2025, standing on a desk",
       "body": [
         "Explore product information and design inspiration. The official resource is available through CityBond’s request form."
       ],

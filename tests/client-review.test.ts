@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import seed from "../src/data/site.json";
 import { validateContent } from "../src/lib/cms/schema";
-import { applyClientReview, fixFigures } from "../src/lib/cms/client-review";
+import { applyClientReview, applyClientReview2, fixFigures } from "../src/lib/cms/client-review";
 
 const c = validateContent(seed);
 const text = JSON.stringify([c.originalPages, c.pages, c.blogs, c.ui, c.home]);
@@ -39,4 +39,37 @@ test("client images exist and the new shades show their real swatches", () => {
   assert.equal(solid.finishes.find(f => f.name === "Purple")!.hex, "#531853");
   assert.match(solid.finishes.find(f => f.name === "King Red")!.image, /ct-88-king-red\.webp$/);
   assert.equal(fixFigures("Delivered more than 38,729 Projects in last 8+ years"), "Delivered more than 52,000 Projects");
+});
+
+test("second review: soffit length, real project in the home story, magazine card and the two newest issues", () => {
+  const soffitText = JSON.stringify([c.originalPages, c.products, c.pages, c.seoPages]);
+  assert.ok(!/Panel Length 960 MM|and 960 mm|2,900 mm and 960 mm/i.test(soffitText));
+  assert.match(soffitText, /Panel Length 3960 MM/);
+  assert.match(c.home.scrollImage, /\/client\/home\/sense-of-place\.webp$/);
+  assert.match(c.resources.find(r => r.slug === "growth-magazine")!.image, /growth-magazine-mockup\.webp$/);
+  const magazine = c.originalPages.find(p => p.route === "resources/growth-magazine")!;
+  const covers = magazine.blocks.filter(b => magazine.media.some(m => m.at === b.id)).map(b => [b.text, b.href]);
+  assert.deepEqual(covers.slice(0, 2).map(([t]) => t), ["The Growth Magazine September 2026", "The Growth Magazine Oct-Dec 2025"]);
+  assert.ok(covers.slice(0, 2).every(([, href]) => /^https:\/\/drive\.google\.com\/file\/d\//.test(href)));
+  assert.equal(covers.length, 4);
+  for (const m of magazine.media) for (const i of m.images) assert.ok(fs.existsSync(`public${i.image}`), i.image);
+});
+
+test("second review runs once on stored content and keeps owner edits", () => {
+  const old = structuredClone(seed) as Record<string, any>;
+  old.reviewRevision = 1;
+  old.home.scrollImage = "/stock/scroll-panel-facade.webp";
+  const page = old.originalPages.find((p: any) => p.route === "resources/growth-magazine");
+  page.blocks = page.blocks.filter((b: any) => !String(b.id).startsWith("review-magazine"));
+  page.media = page.media.filter((m: any) => !String(m.at).startsWith("review-magazine"));
+  const mag = old.resources.find((r: any) => r.slug === "growth-magazine");
+  mag.image = "/assets/images/my-own-cover.webp";
+  const result = validateContent(old);
+  assert.equal(result.reviewRevision, 2);
+  assert.match(result.home.scrollImage, /sense-of-place/);
+  assert.equal(result.resources.find(r => r.slug === "growth-magazine")!.image, "/assets/images/my-own-cover.webp");
+  const after = result.originalPages.find(p => p.route === "resources/growth-magazine")!;
+  assert.equal(after.blocks.filter(b => b.id.startsWith("review-magazine")).length, 2);
+  // Running it again adds nothing.
+  assert.deepEqual(applyClientReview2(structuredClone(result) as never), structuredClone(result));
 });

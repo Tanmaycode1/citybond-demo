@@ -26,6 +26,10 @@ export const FIGURE_FIXES: [string, string][] = [
   ["Published annual installed capacity: 36 million square feet.", "Published annual output: 30 million+ square feet."],
   // An import left an HTML fragment in the Wooden series grade table.
   ["0.25 mm/td>", "0.25 mm"],
+  // Second review: the shorter soffit panel is 3960 mm long, not 960 mm.
+  ["Panel Length 960 MM", "Panel Length 3960 MM"],
+  ["panel lengths are 2900 mm and 960 mm", "panel lengths are 2900 mm and 3960 mm"],
+  ["panel lengths: 2,900 mm and 960 mm", "panel lengths: 2,900 mm and 3,960 mm"],
 ];
 export const fixFigures = (text: string) => FIGURE_FIXES.reduce((value, [from, to]) => value.replaceAll(from, to), text);
 const SKIP_KEYS = new Set(["slug", "href", "image", "src", "sourceUrl", "source", "path", "canonical", "route", "id", "at"]);
@@ -209,6 +213,50 @@ export function applyClientReview(input: Rec): Rec {
       return { ...page, media: next };
     }
     return page;
+  });
+  return raw;
+}
+
+// Second client review (December 2026, "New Website changes (1)"): a real CityBond project in the home scroll
+// story, the magazine mock-up on the Magazine card, the two newest Growth Magazine issues and the soffit length.
+// Like the first review, each change applies only while the stored value is still the earlier default.
+
+const SOFFIT_FIXES = FIGURE_FIXES.slice(-3);
+const fixSoffit = (text: string) => SOFFIT_FIXES.reduce((value, [from, to]) => value.replaceAll(from, to), text);
+function fixSoffitDeep<T>(value: T, key = ""): T {
+  if (typeof value === "string") return (SKIP_KEYS.has(key) ? value : fixSoffit(value)) as T;
+  if (Array.isArray(value)) return value.map(item => fixSoffitDeep(item, key)) as T;
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fixSoffitDeep(v, k)])) as T;
+  return value;
+}
+export const SCROLL_IMAGE: [string, string, string] = ["/stock/scroll-panel-facade.webp", `${C}/home/sense-of-place.webp`, "Modern house in Noida with wood-finish and grey CityBond ACP balconies"];
+const MAGAZINE_CARD: [string, string, string] = ["/stock/magazine-hero.webp", `${C}/magazine/growth-magazine-mockup.webp`, "The Growth Magazine, October–December 2025, standing on a desk"];
+/** The newest issues, newest first, shown before the 2024 issues. Each links to the issue on CityBond's Google Drive. */
+export const MAGAZINE_ISSUES = [
+  { id: "review-magazine-2026-09", text: "The Growth Magazine September 2026", href: "https://drive.google.com/file/d/1rrDN2PKiC_e9gtBXos7VCi5zHwKwt2O9/view", image: `${C}/magazine/growth-magazine-sep-2026.webp`, imageAlt: "The Growth Magazine September 2026 cover" },
+  { id: "review-magazine-2025-10", text: "The Growth Magazine Oct-Dec 2025", href: "https://drive.google.com/file/d/1Eq_RpiqG-DlE1WFkw912JMGl5CCgCo9r/view", image: `${C}/magazine/growth-magazine-oct-dec-2025.webp`, imageAlt: "The Growth Magazine October–December 2025 cover" },
+];
+
+export function applyClientReview2(input: Rec): Rec {
+  const raw: Rec = { ...input };
+  for (const key of ["originalPages", "pages", "blogs", "seoPages", "products"] as const)
+    if (Array.isArray(raw[key])) raw[key] = fixSoffitDeep(raw[key]);
+  if (isRec(raw.home) && raw.home.scrollImage === SCROLL_IMAGE[0])
+    raw.home = { ...raw.home, scrollImage: SCROLL_IMAGE[1], scrollImageAlt: SCROLL_IMAGE[2] };
+  raw.resources = swapImages(raw.resources, { "growth-magazine": MAGAZINE_CARD });
+  if (Array.isArray(raw.originalPages)) raw.originalPages = list(raw.originalPages).map(page => {
+    if (page.route !== "resources/growth-magazine") return page;
+    const blocks = list(page.blocks), media = list(page.media);
+    const first = blocks.findIndex(b => b.type === "heading" && media.some(m => m.at === b.id)); // the first issue cover
+    const missing = MAGAZINE_ISSUES.filter(issue => !blocks.some(b => b.id === issue.id));
+    if (first < 0 || !missing.length) return page;
+    const level = blocks[first].level ?? 4;
+    const added = missing.map(issue => ({ id: issue.id, type: "heading", level, text: issue.text, ordered: false, items: [], rows: [], headerRows: 0, href: issue.href }));
+    return {
+      ...page,
+      blocks: [...blocks.slice(0, first), ...added, ...blocks.slice(first)],
+      media: [...missing.map(issue => ({ at: issue.id, place: "before", layout: "captioned", images: [{ image: issue.image, imageAlt: issue.imageAlt }] })), ...media],
+    };
   });
   return raw;
 }

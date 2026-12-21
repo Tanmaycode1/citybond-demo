@@ -1507,6 +1507,78 @@
         "products.6.finishes.31.image"
       ],
       "alt": "Matt Black"
+    },
+    {
+      "index": 96,
+      "path": "/assets/images/client/home/sense-of-place.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1fiezjYsi1Hvo1FG7z32AJs-r1ap3iQrC/view",
+      "sourceName": "Noida 5000 Sqft.png",
+      "folder": "CityBond assets/Projects/Exterior Facade",
+      "originalWidth": 1023,
+      "originalHeight": 1537,
+      "width": 1023,
+      "height": 682,
+      "bytes": 84696,
+      "sha256": "de92bea893c3a6b361fc8ced28139761fc80128a545e01a98046d4ede354ac6d",
+      "review": "Visually reviewed; client-supplied (second client review, December 2026).",
+      "usage": [
+        "home.scrollImage"
+      ],
+      "alt": "Modern house in Noida with wood-finish and grey CityBond ACP balconies"
+    },
+    {
+      "index": 97,
+      "path": "/assets/images/client/magazine/growth-magazine-mockup.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1kOEPB7-Wo915ZTv5ca1Vbt9wep_6CsVz/view",
+      "sourceName": "Growth Magazine mock-up",
+      "folder": "CityBond assets",
+      "originalWidth": 1024,
+      "originalHeight": 1024,
+      "width": 1024,
+      "height": 1024,
+      "bytes": 58958,
+      "sha256": "13091299f5382d3ec1c3e7eaff3c255718825ba1fd315e1ad2bf801797611d4d",
+      "review": "Visually reviewed; client-supplied (second client review, December 2026).",
+      "usage": [
+        "resources.growth-magazine.image"
+      ],
+      "alt": "The Growth Magazine, October–December 2025, standing on a desk"
+    },
+    {
+      "index": 98,
+      "path": "/assets/images/client/magazine/growth-magazine-oct-dec-2025.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1Eq_RpiqG-DlE1WFkw912JMGl5CCgCo9r/view",
+      "sourceName": "The Growth Magazine October–December 2025 (PDF, cover page)",
+      "folder": "CityBond assets",
+      "originalWidth": 595,
+      "originalHeight": 842,
+      "width": 900,
+      "height": 1273,
+      "bytes": 113730,
+      "sha256": "0797b160f5276eddce74b6f7b8acfdecd39b6b3d919da2c001a2a564ec801c50",
+      "review": "Visually reviewed; client-supplied (second client review, December 2026).",
+      "usage": [
+        "originalPages.resources/growth-magazine.media"
+      ],
+      "alt": "The Growth Magazine October–December 2025 cover"
+    },
+    {
+      "index": 99,
+      "path": "/assets/images/client/magazine/growth-magazine-sep-2026.webp",
+      "sourceUrl": "https://drive.google.com/file/d/1rrDN2PKiC_e9gtBXos7VCi5zHwKwt2O9/view",
+      "sourceName": "The Growth Magazine September 2026 (PDF, cover page)",
+      "folder": "CityBond assets",
+      "originalWidth": 595,
+      "originalHeight": 842,
+      "width": 900,
+      "height": 1273,
+      "bytes": 58488,
+      "sha256": "b55253948f0a3ccc5e953ce98375d48629062f62b4fde1a10b458d3f96b9102a",
+      "review": "Visually reviewed; client-supplied (second client review, December 2026).",
+      "usage": [
+        "originalPages.resources/growth-magazine.media"
+      ],
+      "alt": "The Growth Magazine September 2026 cover"
     }
   ],
   "details": [

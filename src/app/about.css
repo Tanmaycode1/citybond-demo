@@ -125,8 +125,9 @@
 .about-ticker:hover .about-ticker-track { animation-play-state: paused; }
 .about-ticker ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
 .about-ticker li { display: flex; align-items: center; gap: 18px; padding: 26px 36px; }
-.about-ticker img { height: 58px; width: auto; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .3s ease, opacity .3s ease; }
-.about-ticker li:hover img { filter: none; opacity: 1; }
+/* Certifying bodies show in their own colours (client review). */
+.about-ticker img { height: 58px; width: auto; object-fit: contain; transition: transform .3s ease; }
+.about-ticker li:hover img { transform: scale(1.05); }
 .about-ticker span { font-family: var(--font-heading); font-size: 26px; line-height: 1; letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; color: var(--brand-navy); }
 @keyframes about-ticker { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {

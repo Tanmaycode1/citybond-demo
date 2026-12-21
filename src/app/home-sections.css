@@ -244,3 +244,27 @@
 .site-shell .home-certified .home-certified-ticker { min-width: 0; margin-top: 0; }
 @media (max-width: 1000px) { .site-shell .home-certified .home-certified-ticker { grid-column: 1 / -1; grid-row: 2; } }
 @media (max-width: 760px) { .site-shell .home-certified .home-certified-ticker { grid-row: auto; } }
+
+/* Latest projects: six cards drifting left in a loop (client review). Hover or keyboard focus pauses it; with
+   reduced motion it becomes a row you can scroll sideways. */
+.home-project-marquee { overflow: hidden; margin-top: 28px; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.home-projects .home-project-marquee { margin-top: 0; }
+.home-project-track { display: flex; width: max-content; animation: home-project-marquee 48s linear infinite; }
+.home-project-marquee:hover .home-project-track, .home-project-marquee:focus-within .home-project-track { animation-play-state: paused; }
+.home-project-track ul { display: flex; flex: none; gap: 20px; margin: 0; padding: 0 20px 0 0; list-style: none; }
+.home-project-track li { flex: none; width: clamp(260px, 26vw, 380px); }
+.home-project-track .projects-card { display: block; }
+.home-project-track .projects-card-photo { aspect-ratio: 1; border-radius: 18px; }
+.home-project-track .card-arrow { top: 16px; right: 16px; bottom: auto; }
+@media (hover: hover) { .home-project-track .projects-card .card-arrow { opacity: 0; } .home-project-track .projects-card:hover .card-arrow { opacity: 1; } }
+@keyframes home-project-marquee { to { transform: translateX(-50%); } }
+@media (max-width: 700px) {
+  .home-project-track { animation-duration: 36s; }
+  .home-project-track li { width: 72vw; }
+  .home-project-overlay strong { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-project-marquee { overflow-x: auto; mask-image: none; scrollbar-width: none; }
+  .home-project-track { animation: none; }
+  .home-project-track ul[aria-hidden] { display: none; }
+}
