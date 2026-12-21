@@ -35667,7 +35667,7 @@
           "title": "Real depth, built in",
           "text": "Most \"3D\" panels in the market are shallow embossing dressed up in marketing language. Tarash is engineered with real depth.\n\nIt is CityBond's answer to a market asking for more than flat colour: dimension, texture and a facade that changes character with the sun. Tarash is made at our own manufacturing base, on the same quality system that backs every CityBond panel.",
           "image": "/assets/images/products/tarash/tarash-panels.webp",
-          "imageAlt": "Tarash sample panels in burgundy, red, lime and navy, each carved with a different pattern"
+          "imageAlt": "Tarash sample panels in burgundy, red, green, lime and navy, each carved with a different pattern"
         }
       ],
       "features": {
@@ -35703,6 +35703,7 @@
             "image": "/assets/images/products/tarash/tcb-001-block-panel.webp",
             "imageAlt": "Tarash Block panel in slate grey: staggered bevelled blocks",
             "facadeImage": "/assets/images/products/tarash/tcb-001-block-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-001-block-sheet.webp",
             "facadeImageAlt": "Render of a five-storey office with a taupe Block-pattern facade",
             "drawing": "",
             "details": [
@@ -35731,6 +35732,7 @@
             "image": "/assets/images/products/tarash/tcb-002-sail-panel.webp",
             "imageAlt": "Tarash Sail panel in ocean green: tall triangular facets",
             "facadeImage": "/assets/images/products/tarash/tcb-002-sail-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-002-sail-sheet.webp",
             "facadeImageAlt": "Render of a stone-coloured building with a lit Sail-pattern facade",
             "drawing": "",
             "details": [
@@ -35759,6 +35761,7 @@
             "image": "/assets/images/products/tarash/tcb-003-quilt-panel.webp",
             "imageAlt": "Tarash Quilt panel in navy blue: raised diamond cushions",
             "facadeImage": "/assets/images/products/tarash/tcb-003-quilt-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-003-quilt-sheet.webp",
             "facadeImageAlt": "Render of a long commercial building with a magenta Quilt-pattern facade at dusk",
             "drawing": "",
             "details": [
@@ -35787,6 +35790,7 @@
             "image": "/assets/images/products/tarash/tcb-004-arrow-panel.webp",
             "imageAlt": "Tarash Arrow panel in sunny yellow: interlocking triangular arrows",
             "facadeImage": "/assets/images/products/tarash/tcb-004-arrow-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-004-arrow-sheet.webp",
             "facadeImageAlt": "Render of a building entrance with a terracotta Arrow-pattern feature panel",
             "drawing": "",
             "details": [
@@ -35815,6 +35819,7 @@
             "image": "/assets/images/products/tarash/tcb-005-prism-panel.webp",
             "imageAlt": "Tarash Prism panel in burgundy: star-shaped pyramid facets",
             "facadeImage": "/assets/images/products/tarash/tcb-005-prism-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-005-prism-sheet.webp",
             "facadeImageAlt": "Render of a tall entrance block with a dark brown Prism-pattern wall",
             "drawing": "",
             "details": [
@@ -35843,6 +35848,7 @@
             "image": "/assets/images/products/tarash/tcb-006-compass-panel.webp",
             "imageAlt": "Tarash Compass panel in red: nested diamond points",
             "facadeImage": "/assets/images/products/tarash/tcb-006-compass-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-006-compass-sheet.webp",
             "facadeImageAlt": "Render of a dark building with Compass-pattern panels on either side of a glazed entrance",
             "drawing": "",
             "details": [
@@ -35871,6 +35877,7 @@
             "image": "/assets/images/products/tarash/tcb-007-kite-panel.webp",
             "imageAlt": "Tarash Kite panel in terracotta: large crossing kite facets",
             "facadeImage": "/assets/images/products/tarash/tcb-007-kite-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-007-kite-sheet.webp",
             "facadeImageAlt": "Render of a stone-framed building with a grey Kite-pattern central facade",
             "drawing": "",
             "details": [
@@ -35899,6 +35906,7 @@
             "image": "/assets/images/products/tarash/tcb-008-hex-panel.webp",
             "imageAlt": "Tarash Hex panel in snow white: six-pointed star facets",
             "facadeImage": "/assets/images/products/tarash/tcb-008-hex-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-008-hex-sheet.webp",
             "facadeImageAlt": "Render of a villa with gold Hex-pattern panels on two towers",
             "drawing": "",
             "details": [
@@ -35927,6 +35935,7 @@
             "image": "/assets/images/products/tarash/tcb-009-delta-panel.webp",
             "imageAlt": "Tarash Delta panel in metallic copper: large triangular facets",
             "facadeImage": "/assets/images/products/tarash/tcb-009-delta-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-009-delta-sheet.webp",
             "facadeImageAlt": "Render of a hotel entrance with a lilac-silver Delta-pattern feature wall",
             "drawing": "",
             "details": [
@@ -35955,6 +35964,7 @@
             "image": "/assets/images/products/tarash/tcb-010-nova-panel.webp",
             "imageAlt": "Tarash Nova panel in metallic coffee: four-point star facets",
             "facadeImage": "/assets/images/products/tarash/tcb-010-nova-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-010-nova-sheet.webp",
             "facadeImageAlt": "Render of a long stone-clad building with Nova-pattern panels between the bays",
             "drawing": "",
             "details": [
@@ -35983,6 +35993,7 @@
             "image": "/assets/images/products/tarash/tcb-011-tilt-panel.webp",
             "imageAlt": "Tarash Tilt panel in electrum gold: rows of tilted square tiles",
             "facadeImage": "/assets/images/products/tarash/tcb-011-tilt-facade.webp",
+            "sheetImage": "/assets/images/products/tarash/tcb-011-tilt-sheet.webp",
             "facadeImageAlt": "Render of a modern building with a dark Tilt-pattern facade panel",
             "drawing": "",
             "details": [
@@ -36012,6 +36023,7 @@
         "items": [
           {
             "title": "Lamio",
+            "image": "/assets/images/products/lamio/LM-115%20DECAYED%20ROCK.webp",
             "text": "",
             "href": "/lamio-series",
             "items": [
@@ -36023,6 +36035,7 @@
           },
           {
             "title": "Urban Louvers",
+            "image": "/assets/images/products/hpl/CT-294%20Premium%20Teak.webp",
             "text": "",
             "href": "/urban-louvers-series",
             "items": [
@@ -36034,6 +36047,7 @@
           },
           {
             "title": "Exclusive",
+            "image": "/assets/images/products/exclusive/CT-278%20CORTEN%20STEEL.webp",
             "text": "",
             "href": "/exclusive-series",
             "items": [
@@ -36049,6 +36063,7 @@
           },
           {
             "title": "Marble",
+            "image": "/assets/images/products/marble/CT-354%20Satvario.webp",
             "text": "",
             "href": "/marble-series",
             "items": [
@@ -36059,6 +36074,7 @@
           },
           {
             "title": "Wooden",
+            "image": "/assets/images/products/wooden/CT-219%20Santosa.webp",
             "text": "",
             "href": "/wooden-series",
             "items": [
@@ -36081,6 +36097,7 @@
           },
           {
             "title": "Satin",
+            "image": "/assets/images/products/satin/CT-286%20Terracotta.jpg",
             "text": "",
             "href": "/satin-series",
             "items": [
@@ -36092,6 +36109,7 @@
           },
           {
             "title": "Gloss",
+            "image": "/assets/images/products/gloss/CT%20-%20125%20Glossy%20Red.webp",
             "text": "",
             "href": "/gloss-series",
             "items": [
@@ -36105,6 +36123,7 @@
           },
           {
             "title": "Solid",
+            "image": "/assets/images/products/solid/CT-53%20Navy%20Blue.webp",
             "text": "",
             "href": "/solid-series",
             "items": [
@@ -36137,6 +36156,7 @@
           },
           {
             "title": "Metallic",
+            "image": "/assets/images/products/metallic/CT-08%20Metallic%20Copper.webp",
             "text": "",
             "href": "/metallic-series",
             "items": [
@@ -36155,6 +36175,7 @@
           },
           {
             "title": "Sparkle",
+            "image": "/assets/images/products/sparkle/CT-401%20Sparkle%20Black.webp",
             "text": "",
             "href": "/sparkle-series",
             "items": [
@@ -36172,24 +36193,29 @@
           {
             "title": "Tray system",
             "href": "",
-            "text": "For Block, Sail, Quilt, Prism, Compass, Kite, Delta, Nova and Tilt. Panels are formed into trays from 3 mm ACP and hung on aluminium profiles, with vertical brackets at 610 mm.",
+            "text": "Panels are folded into trays from 3 mm ACP and hung on aluminium profiles, with brackets every 610 mm.",
             "items": [
               "Tray made from 3 mm ACP",
               "Aluminium omega profile",
-              "Aluminium male and female profiles",
-              "Aluminium L-cleat, pop rivet and HSS star screw",
-              "Double-T bracket and anchor bolt",
-              "Hilti frame anchor"
+              "Aluminium female profile",
+              "Aluminium male profile",
+              "Pop rivet",
+              "Aluminium L-cleat",
+              "HSS star screw",
+              "Hilti frame anchor",
+              "Double-T bracket",
+              "Anchor bolt"
             ]
           },
           {
             "title": "Frame system",
             "href": "",
-            "text": "For Arrow and Hex. Panels are fixed to 50 × 25 mm aluminium framing anchored to the wall, at 203 mm and 406 mm spacing.",
+            "text": "Panels are fixed to 50 × 25 mm aluminium framing anchored to the wall, at 203 mm and 406 mm spacing.",
             "items": [
               "50 × 25 mm aluminium framing",
+              "Pop rivet",
               "Aluminium L-cleat",
-              "Pop rivet and HSS star screw",
+              "HSS star screw",
               "Hilti frame anchor"
             ]
           }
@@ -36198,6 +36224,8 @@
       "uses": {
         "title": "Where it works",
         "text": "",
+        "image": "/assets/images/products/tarash/tarash-installers.webp",
+        "imageAlt": "Pencil sketch of two installers fixing panels to a wall frame",
         "items": [
           {
             "title": "Facades & cladding",
@@ -36205,8 +36233,8 @@
             "href": "/exterior-facade",
             "items": [
               "Building facades",
-              "Rainscreen cladding systems",
-              "High-rise exteriors"
+              "rainscreen cladding systems",
+              "high-rise exteriors"
             ]
           },
           {
@@ -36215,11 +36243,11 @@
             "href": "",
             "items": [
               "Canopies",
-              "Fascias",
-              "Parapets",
-              "Cornices",
-              "Sunshades",
-              "Spandrel panels"
+              "fascias",
+              "parapets",
+              "cornices",
+              "sunshades",
+              "spandrel panels"
             ]
           },
           {
@@ -36228,8 +36256,8 @@
             "href": "",
             "items": [
               "Building entrances",
-              "Porticos",
-              "Corporate and retail store frontage"
+              "porticos",
+              "corporate and retail store frontage"
             ]
           },
           {
@@ -36238,8 +36266,8 @@
             "href": "/interior-design",
             "items": [
               "Lobby and reception feature walls",
-              "Hotel and retail interiors",
-              "Showroom walls"
+              "hotel and retail interiors",
+              "showroom walls"
             ]
           },
           {
@@ -36248,8 +36276,8 @@
             "href": "",
             "items": [
               "Interior partitions",
-              "Column covers",
-              "False ceilings"
+              "column covers",
+              "false ceilings"
             ]
           },
           {
@@ -36258,8 +36286,8 @@
             "href": "/brand-identity",
             "items": [
               "Branded surfaces",
-              "Expo and exhibition stands",
-              "Illuminated signage panels"
+              "expo and exhibition stands",
+              "illuminated signage panels"
             ]
           }
         ]
@@ -36413,6 +36441,7 @@
             "image": "/assets/images/products/acp-louvers/cbl-3200-living-room.webp",
             "imageAlt": "Living room feature wall in a grey stone-look 32 mm louver profile",
             "facadeImage": "",
+            "sheetImage": "",
             "facadeImageAlt": "",
             "drawing": "rib",
             "details": [
@@ -36441,6 +36470,7 @@
             "image": "/assets/images/products/acp-louvers/cbl-5500-lobby.webp",
             "imageAlt": "Double-height lobby wall in woodgrain and charcoal 55 mm louvers",
             "facadeImage": "",
+            "sheetImage": "",
             "facadeImageAlt": "",
             "drawing": "rib",
             "details": [
@@ -36469,6 +36499,7 @@
             "image": "/assets/images/products/acp-louvers/cbl-pyramid-stair.webp",
             "imageAlt": "Stair wall clad in beige triangular louvers catching sunlight and shadow",
             "facadeImage": "",
+            "sheetImage": "",
             "facadeImageAlt": "",
             "drawing": "pyramid",
             "details": [
@@ -36497,6 +36528,7 @@
             "image": "/assets/images/products/acp-louvers/fin-louvers-facade.webp",
             "imageAlt": "Villa facade screened with vertical woodgrain fin louvers",
             "facadeImage": "",
+            "sheetImage": "",
             "facadeImageAlt": "",
             "drawing": "fin",
             "details": [

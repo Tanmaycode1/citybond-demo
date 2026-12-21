@@ -1549,7 +1549,7 @@ function ProfileDrawing({ kind, details, title }: { kind: "rib" | "pyramid" | "f
   }
   return <svg className="profile-drawing" viewBox={`0 0 ${w} ${h}`} style={{ "--profile-text": `${Math.max(6, w / 22)}px` } as CSSProperties} role="img" aria-label={`${title} section drawing, dimensions in millimetres`}>{body}</svg>;
 }
-/** Ranges with their own catalogue (Tarash 3D Panels): every section comes from the product's
+/** Owner-made ranges with catalogue sections: every section comes from the product's
  *  editable fields in the portal and shows only when filled in. Built from the existing product-page parts. */
 function CatalogueDetail({ p }: { p: Product }) {
   const c = useContent();
@@ -1684,7 +1684,7 @@ function CatalogueDetail({ p }: { p: Product }) {
     <ContactSection />
   </div>;
 }
-/** Line icons for the louver features and uses, picked by the words in the owner's own titles. */
+/** Line icons for catalogue features and uses, picked by the words in the owner's own titles. */
 const LOUVER_ICONS: [RegExp, string][] = [
   [/weather|climate|uv/i, "M7 14a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 18 7.6a3.3 3.3 0 0 1-.6 6.4M8 18l-1 2.5M12.5 16l-1.5 4M17 18l-1 2.5"],
   [/termite|moisture/i, "M12 3 5 5.5V11c0 4.6 3 8 7 10 4-2 7-5.4 7-10V5.5ZM12 8.5s-2.6 2.9-2.6 4.6a2.6 2.6 0 0 0 5.2 0c0-1.7-2.6-4.6-2.6-4.6Z"],
@@ -1702,6 +1702,12 @@ const LOUVER_ICONS: [RegExp, string][] = [
   [/store|shop|showroom/i, "M4 11v10h16V11M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM9.5 21v-6h5v6"],
   [/pergola|canop/i, "M2.5 9 12 4l9.5 5ZM5 9v12M19 9v12M5 12.5h14M2.5 21h19"],
   [/stair/i, "M3 20.5h4.5V16H12v-4.5h4.5V7H21M3 14 14.5 3.5"],
+  [/cladding/i, "M4 3.5h16v17H4zM4 12h16M12 3.5v17M4 3.5 12 12l8-8.5M4 20.5 12 12l8 8.5"],
+  [/building element|canopy|parapet/i, "M3 4h18v3.5H3zM5 7.5V10h14V7.5M7 10v10.5M10 10v10.5M14 10v10.5M17 10v10.5M4 20.5h16"],
+  [/entrance|frontage/i, "M3 21h18M5 21V4h14v17M8.5 21V9h7v12M12 9v12M10.3 15v1.5M13.7 15v1.5M8.5 6.5h7"],
+  [/fit-?out|partition/i, "M3 4h18M3 20.5h18M5 4v16.5M13 4v16.5M13 7l6 2v11.5M8 4v3.5M6.5 7.5h3l1 2.5h-5zM16.8 14.5v1.5"],
+  [/interior/i, "M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2.5h10V13a2 2 0 0 1 4 0v6H3zM5.5 19v2M18.5 19v2"],
+  [/sign|brand/i, "M3 4h18v10H3zM8 14v7M16 14v7M6 21h4M14 21h4M7 11.5l2.3-5 2.3 5M7.8 9.8h3M14.5 7.5h3.5M14.5 10.5h3.5"],
   [/villa|house|home|facade/i, "M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6"],
 ];
 function LouverIcon({ title }: { title: string }) {
@@ -1796,6 +1802,188 @@ function LouverDetail({ p }: { p: Product }) {
         </div>
       </div>
       <figure><img src={p.visualiser.image} alt={p.visualiser.imageAlt} loading="lazy" />{p.visualiser.note && <figcaption>{p.visualiser.note}</figcaption>}</figure>
+    </section>}
+
+    <section className="wrap product-block louver-next">
+      <div><h2>{p.cta?.title || u.sample}</h2>{p.cta?.text && <p>{p.cta.text}</p>}{actions}</div>
+      {related.length > 0 && <div>
+        <h3>{u.relatedRanges || "Related ranges"}</h3>
+        <ul>{related.map(r => <li key={r.slug}><Link href={canonicalPath(`products/${r.slug}`)}><strong>{r.name}</strong><span className="card-arrow"><CardArrow /></span></Link></li>)}</ul>
+      </div>}
+    </section>
+    <ContactSection />
+  </div>;
+}
+/** Where each part sits in the catalogue's wall section: words in the part's name, the pin's place, and what it points at. */
+const FIXING_PARTS: [RegExp, [number, number], [number, number]][] = [
+  [/tray/i, [18, 62], [64, 62]],
+  [/rivet/i, [18, 156], [138, 201]],
+  [/cleat/i, [18, 208], [130, 209]],
+  [/screw/i, [18, 262], [154, 223]],
+  [/omega|framing/i, [398, 62], [162, 80]],
+  [/female/i, [398, 128], [166, 198]],
+  [/\bmale/i, [398, 186], [166, 212]],
+  [/frame anchor/i, [398, 290], [252, 321]],
+  [/bracket/i, [398, 344], [208, 340]],
+  [/bolt/i, [398, 398], [164, 349]],
+];
+
+/** The catalogue's vertical wall section for the tray and frame systems, with pins numbered like the parts list. */
+function FixingDrawing({ title, parts }: { title: string; parts: string[] }) {
+  const tray = /tray/i.test(title);
+  if (!tray && !/frame/i.test(title)) return null;
+  const half = tray ? "305" : "203";
+  const pins = parts.flatMap((part, i) => { const at = FIXING_PARTS.find(([words]) => words.test(part)); return at ? [{ n: i + 1, at: at[1], to: at[2] }] : []; });
+  return <svg className="fixing-drawing" viewBox="0 0 416 424" role="img" aria-label={`${title}: section through the wall, brackets and panel, with ${half} mm between fixings`}>
+    <defs><pattern id={`hatch-${half}`} width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><path d="M0 0V12" className="fixing-hatch" /></pattern></defs>
+    <rect x="236" y="8" width="84" height="408" fill={`url(#hatch-${half})`} />
+    <path className="fixing-line" d="M236 8H320V416H236ZM170 8H236M170 416H236M150 8H170V416H150Z" />
+    {[57, 329].map(y => <rect className="fixing-metal" key={y} x="170" y={y} width="66" height="36" />)}
+    <path className="fixing-panel" d="M60 40H126V384H60Z" />
+    <path className="fixing-line" d="M126 40H150V206H126ZM126 212H150V384H126Z" />
+    <path className="fixing-metal" d="M150 193H170V204H150ZM150 206H170V218H150Z" />
+    <path className="fixing-metal" d="M126 206H150V212H126Z" />
+    {[50, 201, 218, 374].map(y => <circle className="fixing-line" key={y} cx="138" cy={y} r="3.5" />)}
+    <path className="fixing-screw" d="M148 223H174M148 75H174M148 347H174M230 50H254M230 101H254M230 321H254M230 373H254" />
+    <path className="fixing-size" d="M46 40V198M46 220V384M41 40H51M41 198H51M41 220H51M41 384H51" />
+    {[112, 318].map(y => <text className="fixing-mm" key={y} transform={`translate(38 ${y}) rotate(-90)`}>{half} mm</text>)}
+    {pins.map(({ n, at, to }) => <g key={n}>
+      <path className="fixing-lead-halo" d={`M${at} L${to}`} /><path className="fixing-lead" d={`M${at} L${to}`} /><circle className="fixing-dot" cx={to[0]} cy={to[1]} r="3" />
+      <circle className="fixing-pin" cx={at[0]} cy={at[1]} r="14" /><text className="fixing-n" x={at[0]} y={at[1] + 6}>{n}</text>
+    </g>)}
+  </svg>;
+}
+
+/** Carved panel ranges with facade renders (Tarash), laid out like the client's catalogue: a navy cover, loose samples
+ *  on white, the specification around rings, each design as a sheet beside its building, and the fixing systems as numbered wall sections.
+ *  Same editable product fields as CatalogueDetail; each section shows only when filled in. */
+function PanelDetail({ p }: { p: Product }) {
+  const c = useContent();
+  const u = c.ui;
+  const [design, setDesign] = useState(0);
+  const sampleHref = `/samples?product=${encodeURIComponent(p.slug)}`, supportHref = `/contact?product=${encodeURIComponent(p.slug)}`;
+  const head = (s: { title: string; text?: string }) => <div className="product-block-head"><h2>{s.title}</h2>{s.text && <p>{s.text}</p>}</div>;
+  const actions = <div className="product-hero-actions">
+    <Link className="company-leader-more product-cta" href={sampleHref}>{u.sample}<span className="card-arrow"><CardArrow /></span></Link>
+    <Link className="product-text-link" href={supportHref}>{u.technical}<span aria-hidden="true">→</span></Link>
+  </div>;
+  const paras = (text = "") => text.split(/\n{2,}/).filter(Boolean).map(t => <p key={t}>{t}</p>);
+  const designs = p.designs?.items || [];
+  const current = designs[design];
+  const [core, ...specs] = p.specs;
+  const half = Math.ceil(specs.length / 2);
+  const specList = (items: typeof specs) => <dl>{items.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>;
+  const related = (p.related || []).map(slug => c.products.find(x => x.slug === slug)).filter((x): x is Product => !!x);
+  /** The swatch for a shade such as "CT-53 Navy Blue", found by its code among the published finishes. */
+  const swatch = (shade: string) => {
+    const code = shade.match(/^[A-Z]{2}-\d+/)?.[0];
+    if (!code) return null;
+    const has = new RegExp(`${code}(?!\\d)`, "i");
+    const finishes = c.products.flatMap(x => x.finishes);
+    return finishes.find(f => has.test(f.name) || has.test(f.image)) || finishes.find(f => f.name === shade.slice(code.length + 1));
+  };
+  return <div className="product-template product-page soffit-page metacity-page catalogue-page panel-page">
+    <section className="panel-hero">
+      <div className="wrap">
+        <div>
+          <p className="eyebrow"><Link href="/products">{u.productsCrumb}</Link> / {p.category} / {p.collection}</p>
+          <h1>{p.name}</h1>
+          {p.tagline && <p className="catalogue-tagline">{p.tagline}</p>}
+          <p className="about-intro">{p.description}</p>
+          {actions}
+        </div>
+      </div>
+      <img className="panel-hero-photo" src={p.image} alt={p.imageAlt} fetchPriority="high" />
+    </section>
+
+    {p.story?.map(s => s.image
+      ? <section className="wrap product-block panel-samples" key={s.title}>
+        <img src={s.image} alt={s.imageAlt} loading="lazy" />
+        <div><h2>{s.title}</h2>{paras(s.text)}</div>
+      </section>
+      : <section className="wrap product-block panel-meaning" key={s.title}><h2>{s.title}</h2><div>{paras(s.text)}</div></section>)}
+
+    {core && <section className="panel-navy" id="product-specs">
+      <div className="wrap">
+        <h2>{u.productSpecs}</h2>
+        <div className="panel-rings">
+          {specList(specs.slice(0, half))}
+          <div className="panel-ring"><dl><div><dt>{core.label}</dt><dd>{core.value}</dd></div></dl></div>
+          {specList(specs.slice(half))}
+        </div>
+      </div>
+    </section>}
+
+    {!!p.features?.items.length && <section className="wrap product-block panel-why">
+      {head(p.features)}
+      <ol>{p.features.items.map((x, i) => <li key={x.title}><span>{i + 1}</span><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+    </section>}
+
+    {p.designs && current && <section className="wrap product-block" id="product-designs">
+      {head(p.designs)}
+      <div className="panel-picker" role="group" aria-label={p.designs.title}>
+        {designs.map((d, i) => <button type="button" aria-pressed={design === i} key={d.code || d.name} onClick={() => setDesign(i)}>
+          {d.image ? <img src={d.image} alt="" loading="lazy" /> : <span />}
+          <strong>{d.name}</strong><small>{d.code}</small>
+        </button>)}
+      </div>
+      <div className="panel-design" aria-live="polite">
+        {current.facadeImage && <figure><img key={current.facadeImage} src={current.facadeImage} alt={current.facadeImageAlt} loading="lazy" /></figure>}
+        <div>
+          <h3>{current.code && <span>{current.code}</span>} {current.name}</h3>
+          {current.text && <p>{current.text}</p>}
+          {current.details.length > 0 && <dl>{current.details.map(x => <div key={x.label}><dt>{x.label}</dt><dd>{x.value}</dd></div>)}</dl>}
+          {(current.sheetImage || current.image) && <img className={current.sheetImage ? "panel-sheet" : ""} key={current.sheetImage || current.image} src={current.sheetImage || current.image} alt={current.sheetImage ? `${current.name} sheet, half line drawing and half finished panel, with its dimensions in millimetres` : current.imageAlt} loading="lazy" />}
+        </div>
+      </div>
+    </section>}
+
+    {!!p.availability?.items.length && <section className="wrap product-block" id="product-colours">
+      {head(p.availability)}
+      <ul className="panel-colours">{p.availability.items.map(s => {
+        const image = s.image || s.items.map(swatch).filter(f => f?.image).at(-1)?.image;
+        const tile = <>{image ? <img src={image} alt="" loading="lazy" /> : <i />}<strong>{s.title}</strong></>;
+        return <li key={s.title}>{s.href ? <Link href={s.href}>{tile}</Link> : tile}</li>;
+      })}</ul>
+      <details className="panel-shade-list">
+        <summary>{u.viewAll} shades</summary>
+        <dl>{p.availability.items.map(s => <div key={s.title}><dt>{s.title}</dt><dd>{s.items.join(", ")}</dd></div>)}</dl>
+      </details>
+    </section>}
+
+    {!!p.systems?.items.length && <section className="wrap product-block panel-systems" id="product-installation">
+      {head(p.systems)}
+      <div>{p.systems.items.map(s => {
+        const uses = designs.filter(d => d.image && d.details.some(x => x.value.toLowerCase() === s.title.toLowerCase()));
+        return <article key={s.title}>
+          <h3>{s.title}</h3>
+          {s.text && <p>{s.text}</p>}
+          <div className="panel-system">
+            <FixingDrawing title={s.title} parts={s.items} />
+            {s.items.length > 0 && <ol>{s.items.map(x => <li key={x}>{x}</li>)}</ol>}
+          </div>
+          {uses.length > 0 && <ul className="panel-system-designs" aria-label={`${s.title}: ${p.designs?.title}`}>{uses.map(d => <li key={d.name}><img src={d.image} alt="" loading="lazy" />{d.name}</li>)}</ul>}
+        </article>;
+      })}</div>
+    </section>}
+
+    {!!p.uses?.items.length && <section className="wrap product-block" id="product-applications">
+      <div className={p.uses.image ? "panel-where" : undefined}>
+      {p.uses.image && <img src={p.uses.image} alt={p.uses.imageAlt || ""} loading="lazy" />}
+      <div>
+      {head(p.uses)}
+      <ul className="panel-uses">{p.uses.items.map(g => <li key={g.title}>
+        <LouverIcon title={g.title} />
+        <h3>{g.href ? <Link href={g.href}>{g.title}</Link> : g.title}</h3>
+        <p>{[g.text, g.items.join(", ")].filter(Boolean).join(" ")}</p>
+      </li>)}</ul>
+      </div>
+      </div>
+    </section>}
+
+    {!!p.gallery?.items.length && <section className="wrap product-block" id="product-gallery">
+      {head(p.gallery)}
+      <div className="catalogue-gallery">{p.gallery.items.map(g => <figure key={g.image}><img src={g.image} alt={g.imageAlt} loading="lazy" />{g.label && <figcaption>{g.label}</figcaption>}</figure>)}</div>
     </section>}
 
     <section className="wrap product-block louver-next">
@@ -3754,7 +3942,7 @@ export function Website({
         : route === "products/soffit-panels"
         ? <SoffitDetail product={c.products.find(product => product.slug === "soffit-panels")!} />
         : (() => { const product = c.products.find(product => product.slug === route.split("/")[1])!;
-            return product.designs?.items.some(d => d.drawing) ? <LouverDetail p={product} /> : product.designs || product.story ? <CatalogueDetail p={product} /> : <ProductDetail p={product} />; })()
+            return product.designs?.items.some(d => d.drawing) ? <LouverDetail p={product} /> : product.designs?.items.some(d => d.facadeImage) ? <PanelDetail p={product} /> : product.designs || product.story ? <CatalogueDetail p={product} /> : <ProductDetail p={product} />; })()
     );
   else if (route === "projects") body = <Projects />;
   else if (route.startsWith("projects/"))

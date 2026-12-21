@@ -127,7 +127,7 @@ function emptyTemplate(path: string, value: Value): Value {
     const parent = path.split(".").slice(-2)[0];
     const group = { title: "New group", text: "", href: "", items: [] };
     const productRows: Record<string, Value> = { facts: { value: "", label: "" }, story: { title: "New section", text: "", image: "", imageAlt: "" }, details: { label: "", value: "" }, steps: { title: "New step", text: "" }, related: "" };
-    const sectionRows: Record<string, Value> = { features: { title: "New feature", text: "" }, designs: { code: "", name: "New design", text: "", image: "", imageAlt: "", facadeImage: "", facadeImageAlt: "", drawing: "", details: [] }, gallery: { image: "", imageAlt: "", label: "" }, uses: group, availability: group, systems: group };
+    const sectionRows: Record<string, Value> = { features: { title: "New feature", text: "" }, designs: { code: "", name: "New design", text: "", image: "", imageAlt: "", facadeImage: "", facadeImageAlt: "", sheetImage: "", drawing: "", details: [] }, gallery: { image: "", imageAlt: "", label: "" }, uses: group, availability: group, systems: group };
     if (key in productRows) return productRows[key];
     if (key === "items") return sectionRows[parent] ?? "";
   }
