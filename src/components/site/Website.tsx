@@ -1549,7 +1549,7 @@ function ProfileDrawing({ kind, details, title }: { kind: "rib" | "pyramid" | "f
   }
   return <svg className="profile-drawing" viewBox={`0 0 ${w} ${h}`} style={{ "--profile-text": `${Math.max(6, w / 22)}px` } as CSSProperties} role="img" aria-label={`${title} section drawing, dimensions in millimetres`}>{body}</svg>;
 }
-/** Ranges with their own catalogue (ACP Louvers, Tarash 3D Panels): every section comes from the product's
+/** Ranges with their own catalogue (Tarash 3D Panels): every section comes from the product's
  *  editable fields in the portal and shows only when filled in. Built from the existing product-page parts. */
 function CatalogueDetail({ p }: { p: Product }) {
   const c = useContent();
@@ -1560,7 +1560,6 @@ function CatalogueDetail({ p }: { p: Product }) {
   const paras = (text = "") => text.split(/\n{2,}/).filter(Boolean).map(t => <p key={t}>{t}</p>);
   const head = (s: { title: string; text?: string }) => <div className="product-block-head"><h2>{s.title}</h2>{s.text && <p>{s.text}</p>}</div>;
   const designs = p.designs?.items || [];
-  const drawn = designs.some(d => d.drawing);
   const current = designs[design];
   const cols = (n: number) => ({ "--cols": n % 3 === 0 || n > 4 ? 3 : Math.min(n, 4) } as CSSProperties);
   return <div className="product-template product-page soffit-page metacity-page catalogue-page">
@@ -1594,38 +1593,7 @@ function CatalogueDetail({ p }: { p: Product }) {
       <ul className="soffit-features catalogue-grid" style={cols(p.features.items.length)}>{p.features.items.map(x => <li key={x.title}><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul>
     </section>}
 
-    {p.designs && designs.length > 0 && (drawn
-      ? <>
-        <section className="wrap product-block" id="product-profiles">
-          {head(p.designs)}
-          <div className="metacity-profiles catalogue-profiles">
-            {designs.map((d, i) => <article key={d.name}>
-              <div className="metacity-profile-photo"><Photo src={d.image} alt={d.imageAlt} /></div>
-              <div className="metacity-profile-text">
-                <span className="metacity-profile-number">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{d.name}</h3>
-                  {d.text && <p>{d.text}</p>}
-                  {d.code && <ul><li>{d.code}</li></ul>}
-                </div>
-              </div>
-            </article>)}
-          </div>
-        </section>
-        <section className="wrap product-block" id="product-specs">
-          <div className="product-block-head"><h2>{u.productSpecs}</h2><p>Profile sections in millimetres.</p></div>
-          <div className="catalogue-drawings">
-            {designs.map(d => <figure key={d.name}>
-              {d.drawing && <ProfileDrawing kind={d.drawing} details={d.details} title={d.name} />}
-              <figcaption><h3>{d.name}</h3>
-                <dl className="spec-pairs">{d.details.map(x => <div key={x.label}><dt>{x.label}</dt><dd>{x.value}</dd></div>)}</dl>
-              </figcaption>
-            </figure>)}
-          </div>
-          {p.specs.length > 0 && <div className="spec-card catalogue-spec-notes"><dl className="spec-pairs catalogue-spec-pairs">{p.specs.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl></div>}
-        </section>
-      </>
-      : <section className="wrap product-block" id="product-designs">
+    {p.designs && designs.length > 0 && <section className="wrap product-block" id="product-designs">
         {head(p.designs)}
         <div className="finish-explorer catalogue-designs">
           <figure className="finish-preview">
@@ -1647,9 +1615,9 @@ function CatalogueDetail({ p }: { p: Product }) {
             </figure>}
           </div>
         </div>
-      </section>)}
+      </section>}
 
-    {!drawn && p.specs.length > 0 && <section className="wrap product-block product-specs-block" id="product-specs">
+    {p.specs.length > 0 && <section className="wrap product-block product-specs-block" id="product-specs">
       <h2>{u.productSpecs}</h2>
       <div className="spec-card"><dl className="spec-pairs catalogue-spec-pairs">{p.specs.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl></div>
     </section>}
@@ -1712,6 +1680,130 @@ function CatalogueDetail({ p }: { p: Product }) {
         <Link className="company-leader-more product-cta" href={sampleHref}>{u.sample}<span className="card-arrow"><CardArrow /></span></Link>
         <Link className="product-text-link" href={supportHref}>{u.technical}<span aria-hidden="true">→</span></Link>
       </div>
+    </section>
+    <ContactSection />
+  </div>;
+}
+/** Line icons for the louver features and uses, picked by the words in the owner's own titles. */
+const LOUVER_ICONS: [RegExp, string][] = [
+  [/weather|climate|uv/i, "M7 14a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 18 7.6a3.3 3.3 0 0 1-.6 6.4M8 18l-1 2.5M12.5 16l-1.5 4M17 18l-1 2.5"],
+  [/termite|moisture/i, "M12 3 5 5.5V11c0 4.6 3 8 7 10 4-2 7-5.4 7-10V5.5ZM12 8.5s-2.6 2.9-2.6 4.6a2.6 2.6 0 0 0 5.2 0c0-1.7-2.6-4.6-2.6-4.6Z"],
+  [/maintenance/i, "M5 4h11v5H5zM16 6.5h3V12h-8v3M9.8 15h2.4v5.5H9.8zM3 21 21 3"],
+  [/install/i, "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"],
+  [/quality|uniform/i, "M18 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM9.5 9l1.8 1.8 3.3-3.3M8.5 14 7 21.5l5-2.8 5 2.8-1.5-7.5"],
+  [/shade|colou?r|finish/i, "M4 3.5h5.5v13.7a2.75 2.75 0 0 1-5.5 0ZM9.5 8.2l3.8-3.8 3.9 3.9-9 9.2M14.5 11h5.9v8.9H6.8M6.7 17.2h.1"],
+  [/high-?rise|tower/i, "M7 21V3h10v18M4 21h16M10 6.5h1M13 6.5h1M10 10h1M13 10h1M10 13.5h1M13 13.5h1M10.5 21v-4h3v4"],
+  [/balcony/i, "M6 13V8a6 6 0 0 1 12 0v5M12 2v11M3 13h18M4.5 13v8M8.2 13v8M12 13v8M15.8 13v8M19.5 13v8M3 21h18"],
+  [/wall|gate/i, "M3 21V6h4v15M17 21V6h4v15M7 9h10M7 18h10M10.3 9v9M13.7 9v9M2 21h20"],
+  [/window|sun/i, "M5 3.5h14v15H5zM12 3.5v15M5 11h14M3.5 21h17"],
+  [/lift|lobby/i, "M4 3h16v18H4zM7 21V8h10v13M12 8v13M10.5 5.5h3"],
+  [/\bliving|\broom/i, "M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2.5h10V13a2 2 0 0 1 4 0v6H3zM5.5 19v2M18.5 19v2"],
+  [/office/i, "M4 21V6l8-3v18M12 8h8v13M2.5 21h19M7 9.5h2M7 13h2M7 16.5h2M15 12h2M15 16h2"],
+  [/store|shop|showroom/i, "M4 11v10h16V11M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM9.5 21v-6h5v6"],
+  [/pergola|canop/i, "M2.5 9 12 4l9.5 5ZM5 9v12M19 9v12M5 12.5h14M2.5 21h19"],
+  [/stair/i, "M3 20.5h4.5V16H12v-4.5h4.5V7H21M3 14 14.5 3.5"],
+  [/villa|house|home|facade/i, "M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6"],
+];
+function LouverIcon({ title }: { title: string }) {
+  const path = LOUVER_ICONS.find(([re]) => re.test(title))?.[1] || "M5 4v16M9.6 4v16M14.3 4v16M19 4v16M3 20h18";
+  return <svg className="louver-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>;
+}
+/** Louver ranges drawn in section (ACP Louvers), laid out like the client's catalogue: photo sections alternate with
+ *  white ones that carry only text, icons or drawings. Same editable product fields as CatalogueDetail; each section
+ *  shows only when filled in. */
+function LouverDetail({ p }: { p: Product }) {
+  const c = useContent();
+  const u = c.ui;
+  const [allPhotos, setAllPhotos] = useState(false);
+  const sampleHref = `/samples?product=${encodeURIComponent(p.slug)}`, supportHref = `/contact?product=${encodeURIComponent(p.slug)}`;
+  const head = (s: { title: string; text?: string }) => <div className="product-block-head"><h2>{s.title}</h2>{s.text && <p>{s.text}</p>}</div>;
+  const actions = <div className="product-hero-actions">
+    <Link className="company-leader-more product-cta" href={sampleHref}>{u.sample}<span className="card-arrow"><CardArrow /></span></Link>
+    <Link className="product-text-link" href={supportHref}>{u.technical}<span aria-hidden="true">→</span></Link>
+  </div>;
+  const designs = p.designs?.items || [];
+  const story = p.story?.[0];
+  const related = (p.related || []).map(slug => c.products.find(x => x.slug === slug)).filter((x): x is Product => !!x);
+  const photos = p.gallery?.items || [];
+  const rooms = [...new Set(photos.map(g => g.label))].map(label => ({ label, items: photos.filter(g => g.label === label) }));
+  const shown = new Set(rooms.flatMap(r => r.items.slice(0, 2)));
+  const more = [...photos.filter(g => !shown.has(g)), ...(story?.image ? [{ image: story.image, imageAlt: story.imageAlt, label: "" }] : [])];
+  return <div className="product-template product-page soffit-page metacity-page catalogue-page louver-page">
+    <section className="wrap about-hero product-hero louver-hero">
+      <div>
+        <p className="eyebrow"><Link href="/products">{u.productsCrumb}</Link> / {p.category} / {p.collection}</p>
+        <h1>{p.name}</h1>
+        {p.tagline && <p className="catalogue-tagline">{p.tagline}</p>}
+        <p className="about-intro">{p.description}</p>
+        {actions}
+      </div>
+      <div className="louver-hero-photo"><Photo src={p.image} alt={p.imageAlt} eager /></div>
+    </section>
+
+    {(story || !!p.features?.items.length) && <section className="wrap product-block louver-why">
+      {story && <div className="louver-story"><h2>{story.title}</h2><div>{story.text.split(/\n{2,}/).filter(Boolean).map(t => <p key={t}>{t}</p>)}</div></div>}
+      {!!p.features?.items.length && <ul className="louver-features" aria-label={p.features.title}>{p.features.items.map(x => <li key={x.title}><LouverIcon title={x.title} /><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul>}
+    </section>}
+
+    {p.designs && designs.length > 0 && <>
+      <section className="wrap product-block" id="product-profiles">
+        {head(p.designs)}
+        <div className="louver-posters" style={{ "--posters": Math.min(designs.length, 4) } as CSSProperties}>{designs.map(d => <article key={d.name}>
+          <div className="louver-poster"><img src={d.image} alt={d.imageAlt} loading="lazy" /><h3>{d.name}{d.code && <small>{d.code}</small>}</h3></div>
+          {d.text && <p>{d.text}</p>}
+        </article>)}</div>
+      </section>
+      <section className="wrap product-block" id="product-specs">
+        <h2>{u.productSpecs}</h2>
+        <div className="louver-drawings" style={{ "--posters": Math.min(designs.length, 4) } as CSSProperties}>{designs.map(d => <div key={d.name}>
+          <h3>{d.name}</h3>
+          {d.drawing && <ProfileDrawing kind={d.drawing} details={d.details} title={d.name} />}
+          <dl>{d.details.map(x => <div key={x.label}><dt>{x.label}</dt><dd>{x.value}</dd></div>)}</dl>
+        </div>)}</div>
+        {p.specs.length > 0 && <dl className="louver-specs">{p.specs.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>}
+      </section>
+    </>}
+
+    {p.gallery && photos.length > 0 && <section className="wrap product-block" id="product-gallery">
+      {head(p.gallery)}
+      <div className="louver-rooms">{rooms.map(r => <div className="louver-room" key={r.label}>
+        {r.label && <h3>{r.label}</h3>}
+        {r.items.slice(0, 2).map(g => <img key={g.image} src={g.image} alt={g.imageAlt} loading="lazy" />)}
+      </div>)}</div>
+      {more.length > 0 && <>
+        {allPhotos && <div className="louver-more" id="louver-more">{more.map(g => <img key={g.image} src={g.image} alt={g.imageAlt} />)}</div>}
+        <button type="button" className="louver-more-button" aria-expanded={allPhotos} onClick={() => setAllPhotos(!allPhotos)}>{allPhotos ? "Show fewer photos" : `View all ${shown.size + more.length} photos`}</button>
+      </>}
+    </section>}
+
+    {!!p.uses?.items.length && <section className="wrap product-block" id="product-applications">
+      {head(p.uses)}
+      <div className="louver-uses">{p.uses.items.map(g => <div key={g.title}>
+        <h3>{g.href ? <Link href={g.href}>{g.title}</Link> : g.title}</h3>
+        {g.text && <p>{g.text}</p>}
+        {g.items.length > 0 && <ul>{g.items.map(x => <li key={x}><LouverIcon title={x} />{x}</li>)}</ul>}
+      </div>)}</div>
+    </section>}
+
+    {p.visualiser && <section className="wrap product-block louver-preview" id="third-eye-view">
+      <div>
+        <h2>{p.visualiser.title}</h2>
+        {p.visualiser.text && <p>{p.visualiser.text}</p>}
+        {p.visualiser.steps.length > 0 && <ol className="catalogue-steps">{p.visualiser.steps.map((s, i) => <li key={s.title}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>}
+        <div className="product-hero-actions">
+          <Link className="company-leader-more product-cta" href="/third-eye-view">Third Eye View<span className="card-arrow"><CardArrow /></span></Link>
+          <Link className="product-text-link" href="/visualizer">{u.visualizerPromoCta || "Try the visualizer"}<span aria-hidden="true">→</span></Link>
+        </div>
+      </div>
+      <figure><img src={p.visualiser.image} alt={p.visualiser.imageAlt} loading="lazy" />{p.visualiser.note && <figcaption>{p.visualiser.note}</figcaption>}</figure>
+    </section>}
+
+    <section className="wrap product-block louver-next">
+      <div><h2>{p.cta?.title || u.sample}</h2>{p.cta?.text && <p>{p.cta.text}</p>}{actions}</div>
+      {related.length > 0 && <div>
+        <h3>{u.relatedRanges || "Related ranges"}</h3>
+        <ul>{related.map(r => <li key={r.slug}><Link href={canonicalPath(`products/${r.slug}`)}><strong>{r.name}</strong><span className="card-arrow"><CardArrow /></span></Link></li>)}</ul>
+      </div>}
     </section>
     <ContactSection />
   </div>;
@@ -3662,7 +3754,7 @@ export function Website({
         : route === "products/soffit-panels"
         ? <SoffitDetail product={c.products.find(product => product.slug === "soffit-panels")!} />
         : (() => { const product = c.products.find(product => product.slug === route.split("/")[1])!;
-            return product.designs || product.story ? <CatalogueDetail p={product} /> : <ProductDetail p={product} />; })()
+            return product.designs?.items.some(d => d.drawing) ? <LouverDetail p={product} /> : product.designs || product.story ? <CatalogueDetail p={product} /> : <ProductDetail p={product} />; })()
     );
   else if (route === "projects") body = <Projects />;
   else if (route.startsWith("projects/"))
