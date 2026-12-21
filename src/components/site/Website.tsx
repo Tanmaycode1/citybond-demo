@@ -1735,7 +1735,7 @@ function LouverDetail({ p }: { p: Product }) {
   const shown = new Set(rooms.flatMap(r => r.items.slice(0, 2)));
   const more = [...photos.filter(g => !shown.has(g)), ...(story?.image ? [{ image: story.image, imageAlt: story.imageAlt, label: "" }] : [])];
   return <div className="product-template product-page soffit-page metacity-page catalogue-page louver-page">
-    <section className="wrap about-hero product-hero louver-hero">
+    <section className="wrap about-hero product-hero">
       <div>
         <p className="eyebrow"><Link href="/products">{u.productsCrumb}</Link> / {p.category} / {p.collection}</p>
         <h1>{p.name}</h1>
@@ -1743,7 +1743,7 @@ function LouverDetail({ p }: { p: Product }) {
         <p className="about-intro">{p.description}</p>
         {actions}
       </div>
-      <div className="louver-hero-photo"><Photo src={p.image} alt={p.imageAlt} eager /></div>
+      <Photo src={p.image} alt={p.imageAlt} eager />
     </section>
 
     {(story || !!p.features?.items.length) && <section className="wrap product-block louver-why">
@@ -1854,8 +1854,7 @@ function FixingDrawing({ title, parts }: { title: string; parts: string[] }) {
   </svg>;
 }
 
-/** Carved panel ranges with facade renders (Tarash), laid out like the client's catalogue: a navy cover, loose samples
- *  on white, the specification around rings, each design as a sheet beside its building, and the fixing systems as numbered wall sections.
+/** Carved panel ranges with facade renders (Tarash), laid out like the client's catalogue: loose samples on white, the specification around rings, each design as a sheet beside its building, and the fixing systems as numbered wall sections.
  *  Same editable product fields as CatalogueDetail; each section shows only when filled in. */
 function PanelDetail({ p }: { p: Product }) {
   const c = useContent();
@@ -1883,17 +1882,15 @@ function PanelDetail({ p }: { p: Product }) {
     return finishes.find(f => has.test(f.name) || has.test(f.image)) || finishes.find(f => f.name === shade.slice(code.length + 1));
   };
   return <div className="product-template product-page soffit-page metacity-page catalogue-page panel-page">
-    <section className="panel-hero">
-      <div className="wrap">
-        <div>
-          <p className="eyebrow"><Link href="/products">{u.productsCrumb}</Link> / {p.category} / {p.collection}</p>
-          <h1>{p.name}</h1>
-          {p.tagline && <p className="catalogue-tagline">{p.tagline}</p>}
-          <p className="about-intro">{p.description}</p>
-          {actions}
-        </div>
+    <section className="wrap about-hero product-hero">
+      <div>
+        <p className="eyebrow"><Link href="/products">{u.productsCrumb}</Link> / {p.category} / {p.collection}</p>
+        <h1>{p.name}</h1>
+        {p.tagline && <p className="catalogue-tagline">{p.tagline}</p>}
+        <p className="about-intro">{p.description}</p>
+        {actions}
       </div>
-      <img className="panel-hero-photo" src={p.image} alt={p.imageAlt} fetchPriority="high" />
+      <Photo src={p.image} alt={p.imageAlt} eager />
     </section>
 
     {p.story?.map(s => s.image

@@ -334,11 +334,6 @@
 
 /* ACP Louvers, laid out like the client's catalogue: photo sections alternate with white ones that carry only
    text, line icons or drawings. The hero photo is cut on the diagonal, as on the catalogue cover. */
-.site-shell .louver-page .louver-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
-.louver-hero-photo { position: relative; }
-.louver-hero-photo::before { content: ""; position: absolute; inset: 0; background: #e6e3f1; clip-path: polygon(0 28%, 42% 0, 49% 0, 0 33%); }
-.site-shell .louver-page .louver-hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 0 20px 20px 20px; box-shadow: none; clip-path: polygon(0 36%, 53% 0, 100% 0, 100% 100%, 0 100%); }
-.louver-page .louver-hero + .product-block { border-top: 0; }
 .site-shell .louver-page .product-block h3 { margin: 0; font-family: var(--font-heading); font-weight: 400; line-height: 1; text-transform: uppercase; color: var(--brand-navy); }
 .site-shell .louver-page .product-block p { color: #4a4958; }
 
@@ -401,7 +396,7 @@
 .site-shell .louver-next li a:hover .card-arrow { border-color: var(--brand-red); background: var(--brand-red); color: #fff; }
 
 @media (max-width: 1000px) {
-  .site-shell .louver-page .louver-hero, .louver-story, .louver-preview, .louver-next { grid-template-columns: 1fr; gap: 28px; }
+  .louver-story, .louver-preview, .louver-next { grid-template-columns: 1fr; gap: 28px; }
   .louver-features, .louver-uses ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .louver-posters, .louver-drawings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-shell .louver-page .louver-poster h3 { font-size: clamp(34px, 7vw, 60px); }
@@ -428,20 +423,8 @@
   .louver-poster img { transition: none; }
 }
 
-/* Tarash, laid out like the client's catalogue: a navy cover, loose samples on white, the specification around
+/* Tarash, laid out like the client's catalogue: loose samples on white, the specification around
    rings on navy, each design as a sheet beside its building, and the fixing systems as numbered wall sections. */
-.panel-hero { position: relative; isolation: isolate; overflow: hidden; background: #181744; color: #fff; }
-.panel-hero > .wrap { display: flex; align-items: center; min-height: 580px; padding-block: 56px; }
-.panel-hero > .wrap > div { width: min(560px, 100%); }
-.site-shell .panel-page .panel-hero h1 { margin-bottom: 10px; font-size: clamp(44px, 5.6vw, 84px); text-wrap: balance; }
-.panel-hero-photo { position: absolute; z-index: -1; right: 0; top: 0; width: 66%; height: 100%; object-fit: cover; object-position: 50% 62%; mask-image: linear-gradient(90deg, transparent, #000 42%); }
-.site-shell .panel-page .panel-hero :is(h1, .eyebrow, .about-intro) { color: #fff; }
-.site-shell .panel-page .panel-hero .about-intro { max-width: 42ch; color: #dcdaee; }
-.site-shell .panel-page .panel-hero .catalogue-tagline { color: #ff5a55; }
-.panel-hero .product-cta { border-color: #ffffff8c; background: transparent; color: #fff; }
-.panel-hero .product-cta:hover { background: #fff; color: var(--brand-navy); }
-.panel-hero .product-text-link, .panel-hero .product-text-link:hover { color: #fff; }
-.panel-hero + .product-block { border-top: 0; }
 .site-shell .panel-page h3 { margin: 0; font-family: var(--font-heading); font-weight: 400; line-height: 1; text-transform: uppercase; }
 .site-shell .panel-page .product-block h3 { color: var(--brand-navy); }
 
@@ -549,8 +532,6 @@
   .panel-system ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 800px) {
-  .panel-hero > .wrap { min-height: 0; padding-block: 40px 300px; }
-  .panel-hero-photo { top: auto; bottom: 0; width: 100%; height: 340px; mask-image: linear-gradient(180deg, transparent, #000 34%); }
   .panel-meaning, .panel-samples, .panel-design, .panel-systems > div:last-child { grid-template-columns: 1fr; gap: 24px; }
   .panel-navy { padding-block: 44px; }
   .panel-rings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
