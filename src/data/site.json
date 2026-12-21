@@ -3,7 +3,7 @@
   "routeRevision": 2,
   "navRevision": 4,
   "productRevision": 2,
-  "reviewRevision": 2,
+  "reviewRevision": 3,
   "originalPages": [
     {
       "route": "4mm-acp-sheet",
@@ -27173,6 +27173,7 @@
     "tagline": "Bonded by Trust",
     "logo": "/citybond/brand-wordmark.svg",
     "footerLogo": "/citybond/brand-lockup-white.svg",
+    "footerImage": "/citybond/projects/commercial-bangalore-25000-sqft-project-fortune-sakura-in-electronic-bangalore-2.webp",
     "headerStyle": "tinted",
     "phone": "+91 6264913414",
     "email": "info@citybond.in",
@@ -27557,6 +27558,31 @@
     ],
     "footerLinks": [
       {
+        "label": "Urban Louvers",
+        "href": "/urban-louvers-series",
+        "group": "Products"
+      },
+      {
+        "label": "ACP Louvers",
+        "href": "/acp-louvers",
+        "group": "Products"
+      },
+      {
+        "label": "3D Panels – Tarash",
+        "href": "/tarash-3d-panels",
+        "group": "Products"
+      },
+      {
+        "label": "Metacity Louvers",
+        "href": "/metacity/",
+        "group": "Products"
+      },
+      {
+        "label": "Soffit Panels",
+        "href": "/soffit-panels/",
+        "group": "Products"
+      },
+      {
         "label": "Our story",
         "href": "/about",
         "group": "Company"
@@ -27744,16 +27770,6 @@
     "productsUsed": "Products used",
     "projectEnquiry": "Project enquiry",
     "footerNavigation": "Footer navigation",
-    "footerEyebrow": "Bonded by trust",
-    "footerTitle": "Let’s build something",
-    "footerAccent": "that lasts.",
-    "footerCtaTalk": "Let’s talk",
-    "footerCtaSamples": "Request samples",
-    "footerCtaDealer": "Find a dealer",
-    "footerFacts": "73+::Cities | 52,000+::Projects done | 30 Million+::Sq ft per year | 38+::In-house tests | 4,200+::Retail outlets",
-    "footerProductsTitle": "Products",
-    "footerProducts": "urban-louvers-series | acp-louvers | tarash-3d-panels | metacity | soffit-panels",
-    "footerAllCollections": "All collections",
     "visualizerEyebrow": "CityBond / Exterior visualizer",
     "visualizerTitle": "Your exterior. A new possibility.",
     "visualizerDescription": "Choose your finish, share your exterior and see your space take on a new character.",
@@ -27860,7 +27876,7 @@
     "leaderStory": "The story",
     "leaderAlsoMeet": "Also meet",
     "leaderLinkedIn": "LinkedIn",
-    "leaderLinkedInUrl_lalit-mittal": "",
+    "leaderLinkedInUrl_lalit-mittal": "https://www.linkedin.com/in/lalit-mittal-011a6b50/",
     "leaderLinkedInUrl_mohit-mittal": "https://www.linkedin.com/in/citybondmohitmittal/",
     "applicationHeading_exterior-facade": "Why CityBond facades",
     "applicationHeading_interior-design": "Why CityBond interiors",
@@ -34181,8 +34197,8 @@
     "title": "Great spaces\nstart with",
     "accent": "your perspective.",
     "description": "Thoughtful materials. Expressive architecture. Discover a world of surfaces, from your point of view.",
-    "image": "/stock/folded-facade.webp",
-    "imageAlt": "Warm beige facade with sculptural folded panels and fine perforated texture",
+    "image": "/citybond/projects/residential-greater-noida-2-dji-20260917125629-0100-d-hdr.webp",
+    "imageAlt": "House in Greater Noida with white and wood-finish CityBond facade panels",
     "rolePrompt": "I’m here as an / a",
     "roleDescription": "Different ambitions. One material world. Choose your perspective to discover what matters to you.",
     "scrollEyebrow": "01 / A different perspective",
@@ -37798,8 +37814,8 @@
       "title": "Find your",
       "accent": "expression.",
       "description": "A palette of texture, colour and possibility. Explore ACP collections and architectural systems.",
-      "image": "/stock/folded-facade.webp",
-      "imageAlt": "Stock architectural inspiration: Warm perforated vertical facade panels and a curved roofline in Milan.",
+      "image": "/citybond/projects/residential-appt-dji-20260915145727-0084-d.webp",
+      "imageAlt": "Apartment building with cream, charcoal and wood-finish CityBond facade panels",
       "body": [],
       "blocks": [],
       "cta": {
@@ -37814,8 +37830,8 @@
       "title": "Small details.",
       "accent": "Endless possibilities.",
       "description": "Discover the colours and textures behind our surface collections. Request a physical sample to experience the finish.",
-      "image": "/stock/folded-facade.webp",
-      "imageAlt": "Stock architectural inspiration: Warm perforated vertical facade panels and a curved roofline in Milan.",
+      "image": "/citybond/projects/residential-greater-noida-4-dji-20260917141009-0152-d.webp",
+      "imageAlt": "Balcony framed in wood-finish CityBond panels, Greater Noida",
       "body": [],
       "blocks": [],
       "cta": {
@@ -37846,8 +37862,8 @@
       "title": "A little knowledge.",
       "accent": "A new perspective.",
       "description": "Product literature, technical reading and ideas for your next project.",
-      "image": "/stock/folded-facade.webp",
-      "imageAlt": "Stock architectural inspiration: Warm perforated vertical facade panels and a curved roofline in Milan.",
+      "image": "/citybond/projects/community-center-delhi-community-center-nangloi-delhi.webp",
+      "imageAlt": "Community Center in Nangloi, Delhi, clad in CityBond panels",
       "body": [],
       "blocks": [],
       "cta": {
@@ -38014,8 +38030,8 @@
       "title": "A few choices.",
       "accent": "A clearer direction.",
       "description": "Tell us about your project and find a starting point for your material palette.",
-      "image": "/stock/folded-facade.webp",
-      "imageAlt": "Stock architectural inspiration: Warm perforated vertical facade panels and a curved roofline in Milan.",
+      "image": "/assets/images/projects/exterior-facade/Delhi-Lamio-1.webp",
+      "imageAlt": "Delhi home with wood-finish and stone-look CityBond Lamio panels",
       "body": [],
       "blocks": [],
       "cta": {
@@ -39149,8 +39165,8 @@
       "title": "How to Choose the Best ACP Sheet for Building Facades: A Complete Guide",
       "type": "article",
       "description": "This facade-selection guide outlines core type, panel and skin thickness, coating, fabrication and documentation as factors to review before ordering ACP.",
-      "image": "/stock/folded-facade.webp",
-      "imageAlt": "Warm perforated vertical facade panels and a curved roofline",
+      "image": "/citybond/projects/residential-greater-noida-6-raj-9027-hdr.webp",
+      "imageAlt": "Multi-storey building with a cream and brown CityBond ACP facade",
       "body": [
         "This facade-selection guide outlines core type, panel and skin thickness, coating, fabrication and documentation as factors to review before ordering ACP.",
         "Read the full guide on the official CityBond website, or speak with our team about the requirements of your project."

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import seed from "../src/data/site.json";
 import { validateContent } from "../src/lib/cms/schema";
-import { applyClientReview, applyClientReview2, fixFigures } from "../src/lib/cms/client-review";
+import { applyClientReview, applyClientReview2, applyClientReview3, fixFigures, REJECTED_PHOTO } from "../src/lib/cms/client-review";
 
 const c = validateContent(seed);
 const text = JSON.stringify([c.originalPages, c.pages, c.blogs, c.ui, c.home]);
@@ -65,11 +65,44 @@ test("second review runs once on stored content and keeps owner edits", () => {
   const mag = old.resources.find((r: any) => r.slug === "growth-magazine");
   mag.image = "/assets/images/my-own-cover.webp";
   const result = validateContent(old);
-  assert.equal(result.reviewRevision, 2);
+  assert.equal(result.reviewRevision, 3);
   assert.match(result.home.scrollImage, /sense-of-place/);
   assert.equal(result.resources.find(r => r.slug === "growth-magazine")!.image, "/assets/images/my-own-cover.webp");
   const after = result.originalPages.find(p => p.route === "resources/growth-magazine")!;
   assert.equal(after.blocks.filter(b => b.id.startsWith("review-magazine")).length, 2);
   // Running it again adds nothing.
   assert.deepEqual(applyClientReview2(structuredClone(result) as never), structuredClone(result));
+});
+
+test("the rejected stock photo is gone, and stored content gets the swap once without losing owner edits", () => {
+  assert.ok(!JSON.stringify(seed).includes(REJECTED_PHOTO));
+  const old = structuredClone(seed) as Record<string, any>;
+  old.reviewRevision = 2;
+  old.home.image = REJECTED_PHOTO;
+  const page = (slug: string) => old.pages.find((p: any) => p.slug === slug);
+  page("product-finder").image = REJECTED_PHOTO;
+  page("products").image = "/assets/images/my-own-photo.webp";
+  const result = validateContent(old);
+  assert.equal(result.reviewRevision, 3);
+  assert.ok(!JSON.stringify(result).includes(REJECTED_PHOTO));
+  assert.equal(result.pages.find(p => p.slug === "products")!.image, "/assets/images/my-own-photo.webp");
+  const swapped = [result.home, ...result.pages.filter(p => ["collections", "resources", "product-finder"].includes(p.slug)), result.resources.find(r => r.slug.startsWith("how-to-choose"))!];
+  assert.equal(new Set(swapped.map(s => s.image)).size, swapped.length); // a different photo in each place
+  for (const s of swapped) assert.ok(fs.existsSync(`public${s.image}`), s.image);
+  assert.deepEqual(applyClientReview3(structuredClone(result) as never), structuredClone(result));
+});
+
+test("the footer gets its Products links once, and an owner's own Products group is left alone", () => {
+  const products = (c: { site: { footerLinks: { group: string; href: string }[] } }) => c.site.footerLinks.filter(link => link.group === "Products");
+  assert.equal(products(seed as never).length, 5);
+  assert.ok(fs.existsSync(`public${seed.site.footerImage}`));
+  const old = structuredClone(seed) as Record<string, any>;
+  old.reviewRevision = 2;
+  delete old.site.footerImage;
+  old.site.footerLinks = old.site.footerLinks.filter((link: any) => link.group !== "Products");
+  const result = validateContent(old);
+  assert.deepEqual(result.site.footerLinks, seed.site.footerLinks);
+  assert.equal(result.site.footerImage, seed.site.footerImage);
+  old.site.footerLinks.push({ label: "Lamio", href: "/lamio-series", group: "Products" });
+  assert.deepEqual(products(validateContent(old)).map(link => link.href), ["/lamio-series"]);
 });

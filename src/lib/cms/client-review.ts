@@ -260,3 +260,39 @@ export function applyClientReview2(input: Rec): Rec {
   });
   return raw;
 }
+
+// Third pass: the client crossed out the stock photo of beige folded panels ("Wrong Image") on the Metacity card.
+// It isn't a CityBond project, so CityBond's own projects replace it everywhere else it was the default.
+export const REJECTED_PHOTO = "/stock/folded-facade.webp";
+const PROJECTS = "/citybond/projects";
+const own = (file: string, alt: string): [string, string, string] => [REJECTED_PHOTO, `${PROJECTS}/${file}`, alt];
+const HOME_PHOTO = own("residential-greater-noida-2-dji-20260917125629-0100-d-hdr.webp", "House in Greater Noida with white and wood-finish CityBond facade panels");
+const PAGE_PHOTOS = {
+  products: own("residential-appt-dji-20260915145727-0084-d.webp", "Apartment building with cream, charcoal and wood-finish CityBond facade panels"),
+  collections: own("residential-greater-noida-4-dji-20260917141009-0152-d.webp", "Balcony framed in wood-finish CityBond panels, Greater Noida"),
+  resources: own("community-center-delhi-community-center-nangloi-delhi.webp", "Community Center in Nangloi, Delhi, clad in CityBond panels"),
+  "product-finder": [REJECTED_PHOTO, "/assets/images/projects/exterior-facade/Delhi-Lamio-1.webp", "Delhi home with wood-finish and stone-look CityBond Lamio panels"] as [string, string, string],
+};
+const GUIDE_PHOTO = {
+  "how-to-choose-the-best-acp-sheet-for-building-facades-a-complete-guide": own("residential-greater-noida-6-raj-9027-hdr.webp", "Multi-storey building with a cream and brown CityBond ACP facade"),
+};
+
+/** The footer's Products column. */
+const FOOTER_PRODUCTS = [
+  { label: "Urban Louvers", href: "/urban-louvers-series", group: "Products" },
+  { label: "ACP Louvers", href: "/acp-louvers", group: "Products" },
+  { label: "3D Panels – Tarash", href: "/tarash-3d-panels", group: "Products" },
+  { label: "Metacity Louvers", href: "/metacity/", group: "Products" },
+  { label: "Soffit Panels", href: "/soffit-panels/", group: "Products" },
+];
+
+export function applyClientReview3(input: Rec): Rec {
+  const raw: Rec = { ...input };
+  if (isRec(raw.home) && raw.home.image === REJECTED_PHOTO) raw.home = { ...raw.home, image: HOME_PHOTO[1], imageAlt: HOME_PHOTO[2] };
+  raw.pages = swapImages(raw.pages, PAGE_PHOTOS);
+  raw.resources = swapImages(raw.resources, GUIDE_PHOTO);
+  const links = isRec(raw.site) && Array.isArray(raw.site.footerLinks) ? (raw.site.footerLinks as Rec[]) : null;
+  if (links && links.length + FOOTER_PRODUCTS.length <= 20 && !links.some(link => link.group === "Products"))
+    raw.site = { ...(raw.site as Rec), footerLinks: [...FOOTER_PRODUCTS, ...links] };
+  return raw;
+}

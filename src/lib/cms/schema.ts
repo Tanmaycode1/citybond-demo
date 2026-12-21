@@ -6,7 +6,7 @@ import { originalPageSchema } from "./original-copy-schema";
 import { roleSections } from "../role-sections";
 import { renameUrbanLouvers } from "./urban-louvers";
 import { applyCatalogueUpdate } from "./catalogue-update";
-import { applyClientReview, applyClientReview2 } from "./client-review";
+import { applyClientReview, applyClientReview2, applyClientReview3 } from "./client-review";
 /** Live pages are public; hidden ones stay in the portal (and draft preview) until the owner switches them on. */
 const live = z.boolean().default(true);
 const text = z.string().max(12000);
@@ -158,7 +158,7 @@ export const contentSchema = z.object({
   routeRevision: z.literal(2).default(2),
   navRevision: z.literal(4).default(4),
   productRevision: z.literal(2).default(2),
-  reviewRevision: z.literal(2).default(2),
+  reviewRevision: z.literal(3).default(3),
   copyRevision: z.literal(1).default(1),
   mediaRevision: z.literal(1).default(1),
   productMenuCategories: z.array(short.trim().min(1)).max(80).default([]),
@@ -170,6 +170,7 @@ export const contentSchema = z.object({
     logo: image,
     storyLogo: image.default("/citybond/story-logo.png"),
     footerLogo: image.default("/citybond/brand-lockup-white.svg"),
+    footerImage: image.default("/citybond/projects/commercial-bangalore-25000-sqft-project-fortune-sakura-in-electronic-bangalore-2.webp"),
     headerStyle: z.enum(["white", "tinted"]).default("tinted"),
     phone: short,
     email: short,
@@ -604,9 +605,12 @@ export function validateContent(input: unknown) {
   // The December 2026 catalogues: ACP Louvers and Tarash 3D Panels, new shade codes and catalogue spellings (once).
   if (raw.productRevision !== 2) raw = { ...applyCatalogueUpdate(raw), productRevision: 2 };
   // The December 2026 client review: one set of figures everywhere and CityBond's own photos and logos (once).
-  if (raw.reviewRevision !== 1 && raw.reviewRevision !== 2) raw = { ...applyClientReview(raw), reviewRevision: 1 };
+  if (raw.reviewRevision !== 1 && raw.reviewRevision !== 2 && raw.reviewRevision !== 3) raw = { ...applyClientReview(raw), reviewRevision: 1 };
   // The second client review: a real project photo in the home story, the newest magazines, soffit length (once).
-  if (raw.reviewRevision !== 2) raw = { ...applyClientReview2(raw), reviewRevision: 2 };
+  if (raw.reviewRevision === 1) raw = { ...applyClientReview2(raw), reviewRevision: 2 };
+  // The stock photo the client rejected gives way to CityBond projects wherever it was still the default,
+  // and the footer gains its Products links (once).
+  if (raw.reviewRevision !== 3) raw = { ...applyClientReview3(raw), reviewRevision: 3 };
   // Job openings arrived with the Careers tab; stored content without them starts from the current openings.
   if (!Array.isArray(raw.jobs)) raw = { ...raw, jobs: seed.jobs };
   const c = contentSchema.parse({

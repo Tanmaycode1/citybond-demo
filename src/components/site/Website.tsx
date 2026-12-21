@@ -204,65 +204,39 @@ function Header() {
     </>
   );
 }
+/** Links in this group sit in the bottom row; every other group is a column. */
+const FOOTER_LEGAL_GROUP = "Information";
+
 function Footer() {
   const c = useContent();
-  const u = c.ui;
-  const groups = [...new Set(c.site.footerLinks.map(link => link.group || "Explore"))];
-  // Products column: the ranges named in the portal (footerProducts), in that order; hidden ranges drop out.
-  const ranges = (u.footerProducts || "").split("|").map(slug => c.products.find(p => p.slug === slug.trim())).filter(p => !!p);
-  const facts = (u.footerFacts || "").split("|").map(f => f.split("::").map(t => t.trim())).filter(f => f[0] && f[1]);
+  const links = c.site.footerLinks.map(link => ({ ...link, group: link.group || "Explore" }));
+  const legal = links.filter(link => link.group === FOOTER_LEGAL_GROUP);
+  const groups = [...new Set(links.map(link => link.group))].filter(group => group !== FOOTER_LEGAL_GROUP);
   return (
     <footer className="artistic-footer">
+      {c.site.footerImage && <img className="footer-photo" src={c.site.footerImage} alt="" loading="lazy" decoding="async" />}
       <div className="wrap">
-      {/* Closing line and the three next steps, as outline pills. */}
-      <div className="footer-cta">
-        <div>
-          {u.footerEyebrow && <p className="footer-eyebrow">{u.footerEyebrow}</p>}
-          <h2>{u.footerTitle}{u.footerAccent && <><br /><em>{u.footerAccent}</em></>}</h2>
+        <div className="footer-directory">
+          <div className="footer-contact">
+            <Link className="footer-wordmark" href="/" aria-label={c.site.name}>
+              <img src={c.site.footerLogo || c.site.logo} alt={c.site.name + " — " + c.site.tagline} />
+            </Link>
+            <a href={`tel:${c.site.phone.replaceAll(" ", "")}`}>{c.site.phone}</a>
+            <a href={`mailto:${c.site.email}`}>{c.site.email}</a>
+            <address>{c.site.address}</address>
+            {c.site.social.length > 0 && <div className="footer-social">{c.site.social.map(link => <a href={link.href} key={link.href}>{link.label}<Arrow /></a>)}</div>}
+          </div>
+          <nav className="footer-navigation" aria-label={c.ui.footerNavigation}>
+            {groups.map(group => <section key={group}>
+              <h3>{group}</h3>
+              <ul>{links.filter(link => link.group === group).map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>
+            </section>)}
+          </nav>
         </div>
-        <div className="footer-cta-actions">
-          <Pill href="/contact" className="footer-pill is-primary">{u.footerCtaTalk}</Pill>
-          <Pill href="/samples" className="footer-pill">{u.footerCtaSamples}</Pill>
-          <Pill href="/network" className="footer-pill">{u.footerCtaDealer}</Pill>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} {c.ui.copyright}</span>
+          {legal.length > 0 && <ul className="footer-legal">{legal.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>}
         </div>
-      </div>
-      {facts.length > 0 && <ul className="footer-facts">{facts.map(([value, label]) => <li key={label}><strong>{value}</strong><span>{label}</span></li>)}</ul>}
-      <div className="footer-directory">
-      <div className="footer-brand">
-        <Link className="footer-wordmark" href="/" aria-label={c.site.name}>
-          <img
-            src={c.site.footerLogo || c.site.logo}
-            alt={c.site.name + " — " + c.site.tagline}
-          />
-        </Link>
-        <p>{c.site.footer}</p>
-        {c.site.social.length > 0 && <div className="footer-social">{c.site.social.map(link => <a href={link.href} key={link.href}>{link.label}<Arrow /></a>)}</div>}
-      </div>
-      <nav className="footer-navigation" aria-label={u.footerNavigation}>
-        {ranges.length > 0 && <section>
-          <h3>{u.footerProductsTitle}</h3>
-          <ul>{ranges.map(p => <li key={p.slug}><Link href={`/products/${p.slug}`}>{p.name}</Link></li>)}
-            <li><Link href="/collections">{u.footerAllCollections}</Link></li></ul>
-        </section>}
-        {groups.map(group => <section key={group}>
-          <h3>{group}</h3>
-          <ul>{c.site.footerLinks.filter(link => (link.group || "Explore") === group).map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>
-        </section>)}
-      </nav>
-      <div className="footer-contact">
-        <h3>{u.contact}</h3>
-        <a href={`mailto:${c.site.email}`}>{c.site.email}<Arrow /></a>
-        <a href={`tel:${c.site.phone.replaceAll(" ", "")}`}>{c.site.phone}</a>
-        <p>{c.site.address}</p>
-      </div>
-      </div>
-      <div className="footer-mark" aria-hidden="true">{c.site.name}</div>
-      <div className="footer-bottom">
-        <span>
-          © {new Date().getFullYear()} {u.copyright}
-        </span>
-        <span>{c.site.tagline}</span>
-      </div>
       </div>
     </footer>
   );

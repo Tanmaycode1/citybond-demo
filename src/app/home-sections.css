@@ -203,11 +203,12 @@
 /* About CityBond: the photo as a rounded card like the rest of the site; the numbers as an open strip. */
 .site-shell .home-about-image { border-radius: 20px; box-shadow: 0 30px 60px -44px rgb(32 30 87 / .7); align-self: center; }
 .site-shell .home-about .home-stats { margin-top: 12px; background: none; }
-.site-shell .home-about .home-stats > div { justify-content: center; }
-.site-shell .home-about .home-stats strong { color: var(--brand-navy); }
+/* Label under the figure, so a long one such as “30 Million+” stays on one line. */
+.site-shell .home-about .home-stats > div { flex-direction: column; justify-content: center; gap: 10px; text-align: center; }
+.site-shell .home-about .home-stats strong { color: var(--brand-navy); white-space: nowrap; }
 @media (max-width: 900px) { .site-shell .home-about-image { border-radius: 16px; } }
 @media (max-width: 760px) {
-  .site-shell .home-about .home-stats > div { justify-content: flex-start; gap: 18px; padding: 18px 0; }
+  .site-shell .home-about .home-stats > div { flex-direction: row; justify-content: flex-start; gap: 18px; padding: 18px 0; text-align: left; }
   .site-shell .home-about .home-stats strong { min-width: 84px; }
 }
 
