@@ -48,7 +48,7 @@ export function useStoryViewer() {
   }, []);
   return { story, close };
 }
-export function StoryViewer({ story, close }: ReturnType<typeof useStoryViewer>) {
+export function StoryViewer({ story, close, closeLabel }: ReturnType<typeof useStoryViewer> & { closeLabel: string }) {
   const closeButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!story) return;
@@ -66,7 +66,7 @@ export function StoryViewer({ story, close }: ReturnType<typeof useStoryViewer>)
   if (!story) return null;
   return (
     <div className="story-viewer" role="dialog" aria-modal="true" aria-label={story.title} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <button ref={closeButton} type="button" className="story-viewer-close" aria-label="Close story" onClick={close}>
+      <button ref={closeButton} type="button" className="story-viewer-close" aria-label={closeLabel} onClick={close}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
       {createElement(

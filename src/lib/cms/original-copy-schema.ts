@@ -27,7 +27,7 @@ export const originalBlockSchema = z.object({
 // Images restored from the original pages, placed before or after one of the page's text blocks.
 export const MEDIA_LAYOUTS = ["photo", "pair", "gallery", "logos", "captioned", "icon", "portrait", "avatar"] as const;
 // Same rule as other site images: site folders or uploads, spaces written as %20.
-const imagePath = z.string().max(2000).refine(v => /^\/(?:citybond|images|stock|assets|blog\/wp-content|soffit-panels\/assets|api\/media)\/[a-zA-Z0-9_./%-]+$/.test(v) || /^https:\/\/[^\s]+$/.test(v), "Use an uploaded image or an HTTPS image URL.");
+const imagePath = z.string().max(2000).refine(v => /^\/(?:citybond|images|stock|assets|metacity\/assets|blog\/wp-content|soffit-panels\/assets|api\/media)\/[a-zA-Z0-9_./%-]+$/.test(v) || /^https:\/\/[^\s]+$/.test(v), "Use an uploaded image or an HTTPS image URL.");
 export const originalMediaSchema = z.object({
   at: z.string().max(100),
   place: z.enum(["before", "after"]).default("after"),

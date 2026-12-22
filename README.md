@@ -20,14 +20,14 @@ Website: `http://localhost:3001`. Portal: `http://localhost:3001/studio-7c9e`. T
 
 The November 2026 source crawl imported 73 complete articles, 29 editable AMP stories, 130 original product finishes and 558 first-party media files. There are 62 canonical main-page records and 98 projects, including 66 original gallery entries. All 292 discovered working source addresses are covered, including aliases, query archives and pagination.
 
-Original spellings, PHP aliases and trailing slashes are retained. Articles use eight posts per page and ten original blog listing pages. The two original author slugs remain distinct. `/hpl-series` and the petrol-canopy alias retain their appropriate destination. Source links which were already broken are tracked separately from working routes.
+Original spellings, PHP aliases and trailing slashes are retained. The journal page size is owner-configurable; ten original blog listing addresses remain available. The two original author slugs remain distinct. `/hpl-series` and the petrol-canopy alias retain their appropriate destination. Source links which were already broken are tracked separately from working routes.
 
 - `content/migration-source-urls.txt`: working source URL baseline.
 - `content/migration-assets.json`: media URL paths, hashes and provenance.
 - `content/original-copy.json`: captured original page text.
 - `src/data/site.json`: initial editable content, metadata, products, rich article HTML and story slides.
 
-Older content stores upgrade once through `sourceRevision: 1`, bringing imported records up to date while preserving unrelated custom records. Subsequent owner edits are preserved. Existing immutable publication revisions remain available for rollback.
+Older content stores upgrade once through `sourceRevision: 1`, bringing imported records up to date while preserving unrelated custom records. Subsequent owner edits are preserved. `portalRevision: 1` adds Metacity page controls once, preserving custom images and imported profile wording. Existing immutable publication revisions remain available for rollback.
 
 ## Compact content portal
 
@@ -44,6 +44,10 @@ Sign in at `/studio-7c9e`. The route itself is not the security mechanism: write
 Search the record list and edit one record at a time using its content/image/SEO tabs. Use **Save draft**, **Open draft preview**, then **Publish changes**. Publication updates the site without redeployment. New articles route to `/blog/your-slug/`; new products render their own specifications. Original source routes are protected against accidental removal or renaming. Stale-edit checks prevent overwriting a newer revision.
 
 For products, choose **Menu category** on the Content tab, or choose **Create new category** in that dropdown. Categories remain available for other products even when unused. The Products menu follows product records automatically while retaining the original informational links and URL aliases. **Preview product** opens the selected saved draft directly; links within that preview retain draft mode. The **Draft only** / **Published product** indicator distinguishes visibility. **Publish changes** makes the product page, catalogue, menu and sitemap available together, without another deployment.
+
+**Homepage photos:** Pages → Homepage design → Opening photos edits the same role images used on the homepage and customer journeys. **Metacity:** Products → Metacity → Images & details controls the hero; Page sections → Metacity controls profiles, specifications, sample-kit copy, images and contact links. **Visualizer comparison images and shared wording:** Settings → Interface text. The journal, resource-request, thickness, sitemap and story labels are editable there too.
+
+New story slides, categories and tags start with their required fields. New resources have editable slugs and can be removed. Enquiry filters search the entire inbox and paginate the matching results. Edits made during a save remain marked unsaved; publishing waits for those edits to be saved.
 
 Original-page copy takes precedence over fallback fields. Product thickness filters read documented panel/ACP thickness in millimetres, excluding coil thickness and dimensions. Products without documented thickness remain in the unfiltered listing.
 
@@ -90,13 +94,16 @@ Original titles, descriptions, terminology, article dates and canonical paths ar
 ```sh
 npm test
 npm run lint
+npm run typecheck
 npm run build
-node scripts/final-browser-qa.mjs
+npm run test:portal
 ```
 
-The final browser runner generates temporary credentials and an isolated store, starts the production build on port 3008 and records headless Chromium. It checks portal editing, seven form paths, the source routes, AMP stories and rendered content/SEO. Install Chromium using `npx playwright install chromium`. Source parity requires Python `beautifulsoup4` and the captured source snapshot; adjust source/output paths in the scripts for another checkout.
+The portal browser runner generates temporary credentials and an isolated local store, starts the production build on port 3025, and records headless Chromium. It overrides hosted storage/provider configuration, restores test edits, and deletes its temporary store when finished. Install Chromium with `npx playwright install chromium`. Use `QA_OUTPUT=/absolute/path npm run test:portal` to choose an evidence directory; otherwise the HTML report and videos go to `test-results/portal/`. `QA_PORT` overrides the local port.
 
-Final local results: **104 tests passed**, lint and build passed, **292/292 routes**, **135/135 content/SEO comparisons**, **29/29 AMP stories**, portal create/upload/preview/publish and seven form submissions passed. Visualizer flow checks use a saved prepared image and controlled API timing; this run does not claim a fresh paid inference or provider availability.
+The December 2026 portal regression suite covers save/publish races, first story slides, taxonomy, uploads, publication, history, resource removal, whole-inbox filtering, journal pagination, forms, mobile layouts and all six customer journeys. Unit tests replace configured images and render all 176 main content routes to verify their image bindings. See [QA.md](QA.md) for the fixes and current verification scope.
+
+The older `scripts/final-browser-qa.mjs` also checks captured source parity, legacy routes and AMP stories. Source parity requires Python `beautifulsoup4` and the captured source snapshot; adjust source/output paths for another checkout. Paid visualizer inference and provider availability are separate checks; the portal suite does not invoke a paid provider.
 
 `scripts/import-final-source.py` imports the captured crawl. Review regenerated data before applying it. Raw crawl files, recordings, private content stores and secrets are excluded from this repository.
 

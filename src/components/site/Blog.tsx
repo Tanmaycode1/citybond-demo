@@ -51,7 +51,7 @@ function PostLink({ p, href, className, hidden = false, children }: { p: BlogPos
     ? <a href={href} data-story={p.title} className={className} {...a11y}>{children}</a>
     : <Link href={href} className={className} {...a11y}>{children}</Link>;
 }
-function PostCard({ p, href, showRead = true }: { p: BlogPost; href: (path: string) => string; showRead?: boolean }) {
+function PostCard({ p, href, ui, showRead = true }: { p: BlogPost; ui: SiteContent["ui"]; href: (path: string) => string; showRead?: boolean }) {
   const link = href(blogPath(p.slug, p.kind));
   return (
     <article className={`blog-card${p.kind === "story" ? " is-story" : ""}`}>
@@ -62,7 +62,7 @@ function PostCard({ p, href, showRead = true }: { p: BlogPost; href: (path: stri
       <div className="blog-card-text">
         <div className="blog-meta">
           <span>{p.category}</span>
-          {p.example && <span className="example-label">Sample article</span>}
+          {p.example && <span className="example-label">{ui.blogSample}</span>}
         </div>
         <h2>
           <PostLink p={p} href={link}>{p.title}</PostLink>
@@ -70,7 +70,7 @@ function PostCard({ p, href, showRead = true }: { p: BlogPost; href: (path: stri
         <p>{excerpt(p.description)}</p>
         <div className="blog-byline">
           <time dateTime={p.publishedAt}>{dateLabel(p.publishedAt)}</time>
-          {showRead && <span>{readTime(p)} min read</span>}
+          {showRead && <span>{readTime(p)} {ui.blogReadTime}</span>}
         </div>
       </div>
     </article>
@@ -142,19 +142,19 @@ export function Blog({
       <article className={`blog-page blog-article${contents.length > 2 ? " has-contents" : ""}`}>
         <header className={`wrap blog-article-head${p.image ? " has-cover" : ""}`}>
           <div className="blog-article-intro">
-          <nav className="blog-crumb" aria-label="Breadcrumb">
-            <Link href={href(home)}>{p.kind === "story" ? "Web stories" : c.blog.title}</Link>
+          <nav className="blog-crumb" aria-label={c.ui.breadcrumbLabel}>
+            <Link href={href(home)}>{p.kind === "story" ? c.ui.blogStories : c.blog.title}</Link>
             <span aria-hidden="true">/</span>
             <Link href={href(`/blog/category/${p.categorySlug}/`)}>{p.category}</Link>
-            {p.example && <span className="example-label">Sample article</span>}
-            {p.status === "draft" && <span className="example-label">Draft preview</span>}
+            {p.example && <span className="example-label">{c.ui.blogSample}</span>}
+            {p.status === "draft" && <span className="example-label">{c.ui.blogDraftPreview}</span>}
           </nav>
           <h1>{p.title}</h1>
           {!isExcerpt(p.description) && p.description && <p className="blog-deck">{p.description}</p>}
           <div className="blog-byline">
             <Link href={href(`/blog/author/${p.authorSlug}/`)}>{p.author}</Link>
             <time dateTime={p.publishedAt}>{dateLabel(p.publishedAt)}</time>
-            <span>{readTime(p)} min read</span>
+            <span>{readTime(p)} {c.ui.blogReadTime}</span>
           </div>
           </div>
           {p.image && (
@@ -164,7 +164,7 @@ export function Blog({
           )}
         </header>
         <div className={`wrap blog-reading-layout${contents.length > 2 ? " has-contents" : ""}`}>
-          {contents.length > 2 && <ArticleContents sections={contents} label="On this page" />}
+          {contents.length > 2 && <ArticleContents sections={contents} label={c.ui.blogOnThisPage} />}
           <div className="blog-body">
             {shaped && <div className="article-rich-content" dangerouslySetInnerHTML={{ __html: shaped.html }} />}
             {!p.contentHtml && p.body.map((b, i) => (
@@ -189,18 +189,18 @@ export function Blog({
             <Link className="article-help-secondary" href={href("/visualizer")}>{c.ui.articleHelpVisualize}</Link>
           </aside>
         </div>
-        <StoryViewer {...viewer} />
+        <StoryViewer {...viewer} closeLabel={c.ui.blogCloseStory} />
         {related.length > 0 && (
           <section className="wrap blog-more">
             <div className="blog-more-head">
-              <h2>More from the blog</h2>
+              <h2>{c.ui.blogMore}</h2>
               <Link className="blog-more-link" href={href(home)}>
-                {p.kind === "story" ? "All web stories" : "All articles"}
+                {p.kind === "story" ? c.ui.blogAllStories : c.ui.blogAllArticles}
                 <ArrowIcon />
               </Link>
             </div>
             <div className="blog-grid">
-              {related.map((x) => <PostCard key={x.slug} p={x} href={href} showRead={false} />)}
+              {related.map((x) => <PostCard ui={c.ui} key={x.slug} p={x} href={href} showRead={false} />)}
             </div>
           </section>
         )}
@@ -215,37 +215,37 @@ export function Blog({
   const stories = listStories;
   return (
     <div className="blog-page">
-      <StoryViewer {...viewer} />
+      <StoryViewer {...viewer} closeLabel={c.ui.blogCloseStory} />
       <section className="wrap blog-intro">
-        <p className="eyebrow">The CityBond journal</p>
+        <p className="eyebrow">{c.ui.blogEyebrow}</p>
         <h1>{view.title}</h1>
         <p>{c.blog.description}</p>
         <div className="blog-list-meta">
-          <nav aria-label="Blog sections">
-            <Link href={href("/blog/")} aria-current={!stories ? "page" : undefined}>Articles</Link>
-            <Link href={href("/blog/web-stories/")} aria-current={stories ? "page" : undefined}>Web stories</Link>
+          <nav aria-label={c.ui.blogSectionsLabel}>
+            <Link href={href("/blog/")} aria-current={!stories ? "page" : undefined}>{c.ui.blogArticles}</Link>
+            <Link href={href("/blog/web-stories/")} aria-current={stories ? "page" : undefined}>{c.ui.blogStories}</Link>
             <TabIndicator watch={stories} memory="blog-tabs" />
           </nav>
           <span>
-            {view.total} {stories ? (view.total === 1 ? "story" : "stories") : view.total === 1 ? "article" : "articles"}
-            {view.page > 1 ? ` · Page ${view.page} of ${view.totalPages}` : ""}
+            {view.total} {stories ? (view.total === 1 ? c.ui.blogStorySingular : c.ui.blogStoryPlural) : view.total === 1 ? c.ui.blogArticleSingular : c.ui.blogArticlePlural}
+            {view.page > 1 ? ` · ${c.ui.blogPageCount.replace("{page}", String(view.page)).replace("{total}", String(view.totalPages))}` : ""}
           </span>
         </div>
       </section>
-      <section ref={grid} className={`wrap blog-grid${stories ? " is-stories" : ""}`} aria-label={stories ? "Web stories" : "Articles"}>
-        {view.posts.map((p) => <PostCard key={p.slug} p={p} href={href} />)}
+      <section ref={grid} className={`wrap blog-grid${stories ? " is-stories" : ""}`} aria-label={stories ? c.ui.blogStories : c.ui.blogArticles}>
+        {view.posts.map((p) => <PostCard ui={c.ui} key={p.slug} p={p} href={href} />)}
       </section>
       {!view.posts.length && (
         <section className="wrap blog-empty">
           <h2>{c.blog.emptyTitle}</h2>
           <p>{c.blog.emptyDescription}</p>
           <Link className="button" href={href("/blog/")}>
-            Explore the latest stories <span>↗</span>
+            {c.ui.blogExplore} <span>↗</span>
           </Link>
         </section>
       )}
       {view.totalPages > 1 && (
-        <nav className="wrap blog-pagination" aria-label="Blog pagination">
+        <nav className="wrap blog-pagination" aria-label={c.ui.blogPaginationLabel}>
           {view.page > 1 && (
             <Link
               className="blog-page-step"
@@ -257,7 +257,7 @@ export function Blog({
                 ),
               )}
             >
-              ← Previous
+              {c.ui.blogPrevious}
             </Link>
           )}
           {pageNumbers.map((n, i) => (
@@ -273,7 +273,7 @@ export function Blog({
           ))}
           {view.page < view.totalPages && (
             <Link className="blog-page-step" href={href(blogPagePath(view.base, view.page + 1, view.query))}>
-              Next →
+              {c.ui.blogNext}
             </Link>
           )}
         </nav>

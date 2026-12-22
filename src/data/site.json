@@ -28043,7 +28043,58 @@
     "audienceRolesEyebrow": "See CityBond from another side",
     "audienceFeature-metacity": "Linear louvres for shopfronts, signage backdrops and screens, in colours and metallics that carry a brand from street to skyline.",
     "audienceNetworkEyebrow": "Across India",
-    "audienceNetworkCta": "Explore our network"
+    "audienceNetworkCta": "Explore our network",
+    "visualizerThirdEyeImage": "/assets/images/third-eye-view/3D%20Image.png",
+    "visualizerThirdEyeActualImage": "/assets/images/third-eye-view/actual%20projects.png",
+    "allThicknesses": "All thicknesses",
+    "millimetreUnit": "mm",
+    "facadeRenderCaption": "on a facade · illustrative render",
+    "thirdEyeLinkLabel": "Third Eye View",
+    "shadeCountLabel": "shades",
+    "allProductsBack": "← All products",
+    "sitemapAllPages": "All pages, articles & archives",
+    "resourceRequestTitle": "Request your copy.",
+    "resourceRequestText": "Leave your details and the CityBond team will help you with {title}.",
+    "resourceRequestMessage": "Please send me {title}.",
+    "resourceDownload": "Download {type}",
+    "blogEyebrow": "The CityBond journal",
+    "blogArticles": "Articles",
+    "blogStories": "Web stories",
+    "blogArticleSingular": "article",
+    "blogArticlePlural": "articles",
+    "blogStorySingular": "story",
+    "blogStoryPlural": "stories",
+    "blogSample": "Sample article",
+    "blogDraftPreview": "Draft preview",
+    "blogReadTime": "min read",
+    "blogMore": "More from the blog",
+    "blogAllArticles": "All articles",
+    "blogAllStories": "All web stories",
+    "blogExplore": "Explore the latest stories",
+    "blogPrevious": "← Previous",
+    "blogNext": "Next →",
+    "blogPageCount": "Page {page} of {total}",
+    "blogOnThisPage": "On this page",
+    "blogSectionsLabel": "Blog sections",
+    "blogPaginationLabel": "Blog pagination",
+    "breadcrumbLabel": "Breadcrumb",
+    "blogArchiveTitle": "Archive · {year} / {month}",
+    "resultSingular": "result",
+    "resultPlural": "results",
+    "sitemapExplore": "Explore",
+    "sitemapProducts": "Products & collections",
+    "sitemapApplications": "Applications",
+    "sitemapPlanning": "Planning tools & partners",
+    "sitemapCompany": "Company",
+    "sitemapNetwork": "Our network",
+    "sitemapProjects": "Projects",
+    "sitemapResources": "Resources",
+    "sitemapLegal": "Legal",
+    "sitemapHome": "Home",
+    "sitemapCollections": "Collections",
+    "sitemapBlog": "Blog",
+    "blogCloseStory": "Close story",
+    "blogLearnMore": "Learn more"
   },
   "blog": {
     "title": "Blogs & Updates",
@@ -36306,8 +36357,8 @@
       "category": "Louvers",
       "collection": "Architectural systems",
       "description": "",
-      "image": "/assets/images/client/products/metacity-louvers.webp",
-      "imageAlt": "Timber-tone Metacity louvres beside a glass facade",
+      "image": "/metacity/assets/images/header/header-img.png",
+      "imageAlt": "Contemporary facade with vertical louvres and a glass balcony",
       "body": [
         "Two series are presented: 90° Axis and Linear.",
         "Published contact email: care@metacitydecor.com."
@@ -36330,7 +36381,64 @@
       "source": "https://citybond.in/metacity/",
       "related": [
         "acp-louvers"
-      ]
+      ],
+      "metacity": {
+        "profilesTitle": "Two louvre profiles",
+        "profilesText": "Choose the profile by the line you want the facade to follow.",
+        "profiles": [
+          {
+            "name": "90° Axis",
+            "text": "For seamless, 90° bendable designs that bring movement to your facade.",
+            "image": "/metacity/assets/images/header/header-img-2.png",
+            "imageAlt": "Dark louvres wrapping around the corner of a two-storey building",
+            "tags": [
+              "Corners & curves",
+              "Continuous lines",
+              "Feature facades"
+            ],
+            "drawing": "axis"
+          },
+          {
+            "name": "Linear",
+            "text": "For clean, structured aesthetics with timeless straight-line precision.",
+            "image": "/metacity/assets/images/header/header-img-1.png",
+            "imageAlt": "Straight vertical louvres across a timber-toned facade",
+            "tags": [
+              "Straight runs",
+              "Even spacing",
+              "Screens & elevations"
+            ],
+            "drawing": "linear"
+          }
+        ],
+        "specsTitle": "Material & installation",
+        "facts": [
+          {
+            "value": "90° bend",
+            "label": "Axis louvres turn corners for continuous facade lines."
+          },
+          {
+            "value": "18 mm & 24 mm",
+            "label": "Panel sizes listed for the Metacity system."
+          },
+          {
+            "value": "Roller coating",
+            "label": "Corrosion-resistant finish with a 12-year warranty. Ask the team for terms and available shades."
+          }
+        ],
+        "sample": {
+          "title": "See the profile in person",
+          "text": "Request a Metacity sample kit to review the profile and surface finish. The kit includes a louvre sample and catalogue.",
+          "image": "/metacity/assets/images/our-product/metacity-box-group-mockup.png",
+          "imageAlt": "Metacity sample kit with a louvre sample and printed catalogue",
+          "contact": {
+            "label": "Email Metacity",
+            "href": "mailto:care@metacitydecor.com"
+          }
+        },
+        "sampleLink": "/samples?product=metacity",
+        "supportLink": "/contact?product=metacity"
+      }
     },
     {
       "slug": "acp-louvers",
@@ -39591,5 +39699,6 @@
       ],
       "postedAt": ""
     }
-  ]
+  ],
+  "portalRevision": 1
 }

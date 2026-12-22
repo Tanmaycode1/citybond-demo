@@ -5,6 +5,11 @@ import seed from "../src/data/site.json";
 import { validateContent } from "../src/lib/cms/schema";
 import { applyClientReview, applyClientReview2, applyClientReview3, fixFigures, REJECTED_PHOTO } from "../src/lib/cms/client-review";
 
+type HistoricalContent = Omit<typeof seed, "reviewRevision" | "site"> & {
+  reviewRevision?: number;
+  site: Omit<typeof seed.site, "footerImage"> & {footerImage?: string};
+};
+
 const c = validateContent(seed);
 const text = JSON.stringify([c.originalPages, c.pages, c.blogs, c.ui, c.home]);
 
@@ -16,7 +21,7 @@ test("the site uses one set of figures: 73+ cities, 52,000+ projects, 30 million
 });
 
 test("stored content from before the review is updated once, and owner edits are kept", () => {
-  const old = structuredClone(seed) as Record<string, any>;
+  const old = structuredClone(seed) as HistoricalContent;
   delete old.reviewRevision;
   old.ui.aboutStat2Value = "37+";
   old.ui.aboutStat1Value = "My own figure";
@@ -56,13 +61,13 @@ test("second review: soffit length, real project in the home story, magazine car
 });
 
 test("second review runs once on stored content and keeps owner edits", () => {
-  const old = structuredClone(seed) as Record<string, any>;
+  const old = structuredClone(seed) as HistoricalContent;
   old.reviewRevision = 1;
   old.home.scrollImage = "/stock/scroll-panel-facade.webp";
-  const page = old.originalPages.find((p: any) => p.route === "resources/growth-magazine");
-  page.blocks = page.blocks.filter((b: any) => !String(b.id).startsWith("review-magazine"));
-  page.media = page.media.filter((m: any) => !String(m.at).startsWith("review-magazine"));
-  const mag = old.resources.find((r: any) => r.slug === "growth-magazine");
+  const page = old.originalPages.find((p) => p.route === "resources/growth-magazine")!;
+  page.blocks = page.blocks.filter((b) => !String(b.id).startsWith("review-magazine"));
+  page.media = page.media.filter((m) => !String(m.at).startsWith("review-magazine"));
+  const mag = old.resources.find((r) => r.slug === "growth-magazine")!;
   mag.image = "/assets/images/my-own-cover.webp";
   const result = validateContent(old);
   assert.equal(result.reviewRevision, 3);
@@ -76,10 +81,10 @@ test("second review runs once on stored content and keeps owner edits", () => {
 
 test("the rejected stock photo is gone, and stored content gets the swap once without losing owner edits", () => {
   assert.ok(!JSON.stringify(seed).includes(REJECTED_PHOTO));
-  const old = structuredClone(seed) as Record<string, any>;
+  const old = structuredClone(seed) as HistoricalContent;
   old.reviewRevision = 2;
   old.home.image = REJECTED_PHOTO;
-  const page = (slug: string) => old.pages.find((p: any) => p.slug === slug);
+  const page = (slug: string) => old.pages.find((p) => p.slug === slug)!;
   page("product-finder").image = REJECTED_PHOTO;
   page("products").image = "/assets/images/my-own-photo.webp";
   const result = validateContent(old);
@@ -96,10 +101,10 @@ test("the footer gets its Products links once, and an owner's own Products group
   const products = (c: { site: { footerLinks: { group: string; href: string }[] } }) => c.site.footerLinks.filter(link => link.group === "Products");
   assert.equal(products(seed as never).length, 5);
   assert.ok(fs.existsSync(`public${seed.site.footerImage}`));
-  const old = structuredClone(seed) as Record<string, any>;
+  const old = structuredClone(seed) as HistoricalContent;
   old.reviewRevision = 2;
   delete old.site.footerImage;
-  old.site.footerLinks = old.site.footerLinks.filter((link: any) => link.group !== "Products");
+  old.site.footerLinks = old.site.footerLinks.filter((link) => link.group !== "Products");
   const result = validateContent(old);
   assert.deepEqual(result.site.footerLinks, seed.site.footerLinks);
   assert.equal(result.site.footerImage, seed.site.footerImage);

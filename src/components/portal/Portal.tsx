@@ -5,13 +5,12 @@ import { createContext, useContext, useEffect, useRef, useState, type FormEvent 
 import type { SiteContent } from "@/lib/cms/schema";
 import { RichEditor } from "./RichEditor";
 import { ProductMenuCategory } from "./ProductMenuCategory";
-import { productPath } from "@/lib/product-navigation";
 import Link from "next/link";
 import { routes, canonicalPath } from "@/lib/routes";
 import { roleSections } from "@/lib/role-sections";
 import "./portal.css";
-type Value =
-  string | number | boolean | null | Value[] | { [key: string]: Value };
+import { emptyTemplate } from "@/lib/cms/editor-templates";
+import type { EditorValue as Value } from "@/lib/cms/editor-value";
 type State = {
   content: SiteContent;
   draftEtag: string | null;
@@ -105,84 +104,7 @@ async function api(action: string, body?: unknown) {
     );
   return data;
 }
-function emptyTemplate(path: string, value: Value): Value {
-  const key = path.split(".").pop()!;
-  if (path.startsWith("originalPages.") && key === "rows") return [""];
-  if (path.startsWith("originalPages.") && key === "media") return { at: "", place: "after", layout: "photo", images: [{ image: "", imageAlt: "" }] };
-  if (path.startsWith("originalPages.") && key === "images") return { image: "", imageAlt: "" };
-  if (path.startsWith("originalPages.") && key === "blocks")
-    return {
-      id: "block-" + Date.now().toString(36),
-      type: "paragraph",
-      level: 2,
-      text: "",
-      ordered: false,
-      items: [],
-      rows: [],
-      headerRows: 0,
-      href: "",
-    };
-  // Page sections of catalogue ranges (ACP Louvers, Tarash): a new row starts empty in the section's own shape.
-  if (path.startsWith("products.")) {
-    const parent = path.split(".").slice(-2)[0];
-    const group = { title: "New group", text: "", href: "", items: [] };
-    const productRows: Record<string, Value> = { facts: { value: "", label: "" }, story: { title: "New section", text: "", image: "", imageAlt: "" }, details: { label: "", value: "" }, steps: { title: "New step", text: "" }, related: "" };
-    const sectionRows: Record<string, Value> = { features: { title: "New feature", text: "" }, designs: { code: "", name: "New design", text: "", image: "", imageAlt: "", facadeImage: "", facadeImageAlt: "", sheetImage: "", drawing: "", details: [] }, gallery: { image: "", imageAlt: "", label: "" }, uses: group, availability: group, systems: group };
-    if (key in productRows) return productRows[key];
-    if (key === "items") return sectionRows[parent] ?? "";
-  }
-  const templates: Record<string, Value> = {
-    products: { slug: "new-product-" + Date.now().toString(36), name: "Untitled product", category: "ACP", menuCategory: "ACP", collection: "ACP Series", description: "", image: "", imageAlt: "", body: [""], applications: [], segments: ["residential", "commercial"], specs: [], finishes: [], source: "", live: true },
-    blogs: {
-      kind: "article", sourceId: 0, categories: [], tags: [], storyPages: [], metaTitle: "", metaDescription: "", modifiedAt: "", source: "", contentHtml: "<p>Write your article here.</p>",
-      slug: "new-article-" + Date.now().toString(36),
-      title: "Untitled article",
-      description: "",
-      image: "",
-      imageAlt: "",
-      author: "CityBond Editorial",
-      authorSlug: "citybond-editorial",
-      category: "Design notes",
-      categorySlug: "design-notes",
-      publishedAt: new Date().toISOString().slice(0, 10),
-      status: "draft",
-      example: false,
-      body: [],
-    },
-    testimonials: {
-      quote: "",
-      name: "",
-      company: "",
-      image: "",
-      imageAlt: "",
-      source: "",
-    },
-    brands: { name: "", image: "", imageAlt: "" },
-    jobs: { slug: "new-role-" + Date.now().toString(36), title: "New role", status: "open", department: "Sales", location: "", employment: "Full-time", experience: "", openings: 1, summary: "", responsibilities: [""], requirements: [""], postedAt: new Date().toISOString().slice(0, 10) },
-    finishes: { name: "New finish", image: "", hex: "#b3aa91" },
-    blocks: { title: "New section", text: "", image: "", imageAlt: "" },
-    specs: { label: "Specification", value: "" },
-    nav: { label: "New link", href: "/", children: [] },
-    children: { label: "New page", href: "/", group: "" },
-    footerLinks: { label: "New link", href: "/" },
-    social: { label: "New link", href: "https://" },
-    stats: { value: "", label: "" },
-  };
-  if (templates[key]) return templates[key];
-  if (Array.isArray(value) && value.length) {
-    const first = structuredClone(value[0]);
-    if (typeof first === "string") return "";
-    if (first && typeof first === "object" && !Array.isArray(first)) {
-      if ("slug" in first) first.slug = "new-" + Date.now().toString(36);
-      if ("id" in first) first.id = "new-" + Date.now().toString(36);
-      if ("name" in first) first.name = "New item";
-      if ("title" in first) first.title = "New item";
-      return first;
-    }
-    return first;
-  }
-  return "";
-}
+
 function Field({
   value,
   onChange,
@@ -386,7 +308,7 @@ function Field({
     String(value).length > 160 ||
     String(value).includes("\n");
   const options =
-    key === "kind" && path.startsWith("blogs.") ? ["article", "story"] : key === "drawing" && path.startsWith("products.") ? ["", "rib", "pyramid", "fin"] : key === "place" && path.startsWith("originalPages.") ? ["before", "after"] : key === "layout" && path.startsWith("originalPages.") ? [...MEDIA_LAYOUTS] : key === "type" && path.startsWith("originalPages.")
+    key === "kind" && path.startsWith("blogs.") ? ["article", "story"] : key === "drawing" && path.includes(".metacity.") ? ["axis", "linear"] : key === "drawing" && path.startsWith("products.") ? ["", "rib", "pyramid", "fin"] : key === "place" && path.startsWith("originalPages.") ? ["before", "after"] : key === "layout" && path.startsWith("originalPages.") ? [...MEDIA_LAYOUTS] : key === "type" && path.startsWith("originalPages.")
       ? ["heading", "paragraph", "list", "table", "link"]
       : key === "status" && path.startsWith("blogs.")
         ? ["draft", "published"]
@@ -492,13 +414,12 @@ function RecordEditor({value,path,onChange}:{value:Value;path:string;onChange:(v
     originalPages: {Content:["title","description","blocks"],Images:["media"],SEO:["metaTitle","metaDescription"],Source:["route","sourceUrl","importedAt"]},
   };
   // Ranges with their own catalogue page also get their page sections (only when the product has them).
-  const pageSections=["tagline","facts","story","features","designs","specs","availability","systems","uses","gallery","visualiser","related","cta"];
+  const pageSections=["tagline","facts","story","features","designs","specs","availability","systems","uses","gallery","visualiser","related","cta","metacity"];
   if (type === "products" && pageSections.some(k=>k !== "specs" && k in record)) config.products["Page sections"]=pageSections;
   const tabs=config[type];
   return <>{tabs && <div className="record-tabs" role="tablist" aria-label="Editing options">{Object.keys(tabs).map(name=><button type="button" role="tab" aria-selected={section===name} key={name} onClick={()=>setSection(name)}>{name}</button>)}</div>}<Field value={value} path={path} onChange={onChange} visibleKeys={tabs?.[section]} /></>;
 }
 function CollectionEditor({value,path,onChange}: {value: Value[]; path: string; onChange:(v:Value)=>void}) {
-  const editor = useContext(EditorContext);
   const [selected,setSelected] = useState(0);
   const [search,setSearch] = useState("");
   const item = value[selected];
@@ -523,13 +444,18 @@ export function Portal({ authenticated }: { authenticated: boolean }) {
   const [tab, setTab] = useState("originalPages");
   const group = groups.find(g => g.tabs.includes(tab)) || groups[0];
   const [dirty, setDirty] = useState(false);
+  const editVersion = useRef(0);
+  function markEdited() { editVersion.current += 1; setDirty(true); }
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [previewRoute, setPreviewRoute] = useState("");
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [inboxPage,setInboxPage] = useState(1);
   const [inboxTotal,setInboxTotal] = useState(0);
-  async function loadInbox(page=1) { const result=await api(`enquiries?page=${page}`);setEnquiries(result.enquiries);setInboxPage(result.page);setInboxTotal(result.total); }
+  async function loadInbox(page=1, type=filter) {
+    const result=await api(`enquiries?page=${page}&type=${encodeURIComponent(type)}`);
+    setEnquiries(result.enquiries);setInboxPage(result.page);setInboxTotal(result.total);setFilter(type);
+  }
   function createMenuCategory(slug: string, name: string) {
     setState(previous => previous ? {
       ...previous,
@@ -539,13 +465,14 @@ export function Portal({ authenticated }: { authenticated: boolean }) {
         products: previous.content.products.map(product => product.slug === slug ? {...product, menuCategory: name} : product),
       },
     } : previous);
-    setDirty(true);
+    markEdited();
   }
   const [history, setHistory] = useState<{ key: string; date: string }[]>([]);
   const [filter, setFilter] = useState("all");
   async function load() {
     const data = await api("content");
     setState(data);
+    editVersion.current += 1;
     setDirty(false);
   }
   useEffect(() => {
@@ -583,17 +510,24 @@ export function Portal({ authenticated }: { authenticated: boolean }) {
   }
   async function save() {
     if (!state) return;
+    const version = editVersion.current;
     const result = await api("save", {
       content: state.content,
       draftEtag: state.draftEtag,
     });
     setState((s) => (s ? { ...s, ...result } : s));
-    setDirty(false);
-    setNotice("Draft saved. The live website has not changed.");
+    const unchanged = editVersion.current === version;
+    setDirty(!unchanged);
+    setNotice(unchanged ? "Draft saved. The live website has not changed." : "Earlier changes saved. Your newer edits are still unsaved.");
     return { ...state, ...result } as State;
   }
   async function publish() {
+    const version = editVersion.current;
     const s = dirty ? await save() : state;
+    if (version !== editVersion.current) {
+      setNotice("Newer edits are still unsaved. Save them before publishing.");
+      return;
+    }
     if (!s?.draftEtag) {
       setNotice("Save a draft before publishing.");
       return;
@@ -603,7 +537,9 @@ export function Portal({ authenticated }: { authenticated: boolean }) {
       publishedEtag: s.publishedEtag,
     });
     setState((old) => (old ? { ...old, ...result } : old));
-    setNotice("Published. Your content is now live across the website.");
+    setNotice(version === editVersion.current
+      ? "Published. Your content is now live across the website."
+      : "Published the saved draft. Your newer edits are still unsaved.");
   }
   async function chooseTab(next: string) {
     setTab(next);
@@ -785,7 +721,8 @@ export function Portal({ authenticated }: { authenticated: boolean }) {
                 Request type
                 <select
                   value={filter}
-                  onChange={(e) => setFilter(e.target.value)}
+                  disabled={busy}
+                  onChange={(e) => { const type=e.target.value; void run(() => loadInbox(1,type)); }}
                 >
                   {[
                     "all",
@@ -815,16 +752,11 @@ export function Portal({ authenticated }: { authenticated: boolean }) {
             <div className="inbox-pagination"><button disabled={busy || inboxPage <= 1} onClick={()=>run(()=>loadInbox(inboxPage-1))}>Previous</button><button disabled={busy || inboxPage*50 >= inboxTotal} onClick={()=>run(()=>loadInbox(inboxPage+1))}>Next</button></div>
             {enquiries.length === 0 ? (
               <div className="portal-empty">
-                <h2>A place for new conversations.</h2>
-                <p>
-                  Submitted website enquiries will appear here. Attachments are
-                  available only to signed-in editors.
-                </p>
+                <h2>{filter === "all" ? "A place for new conversations." : "No matching enquiries."}</h2>
+                <p>{filter === "all" ? "Submitted website enquiries will appear here. Attachments are available only to signed-in editors." : "There are no enquiries of this type. Choose another request type to see other submissions."}</p>
               </div>
             ) : (
-              enquiries
-                .filter((e) => filter === "all" || e.type === filter)
-                .map((e) => (
+              enquiries.map((e) => (
                   <details className="editor-item enquiry-item" key={e.id}>
                     <summary>
                       <span>
@@ -897,13 +829,25 @@ export function Portal({ authenticated }: { authenticated: boolean }) {
         ) : (
           <>
 
+            {tab === "home" && <section className="home-opening-images">
+              <h2>Opening photos</h2>
+              <p>These photos appear on the homepage as visitors explore each role. They also appear on the matching customer journey.</p>
+              {state.content.roles.map((role, index) => <details className="editor-item" key={role.id} open={index === 0}>
+                <summary>{role.label}</summary>
+                <Field value={role as Value} path={`roles.${index}`} visibleKeys={["image", "imageAlt"]} onChange={value => {
+                  setState(previous => previous ? {...previous,content:{...previous.content,roles:previous.content.roles.map((old,i)=>i===index?value as SiteContent["roles"][number]:old)}} : previous);
+                  markEdited();
+                }} />
+              </details>)}
+            </section>}
             <Field
               key={tab}
               value={state.content[tab as keyof SiteContent] as Value}
               path={tab}
+              visibleKeys={tab === "home" ? Object.keys(state.content.home).filter(key => !["image","imageAlt"].includes(key)) : undefined}
               onChange={(v) => {
                 setState({ ...state, content: { ...state.content, [tab]: v } });
-                setDirty(true);
+                markEdited();
               }}
             />
           </>

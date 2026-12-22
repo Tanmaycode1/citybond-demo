@@ -28,7 +28,7 @@ export function resolveBlog(route: string, c: SiteContent, q: Record<string, str
   posts = posts.filter(p => p.kind === (story ? "story" : "article"));
   if (typeof q.p === "string" && /^\d+$/.test(q.p)) { const post = posts.find(p => p.sourceId === Number(q.p)); return post ? {kind:"post",post} : null; }
   if (filter !== undefined) query = `?post_type=${encodeURIComponent(filter as string)}`;
-  if (story) title = "Web stories";
+  if (story) title = c.ui.blogStories;
   if (parts[0] === "web-stories") { base += "web-stories/"; parts = parts.slice(1); }
   if (parts.length === 2 && ["author", "category", "tag"].includes(parts[0])) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(parts[1])) return null;
@@ -40,7 +40,7 @@ export function resolveBlog(route: string, c: SiteContent, q: Record<string, str
     base += `${kind}/${slug}/`;
   } else if (parts.length === 2 && /^\d{4}$/.test(parts[0]) && /^(0[1-9]|1[0-2])$/.test(parts[1])) {
     posts = posts.filter(p => p.publishedAt.startsWith(`${parts[0]}-${parts[1]}`));
-    title = `Archive · ${parts[0]} / ${parts[1]}`; base += parts.join("/") + "/";
+    title = c.ui.blogArchiveTitle.replace("{year}", parts[0]).replace("{month}", parts[1]); base += parts.join("/") + "/";
   } else if (parts.length === 1 && page === 1 && !query) {
     const post = posts.find(p => p.slug === parts[0]);
     return post ? {kind: "post", post} : null;
@@ -51,11 +51,8 @@ export function resolveBlog(route: string, c: SiteContent, q: Record<string, str
   if (page > Math.max(totalPages,historicalMax)) return null;
   // Old page links past the end (the earlier eight-a-page list had more pages) show the last page.
   const shown = Math.min(page, totalPages), per = c.blog.postsPerPage;
-  let start = (shown - 1) * per;
+  const start = (shown - 1) * per;
   const end = Math.min(shown * per, total);
-  // The list shows three a row: a last page that would end on a part row borrows the posts just before it.
-  const partRow = (end - start) % 3;
-  if (shown === totalPages && totalPages > 1 && partRow) start = Math.max(0, start - (3 - partRow));
   return {kind: "index", page: shown, base, query, title, posts: posts.slice(start, end), total,totalPages};
 }
 export function blogRoutes(c: SiteContent) {

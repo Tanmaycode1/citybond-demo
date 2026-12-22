@@ -33,7 +33,7 @@ const image = z
   .refine(
     (v) =>
       !v ||
-      /^\/(?:citybond|images|stock|assets|blog\/wp-content|soffit-panels\/assets|api\/media)\/[a-zA-Z0-9_./%-]+$/.test(v) ||
+      /^\/(?:citybond|images|stock|assets|metacity\/assets|blog\/wp-content|soffit-panels\/assets|api\/media)\/[a-zA-Z0-9_./%-]+$/.test(v) ||
       /^https:\/\/[^\s]+$/.test(v),
     "Use an uploaded image or an HTTPS image URL.",
   );
@@ -122,6 +122,12 @@ export const productSchema = z.object({
   systems: productSection(productGroup).optional(),
   related: z.array(slug).max(8).optional(),
   cta: z.object({ title: short, text }).optional(),
+  metacity: z.object({
+    profilesTitle: short, profilesText: text,
+    profiles: z.array(z.object({name: short, text, image, imageAlt: short, tags: z.array(short).max(20), drawing: z.enum(["axis", "linear"])})).max(12),
+    specsTitle: short, facts: z.array(stat).max(12),
+    sample: block.extend({contact: link}), sampleLink: safeUrl, supportLink: safeUrl,
+  }).optional(),
 });
 export const pageSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/),
@@ -155,6 +161,7 @@ export const jobSchema = z.object({
 export type Job = z.infer<typeof jobSchema>;
 export const contentSchema = z.object({
   schemaVersion: z.literal(1),
+  portalRevision: z.literal(1).default(1),
   sourceRevision: z.literal(1).default(1),
   routeRevision: z.literal(2).default(2),
   navRevision: z.literal(4).default(4),
@@ -329,6 +336,24 @@ export function validateContent(input: unknown) {
     input && typeof input === "object"
       ? (input as Record<string, unknown>)
       : {};
+  // Add editor controls once, preserving custom images and the imported profile wording.
+  if (raw.portalRevision !== 1) {
+    const defaults = seed.products.find(product => product.slug === "metacity")!;
+    const pages = Array.isArray(raw.originalPages) ? raw.originalPages as {route?: string; blocks?: {id: string; text: string}[]}[] : [];
+    const copy = pages.find(page => page.route === "products/metacity")?.blocks || [];
+    raw = {...raw, portalRevision: 1, ...(Array.isArray(raw.products) ? {
+      products: (raw.products as Record<string, unknown>[]).map(product => {
+        if (product.slug !== "metacity") return product;
+        const section = structuredClone(defaults.metacity!);
+        for (const [i, name, text] of [[0,"original-0046","original-0047"],[1,"original-0048","original-0049"]] as const) {
+          section.profiles[i].name = copy.find(block => block.id === name)?.text || section.profiles[i].name;
+          section.profiles[i].text = copy.find(block => block.id === text)?.text || section.profiles[i].text;
+        }
+        return {...product, metacity: product.metacity ?? section,
+          ...(product.image === "/assets/images/client/products/metacity-louvers.webp" ? {image:defaults.image,imageAlt:defaults.imageAlt} : {})};
+      }),
+    } : {})};
+  }
   // Existing published/draft revisions remain in storage as rollback evidence.
   // Upgrade the earlier demo snapshot once; subsequent owner edits are preserved.
   if (raw.sourceRevision !== 1) {
@@ -367,8 +392,6 @@ export function validateContent(input: unknown) {
     raw = { ...raw, originalPages: (raw.originalPages as { route?: string; blocks?: { text?: string }[] }[]).map(page => page.route === "about/infrastructure" && Array.isArray(page.blocks)
       ? { ...page, blocks: page.blocks.map(b => ({ ...b, text: retitle(b.text) as string })) } : page) };
   }
-  // The blog list moved to three columns: nine posts a page instead of the earlier eight.
-  if (raw.blog && typeof raw.blog === "object" && (raw.blog as { postsPerPage?: number }).postsPerPage === 8) raw = { ...raw, blog: { ...raw.blog, postsPerPage: 9 } };
   // One-time menu and layout updates for stored content (each step is safe to repeat):
   // 1. the sitemap moves from the Resources menu to a footer link;
   // 2. a top-level Visualizer link and its page are added after Our network;

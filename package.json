@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "test:exterior": "node scripts/check-exterior.mjs",
     "test:fast-visualizer": "node scripts/check-fast-visualizer.mjs",
-    "test:quality-visualizer": "node scripts/check-quality-visualizer.mjs"
+    "test:quality-visualizer": "node scripts/check-quality-visualizer.mjs",
+    "test:portal": "node scripts/qa-portal.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

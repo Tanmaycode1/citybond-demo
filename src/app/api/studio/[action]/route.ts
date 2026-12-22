@@ -24,6 +24,7 @@ import {
 } from "@/lib/cms/storage";
 import { uploadFile } from "@/lib/cms/uploads";
 import { importOriginalCopy } from "@/lib/cms/original-copy";
+import { paginateEnquiries } from "@/lib/cms/enquiry-inbox";
 import { enquiriesToCsv } from "@/lib/cms/enquiry-export";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -50,13 +51,15 @@ export async function GET(
     if (action === "revisions") return json({ revisions: await revisions() });
     if (action === "enquiries") {
       const query = new URL(request.url).searchParams;
-      const page = Math.max(1, Math.min(100000, Number(query.get("page")) || 1));
-      const all = (await listObjects("enquiries/")).sort((a,b) => b.key.localeCompare(a.key));
-      const items = all.slice((page-1)*50,page*50);
-      const enquiries = await Promise.all(
-        items.map(async (item) => (await readObject(item.key))?.data),
-      );
-      return json({ enquiries: enquiries.filter(Boolean), page, total: all.length, totalPages: Math.max(1,Math.ceil(all.length/50)) });
+      const type = query.get("type") || "all";
+      const all = await listObjects("enquiries/");
+      const enquiries: Record<string, unknown>[] = [];
+      // Bound concurrent storage reads when the inbox grows.
+      for (let start = 0; start < all.length; start += 20) {
+        const batch = await Promise.all(all.slice(start, start + 20).map(item => readObject<Record<string, unknown>>(item.key)));
+        enquiries.push(...batch.flatMap(item => item ? [item.data] : []));
+      }
+      return json(paginateEnquiries(enquiries, Number(query.get("page")) || 1, type));
     }
     if (action === "export") {
       const query = new URL(request.url).searchParams;

@@ -10,5 +10,5 @@ export async function GET(request: Request, {params}: {params:Promise<{slug:stri
   const post = c.blogs.find(p => p.kind === "story" && p.slug === slug && (preview || p.status === "published"));
   if (!post) return new Response("Not found",{status:404});
   const noindex = preview || process.env.SITE_INDEXABLE === "false" || (!!process.env.VERCEL && process.env.SITE_INDEXABLE !== "true");
-  return new Response(renderWebStory(post,c.site,process.env.SITE_URL || "https://citybond.in",noindex,new URL(request.url).origin),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store",...(noindex ? {"X-Robots-Tag":"noindex,nofollow"} : {})}});
+  return new Response(renderWebStory(post,c.site,process.env.SITE_URL || "https://citybond.in",noindex,new URL(request.url).origin,c.ui.blogLearnMore),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store",...(noindex ? {"X-Robots-Tag":"noindex,nofollow"} : {})}});
 }

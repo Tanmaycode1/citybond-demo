@@ -21,8 +21,8 @@ async function fillForm(page: Page, marker: string) {
   await page.getByLabel('Email address', { exact: true }).fill('qa@example.test');
   await page.getByLabel('Phone number', { exact: true }).fill('9000000000');
   await page.getByLabel('City', { exact: true }).fill('Delhi');
-  await page.getByLabel('Tell us about your project', { exact: true }).fill('Recorded local QA; no customer enquiry.');
-  await page.getByRole('checkbox').check();
+  await page.locator('textarea[name=message]').fill('Recorded local QA; no customer enquiry.');
+  await page.locator('input[name=consent]').check();
 }
 test.beforeEach(async ({ context }, info) => {
   await context.setExtraHTTPHeaders({ 'x-forwarded-for': `local-qa-${Date.now()}-${info.testId}` });
@@ -58,7 +58,7 @@ test('Portal: edit text and image, private preview, publish, history, restore, l
     await expect(page.getByRole('status')).toContainText('Published.');
     const live = await page.context().newPage(); await live.goto('/');
     await expect(live.getByRole('heading',{level:1})).toHaveText('CityBond recorded portal test');
-    await expect(live.locator('.entry-visual > img')).toHaveAttribute('src', /^\/api\/media\//);
+    await expect(live.locator('.entry-role-photo.is-active')).toHaveAttribute('src', /^\/api\/media\//);
     await live.close();
     await page.locator('.portal-sidebar').getByRole('button',{name:'Settings',exact:true}).click();
     await page.getByLabel('Content section',{exact:true}).selectOption('history');
@@ -112,7 +112,7 @@ for(const item of [
   else await expect(page.getByRole('combobox',{name:'I am a',exact:true})).toHaveCount(0);
   if(item.name==='sample')await expect(page.getByRole('combobox',{name:'Preferred collection',exact:true})).toHaveValue('metallic-series');
   if(item.name==='career')await page.locator('input[type=file]').setInputFiles({name:'qa-cv.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n% Local QA CV attachment only\n%%EOF')});
-  await page.getByRole('button',{name:'Send your request'}).click();
+  await page.getByRole('button',{name:item.name==='career'?'Send application':'Send your request'}).click();
   await expect(page.getByRole('status')).toContainText('Your request has been received');
   await page.screenshot({path:info.outputPath('submission-confirmation.png')});
   await login(page);await page.locator('.portal-sidebar').getByRole('button',{name:'Enquiries',exact:true}).click();
@@ -131,12 +131,9 @@ for(const item of [
 
 test('Quiz: use-case and role are saved before a clickable shortlist is revealed',async({page},info)=>{
   await page.goto('/product-finder?role=homeowner');
-  await page.getByRole('button',{name:'Commercial',exact:false}).click();
-  await page.getByRole('button',{name:'Continue',exact:false}).click();
-  await page.getByRole('button',{name:'Signage & brand identity',exact:false}).click();
-  await page.getByRole('button',{name:'Continue',exact:false}).click();
-  await page.getByRole('button',{name:'Refined & metallic',exact:false}).click();
-  await page.getByRole('button',{name:'Continue',exact:false}).click();
+  await page.getByRole('radio',{name:/Commercial/}).click();
+  await page.getByRole('radio',{name:/Signage & brand identity/}).click();
+  await page.getByRole('radio',{name:/Refined & metallic/}).click();
   await expect(page.getByRole('heading',{name:'See your product shortlist'})).toBeVisible();
   const marker=`QA quiz ${Date.now()}`;await fillForm(page,marker);
   await expect(page.getByRole('combobox',{name:'Preferred collection',exact:true})).toHaveCount(0);
@@ -168,12 +165,12 @@ test('Form: invalid phone and failed network retain input and allow retry',async
 for(const role of seed.roles)test(`Customer journey: ${role.label}`,async({page},info)=>{
   await page.goto('/');await page.locator('.entry-roles').getByRole('link').filter({hasText:role.label}).click();
   const expected=role.id==='architect'?'/architects':`/for/${role.id}`;await expect(page).toHaveURL(new RegExp(expected+'$'));
-  await expect(page.locator('.audience-hero')).toContainText(role.label);
+  await expect(page.locator('.aud-top .about-hero')).toContainText(role.label);
   const sections=await page.locator('[data-journey-section]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-journey-section')));
   expect(sections).toEqual(role.sections.filter(s=>s!=='contact'));
   await page.screenshot({path:info.outputPath(`${role.id}-entry.png`)});
   for(const section of role.sections.filter(s=>!['contact','testimonials'].includes(s))){await page.locator(`[data-journey-section="${section}"]`).scrollIntoViewIfNeeded();}
-  await page.locator('.audience-hero').getByRole('link',{name:role.cta.label,exact:false}).click();
+  await page.locator('.aud-top .about-hero').getByRole('link',{name:role.cta.label,exact:false}).click();
   await expect(page).toHaveURL(url => url.pathname === canonicalHref(role.cta.href));
   expect(new URL(page.url()).searchParams.get('role')).toBe(role.id);
   if(await page.locator('select[name=role]').count())await expect(page.locator('select[name=role]')).toHaveValue(role.label);
@@ -192,55 +189,47 @@ test('Mobile: Explore, role entry and contact form fit a narrow screen',async({p
   await page.screenshot({path:info.outputPath('mobile-form.png')});
 });
 
-test('Palette categories expose every product across customer journeys', async ({page}) => {
-  await login(page);
-  const {content} = await api(page, 'content');
-  const productsInPortal: typeof seed.products = content.products;
-  const categories = [...new Set(productsInPortal.map(product => product.category))];
-  for (const role of seed.roles) {
+test('Journey material cards and catalogue categories preserve product and role context', async ({page}) => {
+  await login(page); const {content}=await api(page,'content');
+  const products: typeof seed.products=content.products;
+  for(const role of seed.roles){
     await page.goto(`/for/${role.id}`);
-    const palette = page.locator('.audience-products');
-    await palette.scrollIntoViewIfNeeded();
-    for (const category of categories) {
-      const filter = palette.getByRole('button', {name: new RegExp(`^${category}`)});
-      await filter.click();
-      await expect(filter).toHaveAttribute('aria-pressed', 'true');
-      const products = productsInPortal.filter(product => product.category === category);
-      await expect(palette.locator('.palette-card')).toHaveCount(products.length);
-      for (const product of products) {
-        const href = await palette.locator('.palette-card').filter({has: page.getByRole('heading', {name: product.name, exact: true})}).getAttribute('href');
-        const destination = new URL(href!, base);
-        expect(destination.pathname).toBe(canonicalHref(`/products/${product.slug}`));
-        expect(destination.searchParams.get('role')).toBe(role.id);
+    const library=page.locator('.aud-library');
+    if(role.sections.includes('products')){
+      await expect(library.locator('.aud-product')).toHaveCount(3);
+      for(const [index,product] of products.slice(0,3).entries()){
+        const url=new URL((await library.locator('.aud-product').nth(index).getAttribute('href'))!,base);
+        expect(url.pathname).toBe(canonicalHref(`/products/${product.slug}`));expect(url.searchParams.get('role')).toBe(role.id);
       }
     }
-    // A one-product category uses the full gallery width, rather than an empty grid.
-    const gallery = await palette.locator('.palette-gallery').boundingBox();
-    const card = await palette.locator('.palette-card').first().boundingBox();
-    expect(card!.width).toBeGreaterThan(gallery!.width * .95);
+    await page.goto(`/products?role=${role.id}`);
+    for(const category of [...new Set(products.map(p=>p.category))]){
+      await page.locator('.catalogue-tabs').getByRole('button',{name:new RegExp(`^${category}`)}).click();
+      for(const product of products.filter(p=>p.category===category)){
+        const link=page.locator('.product-tile').filter({hasText:product.name}).first();
+        await expect(link).toBeVisible();
+        const url=new URL((await link.getAttribute('href'))!,base);
+        expect(url.pathname).toBe(canonicalHref(`/products/${product.slug}`));expect(url.searchParams.get('role')).toBe(role.id);
+      }
+    }
   }
 });
 
-test('Enquiry and palette layouts adapt to mobile and reduced motion', async ({page}, info) => {
-  await page.emulateMedia({reducedMotion: 'reduce'});
-  for (const width of [390, 768, 1440]) {
-    await page.setViewportSize({width, height: 1000});
-    await page.goto('/for/dealer');
-    const form = page.locator('.audience-enquiry .enquiry-form');
-    await form.scrollIntoViewIfNeeded();
-    const section = await page.locator('.audience-enquiry').boundingBox();
-    const formBox = await form.boundingBox();
-    expect(formBox!.width).toBeGreaterThan(section!.width * .95);
-    for (const control of await form.locator('input:not([name="website"]), select, textarea, button').all()) {
-      const box = await control.boundingBox();
-      expect(box!.x).toBeGreaterThanOrEqual(0);
-      expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
+test('Dealer enquiry and journey material cards fit mobile and reduced motion',async({page},info)=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [390,768,1440]){
+    await page.setViewportSize({width,height:1000});await page.goto('/dealership?role=dealer');
+    const form=page.locator('.enquiry-form');await form.scrollIntoViewIfNeeded();
+    for(const control of await form.locator('input:not([name="website"]):not([type=file]), select, textarea, button').all()){
+      const box=await control.boundingBox();if(!box)continue;
+      expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(width+1);
     }
-    await expect(form.locator('.surface-wave').first()).toHaveCSS('animation-name', 'none');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await expect(form.locator('.surface-wave').first()).toHaveCSS('animation-name','none');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await form.screenshot({path:info.outputPath(`enquiry-${width}.png`)});
-    await page.locator('.audience-products').scrollIntoViewIfNeeded();
-    await page.locator('.audience-products').screenshot({path:info.outputPath(`palette-${width}.png`)});
+    await page.goto('/for/dealer');await page.locator('.aud-library').scrollIntoViewIfNeeded();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await page.locator('.aud-library').screenshot({path:info.outputPath(`materials-${width}.png`)});
   }
 });
 
@@ -249,7 +238,7 @@ test('Material pages show an inline enquiry form and preserve its page context i
     await page.goto('/'+path+'?role=architect');
     await expect(page.locator('.material-enquiry form')).toHaveCount(1);
     await expect(page.getByRole('heading',{name:'Have a Message For Us?',exact:true})).toHaveCount(1);
-    await expect(page.locator('.thickness-content')).not.toContainText('Use this form');
+    await expect(page.locator('main')).toContainText('Use this form');
   }
   await page.goto('/4mm-acp-sheet?role=architect');
   const marker=`QA material ${Date.now()}`;

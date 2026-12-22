@@ -1011,7 +1011,7 @@ function AudienceAbout() {
   ];
   return <>
     {copy.why && copy.benefits.length > 0 && <section className="home-why2 aud-why">
-      <span className="home-why2-word" aria-hidden="true">CityBond</span>
+      <span className="home-why2-word" aria-hidden="true">{c.site.name}</span>
       <div className="wrap">
         <div className="home-why2-head reveal">
           <div><p className="eyebrow">{c.ui.homeBenefitEyebrow}</p><h2>{copy.why.title}</h2></div>
@@ -1229,10 +1229,10 @@ function Products({ collections = false, thicknessByProduct = {} }: { collection
           <div className="catalogue-segment" role="group" aria-label="Project use">
             {["all", "residential", "commercial"].map((s) => <button type="button" key={s} aria-pressed={s === segment} onClick={() => setFilters(previous => ({ ...previous, segment: s }))}>{s === "all" ? c.ui.allUses || c.ui.all : c.ui[s]}</button>)}
           </div>
-          <label className="catalogue-select"><span className="sr-only">Panel thickness</span>
+          <label className="catalogue-select"><span className="sr-only">{c.ui.thicknessCrumb}</span>
             <select value={thickness} onChange={e => setFilters(previous => ({ ...previous, thickness: e.target.value }))}>
-              <option value="all">All thicknesses</option>
-              {thicknesses.map(value => <option key={value} value={String(value)}>{value} mm</option>)}
+              <option value="all">{c.ui.allThicknesses}</option>
+              {thicknesses.map(value => <option key={value} value={String(value)}>{value} {c.ui.millimetreUnit}</option>)}
             </select>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </label>
@@ -1240,7 +1240,7 @@ function Products({ collections = false, thicknessByProduct = {} }: { collection
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             <input aria-label={c.ui.search} placeholder={c.ui.search} value={search} onChange={(e) => setFilters(previous => ({ ...previous, search: e.target.value }))} />
           </label>
-          <p className="catalogue-count" role="status" aria-live="polite">{products.length} {products.length === 1 ? "result" : "results"}
+          <p className="catalogue-count" role="status" aria-live="polite">{products.length} {products.length === 1 ? c.ui.resultSingular : c.ui.resultPlural}
             {filtered && <button type="button" onClick={reset}>{c.ui.reset}</button>}</p>
         </div>
         <div className="projects-grid catalogue-grid" ref={grid}>
@@ -1286,43 +1286,36 @@ function MetacityDetail({ product }: { product: Product }) {
   const { ui } = useContent();
   const original = useOriginalPage();
   const copy = (id: string) => original?.blocks.find(block => block.id === id)?.text;
-  const images = "/metacity/assets/images";
-  const sampleHref = "/samples?product=metacity";
-  const supportHref = "/contact?product=metacity";
-  const profiles = [
-    { name: copy("original-0046") || "90° Axis", description: copy("original-0047") || "Bendable louvres for continuous corners and changes in direction.", image: "header-img-2.png", alt: "Dark louvres wrapping around the corner of a two-storey building", tags: ["Corners & curves", "Continuous lines", "Feature facades"] },
-    { name: copy("original-0048") || "Linear", description: copy("original-0049") || "Straight louvres for regular spacing and clean facade lines.", image: "header-img-1.png", alt: "Straight vertical louvres across a timber-toned facade", tags: ["Straight runs", "Even spacing", "Screens & elevations"] },
-  ];
-
-  const specs = [
-    { value: "90° bend", text: "Axis louvres turn corners for continuous facade lines." },
-    { value: "18 mm & 24 mm", text: "Panel sizes listed for the Metacity system." },
-    { value: "Roller coating", text: "Corrosion-resistant finish with a 12-year warranty. Ask the team for terms and available shades." },
-  ];
+  const sections = product.metacity;
+  if (!sections) return <ProductDetail p={product} />;
+  const sampleHref = sections.sampleLink;
+  const supportHref = sections.supportLink;
+  const profiles = sections.profiles;
+  const specs = sections.facts;
   // Built from the same parts as the other product pages: About-style hero, open cards, hairlines, outline buttons.
   return <div className="product-template product-page metacity-page">
     <section className="wrap about-hero product-hero">
       <div>
         <p className="eyebrow"><Link href="/products">{ui.productsCrumb}</Link> / {product.category} / {product.collection}</p>
         <h1>{product.name}</h1>
-        <p className="about-intro">{copy("original-0025") || "Hybrid architectural louvres for continuous corners and crisp, linear facades."}</p>
+        <p className="about-intro">{copy("original-0025") ?? product.description}</p>
         <div className="product-hero-actions">
           <Link className="company-leader-more product-cta" href={sampleHref}>{ui.sample}<span className="card-arrow"><CardArrow /></span></Link>
           <Link className="product-text-link" href={supportHref}>{ui.technical}<span aria-hidden="true">→</span></Link>
         </div>
       </div>
-      <Photo src={`${images}/header/header-img.png`} alt="Contemporary facade with vertical louvres and a glass balcony" eager />
+      <Photo src={product.image} alt={product.imageAlt} eager />
     </section>
 
     <section className="wrap product-block" id="metacity-profiles">
-      <div className="product-block-head"><h2>Two louvre profiles</h2><p>Choose the profile by the line you want the facade to follow.</p></div>
+      <div className="product-block-head"><h2>{sections.profilesTitle}</h2><p>{sections.profilesText}</p></div>
       <div className="metacity-profiles">
         {profiles.map((profile, i) => <article key={profile.image}>
           <div className="metacity-profile-photo">
-            <img src={`${images}/header/${profile.image}`} alt={profile.alt} loading="lazy" />
+            <img src={profile.image} alt={profile.imageAlt} loading="lazy" />
             {/* A small plan drawing of the louvre: one bending round a corner, one running straight. */}
             <span className="metacity-profile-plan" aria-hidden="true">
-              {i === 0
+              {profile.drawing === "axis"
                 ? <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M10 40V18a8 8 0 0 1 8-8h20" /><path d="M18 40V24a6 6 0 0 1 6-6h14" opacity=".45" /></svg>
                 : <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M12 8v32M20 8v32M28 8v32M36 8v32" /></svg>}
             </span>
@@ -1331,7 +1324,7 @@ function MetacityDetail({ product }: { product: Product }) {
             <span className="metacity-profile-number">{String(i + 1).padStart(2, "0")}</span>
             <div>
               <h3>{profile.name}</h3>
-              <p>{profile.description}</p>
+              <p>{profile.text}</p>
               <ul>{profile.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
             </div>
           </div>
@@ -1340,20 +1333,20 @@ function MetacityDetail({ product }: { product: Product }) {
     </section>
 
     <section className="wrap product-block">
-      <div className="product-block-head"><h2>Material &amp; installation</h2><Link className="product-text-link" href={supportHref}>{ui.technical}<span aria-hidden="true">→</span></Link></div>
+      <div className="product-block-head"><h2>{sections.specsTitle}</h2><Link className="product-text-link" href={supportHref}>{ui.technical}<span aria-hidden="true">→</span></Link></div>
       <dl className="metacity-specs">
-        {specs.map(spec => <div key={spec.value}><dt>{spec.value}</dt><dd>{spec.text}</dd></div>)}
+        {specs.map(spec => <div key={spec.value}><dt>{spec.value}</dt><dd>{spec.label}</dd></div>)}
       </dl>
     </section>
 
     <section className="wrap product-block metacity-sample">
-      <div className="metacity-sample-photo"><img src={`${images}/our-product/metacity-box-group-mockup.png`} alt="Metacity sample kit with a louvre sample and printed catalogue" loading="lazy" /></div>
+      <div className="metacity-sample-photo"><Photo src={sections.sample.image} alt={sections.sample.imageAlt} /></div>
       <div>
-        <h2>See the profile in person</h2>
-        <p>Request a Metacity sample kit to review the profile and surface finish. The kit includes a louvre sample and catalogue.</p>
+        <h2>{sections.sample.title}</h2>
+        <p>{sections.sample.text}</p>
         <div className="product-hero-actions">
           <Link className="company-leader-more product-cta" href={sampleHref}>{ui.sample}<span className="card-arrow"><CardArrow /></span></Link>
-          <a className="product-text-link" href="mailto:care@metacitydecor.com">Email Metacity<span aria-hidden="true">→</span></a>
+          <a className="product-text-link" href={sections.sample.contact.href}>{sections.sample.contact.label}<span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -1611,7 +1604,7 @@ function CatalogueDetail({ p }: { p: Product }) {
             </div>
             {current?.facadeImage && <figure className="catalogue-render">
               <img key={current.facadeImage} src={current.facadeImage} alt={current.facadeImageAlt} loading="lazy" />
-              <figcaption>{current.code} {current.name} on a facade · illustrative render</figcaption>
+              <figcaption>{current.code} {current.name} {u.facadeRenderCaption}</figcaption>
             </figure>}
           </div>
         </div>
@@ -1665,7 +1658,7 @@ function CatalogueDetail({ p }: { p: Product }) {
           {p.visualiser.steps.length > 0 && <ol className="catalogue-steps">{p.visualiser.steps.map((s, i) => <li key={s.title}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>}
           {p.visualiser.note && <p className="catalogue-note" role="note">{p.visualiser.note}</p>}
           <div className="product-hero-actions">
-            <Link className="company-leader-more product-cta" href="/third-eye-view">Third Eye View<span className="card-arrow"><CardArrow /></span></Link>
+            <Link className="company-leader-more product-cta" href="/third-eye-view">{u.thirdEyeLinkLabel}<span className="card-arrow"><CardArrow /></span></Link>
             <Link className="product-text-link" href="/visualizer">{u.visualizerPromoCta || "Try the visualizer"}<span aria-hidden="true">→</span></Link>
           </div>
         </div>
@@ -1797,7 +1790,7 @@ function LouverDetail({ p }: { p: Product }) {
         {p.visualiser.text && <p>{p.visualiser.text}</p>}
         {p.visualiser.steps.length > 0 && <ol className="catalogue-steps">{p.visualiser.steps.map((s, i) => <li key={s.title}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>}
         <div className="product-hero-actions">
-          <Link className="company-leader-more product-cta" href="/third-eye-view">Third Eye View<span className="card-arrow"><CardArrow /></span></Link>
+          <Link className="company-leader-more product-cta" href="/third-eye-view">{u.thirdEyeLinkLabel}<span className="card-arrow"><CardArrow /></span></Link>
           <Link className="product-text-link" href="/visualizer">{u.visualizerPromoCta || "Try the visualizer"}<span aria-hidden="true">→</span></Link>
         </div>
       </div>
@@ -1943,7 +1936,7 @@ function PanelDetail({ p }: { p: Product }) {
         return <li key={s.title}>{s.href ? <Link href={s.href}>{tile}</Link> : tile}</li>;
       })}</ul>
       <details className="panel-shade-list">
-        <summary>{u.viewAll} shades</summary>
+        <summary>{u.viewAll} {u.shadeCountLabel}</summary>
         <dl>{p.availability.items.map(s => <div key={s.title}><dt>{s.title}</dt><dd>{s.items.join(", ")}</dd></div>)}</dl>
       </details>
     </section>}
@@ -2071,7 +2064,7 @@ function ProductDetail({ p }: { p: Product }) {
             {specPairs.length > 0 && <div className="spec-card"><dl className="spec-pairs">{specPairs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>}
           </div>
         </section>}
-      </> : <div id="product-overview"><section className="product-overview wrap"><div className="product-overview-copy"><h2>Overview</h2><OriginalCopy groupFinishLists /></div></section></div>}
+      </> : <div id="product-overview"><section className="product-overview wrap"><div className="product-overview-copy"><h2>{u.productOverview}</h2><OriginalCopy groupFinishLists /></div></section></div>}
       {p.applications.length > 0 && <section className="wrap product-block product-applications" id="product-applications">
         <h2>{u.productApplications}</h2>
         <ol>{p.applications.map((a, i) => { const href = APPLICATION_LINKS[a.trim().toLowerCase()]; const inner = <><span>{String(i + 1).padStart(2, "0")}</span><strong>{a}</strong>{href && <span className="card-arrow"><CardArrow /></span>}</>;
@@ -2248,7 +2241,7 @@ function ResourceDetail({ r }: { r: SiteContent["resources"][number] }) {
           <nav className="breadcrumb" aria-label={c.ui.resourcesCrumb}><Link href="/resources">{c.ui.resourcesCrumb}</Link><span aria-hidden="true">/</span><span>{r.type}</span></nav>
           <h1>{original?.title || r.title}</h1>
           <p className="resource-description">{original ? original.description : r.description}</p>
-          {r.href && (!isRequest || isFile) && <Button href={r.href}>{isFile ? "Download " + r.type : c.ui.source}</Button>}
+          {r.href && (!isRequest || isFile) && <Button href={r.href}>{isFile ? c.ui.resourceDownload.replace("{type}", r.type) : c.ui.source}</Button>}
         </div>
         <Photo src={r.image} alt={r.imageAlt} eager />
       </section>
@@ -2264,7 +2257,7 @@ function ResourceDetail({ r }: { r: SiteContent["resources"][number] }) {
           {presenceEnd >= 0 && <OriginalBlocks blocks={original.blocks.slice(presenceEnd)} title={r.title} />}
         </> : <OriginalBlocks blocks={original.blocks} title={r.title} /> : r.body.map((text, i) => <p key={i}>{text}</p>)}
       </div>}
-      {isRequest && !isFile && <section className="wrap section resource-request" id="request"><div><p className="eyebrow">{r.type}</p><h2>Request your copy.</h2><p>Leave your details and the CityBond team will help you with {r.title}.</p></div><EnquiryForm c={c} type="contact" message={`Please send me ${r.title}.`} context={{resource:r.slug,request:r.type}} /></section>}
+      {isRequest && !isFile && <section className="wrap section resource-request" id="request"><div><p className="eyebrow">{r.type}</p><h2>{c.ui.resourceRequestTitle}</h2><p>{c.ui.resourceRequestText.replace("{title}", r.title)}</p></div><EnquiryForm c={c} type="contact" message={c.ui.resourceRequestMessage.replace("{title}", r.title)} context={{resource:r.slug,request:r.type}} /></section>}
       {/* Other resources (not this one), as the same compact cards as the Resources page */}
       <section className="wrap resource-more">
         <div className="resource-more-head">
@@ -2723,7 +2716,7 @@ function MaterialInfoPage({ page }: { page: ContentPage }) {
       {page.image && <Photo src={page.image} alt={page.imageAlt} eager />}
     </section> : <section className="wrap thickness-hero">
       <div>
-        {!isApplication && <Link className="breadcrumb" href="/products">← All products</Link>}
+        {!isApplication && <Link className="breadcrumb" href="/products">{content.ui.allProductsBack}</Link>}
         <p className="eyebrow">{page.eyebrow}</p>
         <h1>{original?.title || page.title}</h1>
         <p className="thickness-intro">{original?.description || page.description}</p>
@@ -3547,6 +3540,11 @@ function GenericPage({ page }: { page: ContentPage }) {
 }
 function SitemapPage({ page }: { page: ContentPage }) {
   const c = useContent();
+  const groupLabels: Record<string, string> = {
+    "Explore": c.ui.sitemapExplore, "Products & collections": c.ui.sitemapProducts, "Applications": c.ui.sitemapApplications,
+    "Planning tools & partners": c.ui.sitemapPlanning, "Company": c.ui.sitemapCompany, "Our network": c.ui.sitemapNetwork,
+    "Projects": c.ui.sitemapProjects, "Resources": c.ui.sitemapResources, "Legal": c.ui.sitemapLegal,
+  };
   const groups = new Map<string, { href: string; label: string }[]>([
     ["Explore", []], ["Products & collections", []], ["Applications", []],
     ["Planning tools & partners", []], ["Company", []], ["Our network", []],
@@ -3583,18 +3581,18 @@ function SitemapPage({ page }: { page: ContentPage }) {
       if (item.href === "/network") categories.set(href, "Our network");
     });
   });
-  labels.set("/", "Home");
-  labels.set("/collections", "Collections");
-  labels.set("/blog/", "Blog");
+  labels.set("/", c.ui.sitemapHome);
+  labels.set("/collections", c.ui.sitemapCollections);
+  labels.set("/blog/", c.ui.sitemapBlog);
   categories.set("/blog/", "Resources");
   sitemapPaths(c).forEach(href => groups.get(categories.get(href) || "Explore")!.push({ href, label: labels.get(href) || href }));
   return <div className="sitemap-page">
     <Intro page={page} />
     <div className="sitemap-original"><OriginalCopy /></div>
-    <details className="wrap sitemap-additional"><summary>All pages, articles & archives</summary>
-    <nav className="sitemap-groups" aria-label="All website pages">
+    <details className="wrap sitemap-additional"><summary>{c.ui.sitemapAllPages}</summary>
+    <nav className="sitemap-groups" aria-label={c.ui.sitemapAllPages}>
       {[...groups].filter(([, links]) => links.length).map(([title, links]) => <section key={title}>
-        <h2>{title}</h2>
+        <h2>{groupLabels[title]}</h2>
         <ul>{links.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>
       </section>)}
     </nav></details>
@@ -4029,8 +4027,8 @@ function VisualizerPage({ page }: { page: ContentPage }) {
           <Button href="/third-eye-view">{u.visualizerThirdEyeCta}</Button>
         </div>
         <div className="viz-third-eye-media">
-          <Photo src="/assets/images/third-eye-view/3D%20Image.png" alt={u.visualizerThirdEyeImageAlt} />
-          <Photo src="/assets/images/third-eye-view/actual%20projects.png" alt={u.visualizerThirdEyeActualAlt} />
+          <Photo src={u.visualizerThirdEyeImage} alt={u.visualizerThirdEyeImageAlt} />
+          <Photo src={u.visualizerThirdEyeActualImage} alt={u.visualizerThirdEyeActualAlt} />
         </div>
       </section>
     </div>
